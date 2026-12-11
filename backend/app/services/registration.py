@@ -1,13 +1,13 @@
 """Registration service with password hashing and atomic email uniqueness."""
 
 import sqlite3
-from typing import Literal
 
 from pwdlib import PasswordHash
 from sqlalchemy.exc import IntegrityError
 
 from app.database import Database
 from app.models import User
+from app.roles import UserRole
 from app.schemas import AuthenticatedUser, RegisteredUser, RegistrationRequest
 
 
@@ -19,7 +19,7 @@ _password_hasher = PasswordHash.recommended()
 
 
 def _create_user(
-    database: Database, request: RegistrationRequest, *, role: Literal["user", "admin"]
+    database: Database, request: RegistrationRequest, *, role: UserRole
 ) -> AuthenticatedUser:
     email = str(request.email).casefold()
     password_hash = _password_hasher.hash(request.password.get_secret_value())

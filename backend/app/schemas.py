@@ -4,6 +4,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, SecretStr
 
+from app.roles import UserRole
+
 
 class RegistrationRequest(BaseModel):
     # Only email and password are client-controlled. Roles and other extra
@@ -30,7 +32,7 @@ class LoginRequest(BaseModel):
 class AuthenticatedUser(BaseModel):
     id: int
     email: str
-    role: Literal["user", "admin"]
+    role: UserRole
 
 
 class LoginResponse(AuthenticatedUser):

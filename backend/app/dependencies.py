@@ -8,6 +8,7 @@ from sqlalchemy import select
 
 from app.database import Database
 from app.models import User
+from app.roles import is_valid_role
 from app.schemas import AuthenticatedUser
 from app.services.tokens import InvalidTokenError, JWTSettings, decode_access_token
 
@@ -52,7 +53,7 @@ def get_current_user(
 
     # Reject corrupted or unknown persisted roles before constructing the
     # public identity. A valid signature alone cannot grant permissions.
-    if user.role not in ("user", "admin"):
+    if not is_valid_role(user.role):
         raise _permission_denied()
 
     return AuthenticatedUser(id=user.id, email=user.email, role=user.role)

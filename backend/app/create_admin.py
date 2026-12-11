@@ -14,6 +14,16 @@ from app.schemas import RegistrationRequest
 from app.services.registration import DuplicateEmailError, provision_admin
 
 
+def _persist_admin(request: RegistrationRequest) -> None:
+    """Own the local database lifecycle, including failed provisioning attempts."""
+    database = Database()
+    try:
+        Base.metadata.create_all(database.engine)
+        provision_admin(database, request)
+    finally:
+        database.dispose()
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Provision a new EventHub administrator locally.")
     parser.add_argument("email", help="Email of the new administrator")
@@ -43,12 +53,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     try:
-        database = Database()
-        try:
-            Base.metadata.create_all(database.engine)
-            provision_admin(database, request)
-        finally:
-            database.dispose()
+        _persist_admin(request)
     except DuplicateEmailError:
         print("Account already exists; no role or password was changed.", file=sys.stderr)
         return 1
