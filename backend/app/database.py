@@ -28,10 +28,15 @@ class Database:
         database_url = make_url(
             url if url is not None else os.environ.get("DATABASE_URL", DEFAULT_DATABASE_URL)
         )
-        if database_url.get_backend_name() != "sqlite" or database_url.database in (None, "", ":memory:"):
+        database_file = database_url.database
+        if (
+            database_url.get_backend_name() != "sqlite"
+            or not database_file
+            or database_file == ":memory:"
+        ):
             raise ValueError("EventHub requires a file-backed SQLite database URL")
 
-        database_path = Path(database_url.database).expanduser().resolve()
+        database_path = Path(database_file).expanduser().resolve()
         database_path.parent.mkdir(parents=True, exist_ok=True)
 
         self.engine = create_engine(database_url.set(database=database_path.as_posix()))
