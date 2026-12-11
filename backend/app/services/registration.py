@@ -28,8 +28,10 @@ def register_user(database: Database, request: RegistrationRequest) -> Registere
             session.flush()
             result = RegisteredUser(id=user.id, email=user.email, role="user")
     except IntegrityError as exc:
-        # The database enforces uniqueness even for simultaneous registrations.
-        if getattr(exc.orig, "sqlite_errorcode", None) == sqlite3.SQLITE_CONSTRAINT_UNIQUE:
+        # Only a uniqueness violation is an email conflict; unexpected
+        # integrity failures must remain visible as database errors.
+        constraint_code = getattr(exc.orig, "sqlite_errorcode", None)
+        if constraint_code == sqlite3.SQLITE_CONSTRAINT_UNIQUE:
             raise DuplicateEmailError from exc
         raise
 
