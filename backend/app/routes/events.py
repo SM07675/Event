@@ -13,7 +13,12 @@ from app.services.events import DuplicateEventCodeError, create_event
 router = APIRouter(prefix="/api/events", tags=["Events"])
 
 
-@router.post("", status_code=status.HTTP_201_CREATED, response_model=EventResponse, dependencies=[Depends(require_admin)])
+@router.post(
+    "",
+    status_code=status.HTTP_201_CREATED,
+    response_model=EventResponse,
+    dependencies=[Depends(require_admin)],
+)
 def create(payload: EventCreateRequest, database: Annotated[Database, Depends(get_database)]) -> EventResponse:
     try:
         return create_event(database, payload)

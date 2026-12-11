@@ -6,6 +6,8 @@ from decimal import Decimal
 from sqlalchemy import CheckConstraint, DateTime, Numeric, String
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
+from app.event_constraints import TICKET_PRICE_PRECISION, TICKET_PRICE_SCALE
+
 
 class Base(DeclarativeBase):
     pass
@@ -37,5 +39,5 @@ class Event(Base):
     category: Mapped[str] = mapped_column(String)
     # SQLite stores UTC wall-clock values; the API restores the UTC offset.
     date_time: Mapped[datetime] = mapped_column(DateTime)
-    ticket_price: Mapped[Decimal] = mapped_column(Numeric(12, 2))
+    ticket_price: Mapped[Decimal] = mapped_column(Numeric(TICKET_PRICE_PRECISION, TICKET_PRICE_SCALE))
     available_seats: Mapped[int] = mapped_column()
