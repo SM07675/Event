@@ -44,7 +44,7 @@ def authenticate_user(database: Database, request: LoginRequest) -> Authenticate
     encoded = user.password_hash if user is not None else _dummy_password_hash
     verified = _verify_password(password, encoded)
 
-    if not verified or user is None:
+    if not verified or user is None or user.role not in ("user", "admin"):
         raise InvalidCredentialsError
 
     return AuthenticatedUser(id=user.id, email=user.email, role=user.role)
