@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="eventhub-backend" errors="0" failures="8" skipped="0" tests="8" time="0.951" timestamp="2026-12-11T22:04:31.577448+05:30" hostname="Sarvesh"><testcase classname="tests.unit.test_admin_provisioning" name="test_provision_admin_creates_persisted_admin_with_argon2_hash" time="0.015"><failure message="AssertionError: Trusted admin provisioning service is not implemented&#10;assert False&#10; +  where False = callable(None)">tests\unit\test_admin_provisioning.py:48: in test_provision_admin_creates_persisted_admin_with_argon2_hash
+    account = provisioner()(database, request("Admin@Example.Com"))
+              ^^^^^^^^^^^^^
+tests\unit\test_admin_provisioning.py:24: in provisioner
+    assert callable(service), "Trusted admin provisioning service is not implemented"
+E   AssertionError: Trusted admin provisioning service is not implemented
+E   assert False
+E    +  where False = callable(None)</failure></testcase><testcase classname="tests.unit.test_admin_provisioning" name="test_provisioning_never_promotes_existing_regular_account" time="0.013"><failure message="AssertionError: Trusted admin provisioning service is not implemented&#10;assert False&#10; +  where False = callable(None)">tests\unit\test_admin_provisioning.py:60: in test_provisioning_never_promotes_existing_regular_account
+    provision = provisioner()
+                ^^^^^^^^^^^^^
+tests\unit\test_admin_provisioning.py:24: in provisioner
+    assert callable(service), "Trusted admin provisioning service is not implemented"
+E   AssertionError: Trusted admin provisioning service is not implemented
+E   assert False
+E    +  where False = callable(None)</failure></testcase><testcase classname="tests.unit.test_admin_provisioning" name="test_provisioning_duplicate_admin_does_not_change_existing_credentials" time="0.011"><failure message="AssertionError: Trusted admin provisioning service is not implemented&#10;assert False&#10; +  where False = callable(None)">tests\unit\test_admin_provisioning.py:76: in test_provisioning_duplicate_admin_does_not_change_existing_credentials
+    provision = provisioner()
+                ^^^^^^^^^^^^^
+tests\unit\test_admin_provisioning.py:24: in provisioner
+    assert callable(service), "Trusted admin provisioning service is not implemented"
+E   AssertionError: Trusted admin provisioning service is not implemented
+E   assert False
+E    +  where False = callable(None)</failure></testcase><testcase classname="tests.unit.test_admin_provisioning" name="test_local_command_prompts_for_password_and_creates_admin" time="0.003"><failure message="AssertionError: Local admin provisioning command is not implemented&#10;assert None is not None&#10; +  where None = &lt;function find_spec at 0x0000016F91312140&gt;('app.create_admin')&#10; +    where &lt;function find_spec at 0x0000016F91312140&gt; = &lt;module 'importlib.util' (frozen)&gt;.find_spec&#10; +      where &lt;module 'importlib.util' (frozen)&gt; = importlib.util">tests\unit\test_admin_provisioning.py:97: in test_local_command_prompts_for_password_and_creates_admin
+    command = admin_cli()
+              ^^^^^^^^^^^
+tests\unit\test_admin_provisioning.py:29: in admin_cli
+    assert importlib.util.find_spec("app.create_admin") is not None, "Local admin provisioning command is not implemented"
+E   AssertionError: Local admin provisioning command is not implemented
+E   assert None is not None
+E    +  where None = &lt;function find_spec at 0x0000016F91312140&gt;('app.create_admin')
+E    +    where &lt;function find_spec at 0x0000016F91312140&gt; = &lt;module 'importlib.util' (frozen)&gt;.find_spec
+E    +      where &lt;module 'importlib.util' (frozen)&gt; = importlib.util</failure></testcase><testcase classname="tests.unit.test_admin_provisioning" name="test_local_command_rejects_mismatched_passwords" time="0.003"><failure message="AssertionError: Local admin provisioning command is not implemented&#10;assert None is not None&#10; +  where None = &lt;function find_spec at 0x0000016F91312140&gt;('app.create_admin')&#10; +    where &lt;function find_spec at 0x0000016F91312140&gt; = &lt;module 'importlib.util' (frozen)&gt;.find_spec&#10; +      where &lt;module 'importlib.util' (frozen)&gt; = importlib.util">tests\unit\test_admin_provisioning.py:114: in test_local_command_rejects_mismatched_passwords
+    command = admin_cli()
+              ^^^^^^^^^^^
+tests\unit\test_admin_provisioning.py:29: in admin_cli
+    assert importlib.util.find_spec("app.create_admin") is not None, "Local admin provisioning command is not implemented"
+E   AssertionError: Local admin provisioning command is not implemented
+E   assert None is not None
+E    +  where None = &lt;function find_spec at 0x0000016F91312140&gt;('app.create_admin')
+E    +    where &lt;function find_spec at 0x0000016F91312140&gt; = &lt;module 'importlib.util' (frozen)&gt;.find_spec
+E    +      where &lt;module 'importlib.util' (frozen)&gt; = importlib.util</failure></testcase><testcase classname="tests.unit.test_admin_provisioning" name="test_local_command_rejects_invalid_credentials_without_echoing_them[invalid-email]" time="0.003"><failure message="AssertionError: Local admin provisioning command is not implemented&#10;assert None is not None&#10; +  where None = &lt;function find_spec at 0x0000016F91312140&gt;('app.create_admin')&#10; +    where &lt;function find_spec at 0x0000016F91312140&gt; = &lt;module 'importlib.util' (frozen)&gt;.find_spec&#10; +      where &lt;module 'importlib.util' (frozen)&gt; = importlib.util">tests\unit\test_admin_provisioning.py:129: in test_local_command_rejects_invalid_credentials_without_echoing_them
+    command = admin_cli()
+              ^^^^^^^^^^^
+tests\unit\test_admin_provisioning.py:29: in admin_cli
+    assert importlib.util.find_spec("app.create_admin") is not None, "Local admin provisioning command is not implemented"
+E   AssertionError: Local admin provisioning command is not implemented
+E   assert None is not None
+E    +  where None = &lt;function find_spec at 0x0000016F91312140&gt;('app.create_admin')
+E    +    where &lt;function find_spec at 0x0000016F91312140&gt; = &lt;module 'importlib.util' (frozen)&gt;.find_spec
+E    +      where &lt;module 'importlib.util' (frozen)&gt; = importlib.util</failure></testcase><testcase classname="tests.unit.test_admin_provisioning" name="test_local_command_rejects_invalid_credentials_without_echoing_them[weak-password]" time="0.003"><failure message="AssertionError: Local admin provisioning command is not implemented&#10;assert None is not None&#10; +  where None = &lt;function find_spec at 0x0000016F91312140&gt;('app.create_admin')&#10; +    where &lt;function find_spec at 0x0000016F91312140&gt; = &lt;module 'importlib.util' (frozen)&gt;.find_spec&#10; +      where &lt;module 'importlib.util' (frozen)&gt; = importlib.util">tests\unit\test_admin_provisioning.py:129: in test_local_command_rejects_invalid_credentials_without_echoing_them
+    command = admin_cli()
+              ^^^^^^^^^^^
+tests\unit\test_admin_provisioning.py:29: in admin_cli
+    assert importlib.util.find_spec("app.create_admin") is not None, "Local admin provisioning command is not implemented"
+E   AssertionError: Local admin provisioning command is not implemented
+E   assert None is not None
+E    +  where None = &lt;function find_spec at 0x0000016F91312140&gt;('app.create_admin')
+E    +    where &lt;function find_spec at 0x0000016F91312140&gt; = &lt;module 'importlib.util' (frozen)&gt;.find_spec
+E    +      where &lt;module 'importlib.util' (frozen)&gt; = importlib.util</failure></testcase><testcase classname="tests.unit.test_admin_provisioning" name="test_local_command_fails_closed_if_password_cannot_be_hidden" time="0.003"><failure message="AssertionError: Local admin provisioning command is not implemented&#10;assert None is not None&#10; +  where None = &lt;function find_spec at 0x0000016F91312140&gt;('app.create_admin')&#10; +    where &lt;function find_spec at 0x0000016F91312140&gt; = &lt;module 'importlib.util' (frozen)&gt;.find_spec&#10; +      where &lt;module 'importlib.util' (frozen)&gt; = importlib.util">tests\unit\test_admin_provisioning.py:138: in test_local_command_fails_closed_if_password_cannot_be_hidden
+    command = admin_cli()
+              ^^^^^^^^^^^
+tests\unit\test_admin_provisioning.py:29: in admin_cli
+    assert importlib.util.find_spec("app.create_admin") is not None, "Local admin provisioning command is not implemented"
+E   AssertionError: Local admin provisioning command is not implemented
+E   assert None is not None
+E    +  where None = &lt;function find_spec at 0x0000016F91312140&gt;('app.create_admin')
+E    +    where &lt;function find_spec at 0x0000016F91312140&gt; = &lt;module 'importlib.util' (frozen)&gt;.find_spec
+E    +      where &lt;module 'importlib.util' (frozen)&gt; = importlib.util</failure></testcase></testsuite></testsuites>
