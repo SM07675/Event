@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="eventhub-backend" errors="0" failures="22" skipped="0" tests="38" time="1.197" timestamp="2026-12-11T18:23:06.927693+05:30" hostname="Sarvesh"><testcase classname="tests.integration.test_api_smoke" name="test_openapi_schema_is_available" time="0.373" /><testcase classname="tests.integration.test_database" name="test_connects_to_configured_file_backed_sqlite_database" time="0.025" /><testcase classname="tests.integration.test_database" name="test_explicit_database_url_creates_missing_parent_directories" time="0.005" /><testcase classname="tests.integration.test_database" name="test_sqlite_foreign_keys_are_enabled_for_database_connections" time="0.003" /><testcase classname="tests.integration.test_database" name="test_committed_data_persists_after_database_is_reopened" time="0.017" /><testcase classname="tests.integration.test_database" name="test_session_is_independent_and_closed_after_normal_exit" time="0.004" /><testcase classname="tests.integration.test_database" name="test_exception_rolls_back_changes_preserves_committed_data_and_closes_session" time="0.015" /><testcase classname="tests.integration.test_database" name="test_constraint_failure_rolls_back_the_entire_transaction" time="0.010" /><testcase classname="tests.integration.test_registration" name="test_registration_endpoint_is_documented_in_openapi" time="0.002"><failure message="AssertionError: assert '/api/auth/register' in {}">tests\integration\test_registration.py:40: in test_registration_endpoint_is_documented_in_openapi
+    assert REGISTER_URL in app.openapi()["paths"]
+E   AssertionError: assert '/api/auth/register' in {}</failure></testcase><testcase classname="tests.integration.test_registration" name="test_successful_registration_returns_safe_public_user" time="0.007"><failure message="AssertionError: {&quot;detail&quot;:&quot;Not Found&quot;}&#10;assert 404 == 201&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">tests\integration\test_registration.py:45: in test_successful_registration_returns_safe_public_user
+    user = register(api_client)
+           ^^^^^^^^^^^^^^^^^^^^
+tests\integration\test_registration.py:19: in register
+    assert response.status_code == 201, response.text
+E   AssertionError: {"detail":"Not Found"}
+E   assert 404 == 201
+E    +  where 404 = &lt;Response [404 Not Found]&gt;.status_code</failure></testcase><testcase classname="tests.integration.test_registration" name="test_duplicate_email_is_rejected[exact]" time="0.006"><failure message="AssertionError: {&quot;detail&quot;:&quot;Not Found&quot;}&#10;assert 404 == 201&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">tests\integration\test_registration.py:56: in test_duplicate_email_is_rejected
+    register(api_client)
+tests\integration\test_registration.py:19: in register
+    assert response.status_code == 201, response.text
+E   AssertionError: {"detail":"Not Found"}
+E   assert 404 == 201
+E    +  where 404 = &lt;Response [404 Not Found]&gt;.status_code</failure></testcase><testcase classname="tests.integration.test_registration" name="test_duplicate_email_is_rejected[different-case]" time="0.006"><failure message="AssertionError: {&quot;detail&quot;:&quot;Not Found&quot;}&#10;assert 404 == 201&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">tests\integration\test_registration.py:56: in test_duplicate_email_is_rejected
+    register(api_client)
+tests\integration\test_registration.py:19: in register
+    assert response.status_code == 201, response.text
+E   AssertionError: {"detail":"Not Found"}
+E   assert 404 == 201
+E    +  where 404 = &lt;Response [404 Not Found]&gt;.status_code</failure></testcase><testcase classname="tests.integration.test_registration" name="test_invalid_email_is_rejected[malformed]" time="0.005"><failure message="AssertionError: {&quot;detail&quot;:&quot;Not Found&quot;}&#10;assert 404 == 422&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">tests\integration\test_registration.py:77: in test_invalid_email_is_rejected
+    assert response.status_code == 422, response.text
+E   AssertionError: {"detail":"Not Found"}
+E   assert 404 == 422
+E    +  where 404 = &lt;Response [404 Not Found]&gt;.status_code</failure></testcase><testcase classname="tests.integration.test_registration" name="test_invalid_email_is_rejected[missing-domain]" time="0.007"><failure message="AssertionError: {&quot;detail&quot;:&quot;Not Found&quot;}&#10;assert 404 == 422&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">tests\integration\test_registration.py:77: in test_invalid_email_is_rejected
+    assert response.status_code == 422, response.text
+E   AssertionError: {"detail":"Not Found"}
+E   assert 404 == 422
+E    +  where 404 = &lt;Response [404 Not Found]&gt;.status_code</failure></testcase><testcase classname="tests.integration.test_registration" name="test_invalid_email_is_rejected[missing-local-part]" time="0.007"><failure message="AssertionError: {&quot;detail&quot;:&quot;Not Found&quot;}&#10;assert 404 == 422&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">tests\integration\test_registration.py:77: in test_invalid_email_is_rejected
+    assert response.status_code == 422, response.text
+E   AssertionError: {"detail":"Not Found"}
+E   assert 404 == 422
+E    +  where 404 = &lt;Response [404 Not Found]&gt;.status_code</failure></testcase><testcase classname="tests.integration.test_registration" name="test_invalid_email_is_rejected[empty]" time="0.007"><failure message="AssertionError: {&quot;detail&quot;:&quot;Not Found&quot;}&#10;assert 404 == 422&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">tests\integration\test_registration.py:77: in test_invalid_email_is_rejected
+    assert response.status_code == 422, response.text
+E   AssertionError: {"detail":"Not Found"}
+E   assert 404 == 422
+E    +  where 404 = &lt;Response [404 Not Found]&gt;.status_code</failure></testcase><testcase classname="tests.integration.test_registration" name="test_missing_registration_fields_are_rejected[missing-password]" time="0.005"><failure message="AssertionError: {&quot;detail&quot;:&quot;Not Found&quot;}&#10;assert 404 == 422&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">tests\integration\test_registration.py:87: in test_missing_registration_fields_are_rejected
+    assert response.status_code == 422, response.text
+E   AssertionError: {"detail":"Not Found"}
+E   assert 404 == 422
+E    +  where 404 = &lt;Response [404 Not Found]&gt;.status_code</failure></testcase><testcase classname="tests.integration.test_registration" name="test_missing_registration_fields_are_rejected[missing-email]" time="0.006"><failure message="AssertionError: {&quot;detail&quot;:&quot;Not Found&quot;}&#10;assert 404 == 422&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">tests\integration\test_registration.py:87: in test_missing_registration_fields_are_rejected
+    assert response.status_code == 422, response.text
+E   AssertionError: {"detail":"Not Found"}
+E   assert 404 == 422
+E    +  where 404 = &lt;Response [404 Not Found]&gt;.status_code</failure></testcase><testcase classname="tests.integration.test_registration" name="test_missing_registration_fields_are_rejected[missing-both]" time="0.006"><failure message="AssertionError: {&quot;detail&quot;:&quot;Not Found&quot;}&#10;assert 404 == 422&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">tests\integration\test_registration.py:87: in test_missing_registration_fields_are_rejected
+    assert response.status_code == 422, response.text
+E   AssertionError: {"detail":"Not Found"}
+E   assert 404 == 422
+E    +  where 404 = &lt;Response [404 Not Found]&gt;.status_code</failure></testcase><testcase classname="tests.integration.test_registration" name="test_weak_password_is_rejected[empty]" time="0.006"><failure message="AssertionError: {&quot;detail&quot;:&quot;Not Found&quot;}&#10;assert 404 == 422&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">tests\integration\test_registration.py:96: in test_weak_password_is_rejected
+    assert response.status_code == 422, response.text
+E   AssertionError: {"detail":"Not Found"}
+E   assert 404 == 422
+E    +  where 404 = &lt;Response [404 Not Found]&gt;.status_code</failure></testcase><testcase classname="tests.integration.test_registration" name="test_weak_password_is_rejected[short]" time="0.007"><failure message="AssertionError: {&quot;detail&quot;:&quot;Not Found&quot;}&#10;assert 404 == 422&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">tests\integration\test_registration.py:96: in test_weak_password_is_rejected
+    assert response.status_code == 422, response.text
+E   AssertionError: {"detail":"Not Found"}
+E   assert 404 == 422
+E    +  where 404 = &lt;Response [404 Not Found]&gt;.status_code</failure></testcase><testcase classname="tests.integration.test_registration" name="test_weak_password_is_rejected[eight-digit-password]" time="0.006"><failure message="AssertionError: {&quot;detail&quot;:&quot;Not Found&quot;}&#10;assert 404 == 422&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">tests\integration\test_registration.py:96: in test_weak_password_is_rejected
+    assert response.status_code == 422, response.text
+E   AssertionError: {"detail":"Not Found"}
+E   assert 404 == 422
+E    +  where 404 = &lt;Response [404 Not Found]&gt;.status_code</failure></testcase><testcase classname="tests.integration.test_registration" name="test_weak_password_is_rejected[eleven-character-boundary]" time="0.006"><failure message="AssertionError: {&quot;detail&quot;:&quot;Not Found&quot;}&#10;assert 404 == 422&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">tests\integration\test_registration.py:96: in test_weak_password_is_rejected
+    assert response.status_code == 422, response.text
+E   AssertionError: {"detail":"Not Found"}
+E   assert 404 == 422
+E    +  where 404 = &lt;Response [404 Not Found]&gt;.status_code</failure></testcase><testcase classname="tests.integration.test_registration" name="test_twelve_character_password_is_accepted" time="0.007"><failure message="AssertionError: {&quot;detail&quot;:&quot;Not Found&quot;}&#10;assert 404 == 201&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">tests\integration\test_registration.py:100: in test_twelve_character_password_is_accepted
+    user = register(api_client, password="Strong12!AbC")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\integration\test_registration.py:19: in register
+    assert response.status_code == 201, response.text
+E   AssertionError: {"detail":"Not Found"}
+E   assert 404 == 201
+E    +  where 404 = &lt;Response [404 Not Found]&gt;.status_code</failure></testcase><testcase classname="tests.integration.test_registration" name="test_invalid_input_types_are_rejected[non-string-email]" time="0.006"><failure message="AssertionError: {&quot;detail&quot;:&quot;Not Found&quot;}&#10;assert 404 == 422&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">tests\integration\test_registration.py:111: in test_invalid_input_types_are_rejected
+    assert response.status_code == 422, response.text
+E   AssertionError: {"detail":"Not Found"}
+E   assert 404 == 422
+E    +  where 404 = &lt;Response [404 Not Found]&gt;.status_code</failure></testcase><testcase classname="tests.integration.test_registration" name="test_invalid_input_types_are_rejected[non-string-password]" time="0.007"><failure message="AssertionError: {&quot;detail&quot;:&quot;Not Found&quot;}&#10;assert 404 == 422&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">tests\integration\test_registration.py:111: in test_invalid_input_types_are_rejected
+    assert response.status_code == 422, response.text
+E   AssertionError: {"detail":"Not Found"}
+E   assert 404 == 422
+E    +  where 404 = &lt;Response [404 Not Found]&gt;.status_code</failure></testcase><testcase classname="tests.integration.test_registration" name="test_passwords_are_securely_hashed_and_individually_salted" time="0.006"><failure message="AssertionError: {&quot;detail&quot;:&quot;Not Found&quot;}&#10;assert 404 == 201&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">tests\integration\test_registration.py:115: in test_passwords_are_securely_hashed_and_individually_salted
+    register(api_client)
+tests\integration\test_registration.py:19: in register
+    assert response.status_code == 201, response.text
+E   AssertionError: {"detail":"Not Found"}
+E   assert 404 == 201
+E    +  where 404 = &lt;Response [404 Not Found]&gt;.status_code</failure></testcase><testcase classname="tests.integration.test_registration" name="test_registered_user_persists_in_file_backed_database" time="0.007"><failure message="AssertionError: {&quot;detail&quot;:&quot;Not Found&quot;}&#10;assert 404 == 201&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">tests\integration\test_registration.py:132: in test_registered_user_persists_in_file_backed_database
+    user = register(api_client)
+           ^^^^^^^^^^^^^^^^^^^^
+tests\integration\test_registration.py:19: in register
+    assert response.status_code == 201, response.text
+E   AssertionError: {"detail":"Not Found"}
+E   assert 404 == 201
+E    +  where 404 = &lt;Response [404 Not Found]&gt;.status_code</failure></testcase><testcase classname="tests.integration.test_registration" name="test_public_registration_cannot_assign_administrator_privileges[role]" time="0.006"><failure message="AssertionError: {&quot;detail&quot;:&quot;Not Found&quot;}&#10;assert 404 == 422&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">tests\integration\test_registration.py:148: in test_public_registration_cannot_assign_administrator_privileges
+    assert response.status_code == 422, response.text
+E   AssertionError: {"detail":"Not Found"}
+E   assert 404 == 422
+E    +  where 404 = &lt;Response [404 Not Found]&gt;.status_code</failure></testcase><testcase classname="tests.integration.test_registration" name="test_public_registration_cannot_assign_administrator_privileges[flag]" time="0.006"><failure message="AssertionError: {&quot;detail&quot;:&quot;Not Found&quot;}&#10;assert 404 == 422&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">tests\integration\test_registration.py:148: in test_public_registration_cannot_assign_administrator_privileges
+    assert response.status_code == 422, response.text
+E   AssertionError: {"detail":"Not Found"}
+E   assert 404 == 422
+E    +  where 404 = &lt;Response [404 Not Found]&gt;.status_code</failure></testcase><testcase classname="tests.unit.test_database_configuration" name="test_database_rejects_nonpersistent_or_unsupported_urls[missing-file]" time="0.002" /><testcase classname="tests.unit.test_database_configuration" name="test_database_rejects_nonpersistent_or_unsupported_urls[empty-file]" time="0.002" /><testcase classname="tests.unit.test_database_configuration" name="test_database_rejects_nonpersistent_or_unsupported_urls[in-memory]" time="0.002" /><testcase classname="tests.unit.test_database_configuration" name="test_database_rejects_nonpersistent_or_unsupported_urls[non-sqlite]" time="0.002" /><testcase classname="tests.unit.test_database_configuration" name="test_database_default_is_persistent_when_environment_is_unset" time="0.004" /><testcase classname="tests.unit.test_test_environment" name="test_test_environment_uses_a_temporary_database_path" time="0.002" /><testcase classname="tests.unit.test_test_environment" name="test_database_target_is_fresh_for_each_test[first test]" time="0.004" /><testcase classname="tests.unit.test_test_environment" name="test_database_target_is_fresh_for_each_test[second test]" time="0.004" /></testsuite></testsuites>
