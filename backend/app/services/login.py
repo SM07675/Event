@@ -21,6 +21,17 @@ _password_hasher = PasswordHash.recommended()
 _dummy_password_hash = _password_hasher.hash(token_urlsafe(32))
 
 
+def _verify_password(password: str, encoded: str) -> bool:
+    """Verify a credential without exposing errors from a damaged stored hash."""
+    try:
+        return _password_hasher.verify(password, encoded)
+    except (UnknownHashError, HashVerificationError):
+        # Fail closed and retain a comparable verification workload even when
+        # the stored hash is unusable. No library error details escape.
+        _password_hasher.verify(password, _dummy_password_hash)
+        return False
+
+
 def authenticate_user(database: Database, request: LoginRequest) -> AuthenticatedUser:
     email = str(request.email).casefold()
     password = request.password.get_secret_value()
@@ -31,12 +42,7 @@ def authenticate_user(database: Database, request: LoginRequest) -> Authenticate
         ).one_or_none()
 
     encoded = user.password_hash if user is not None else _dummy_password_hash
-    try:
-        verified = _password_hasher.verify(password, encoded)
-    except (UnknownHashError, HashVerificationError):
-        # A damaged stored hash must not expose account existence or credentials.
-        _password_hasher.verify(password, _dummy_password_hash)
-        verified = False
+    verified = _verify_password(password, encoded)
 
     if not verified or user is None:
         raise InvalidCredentialsError
