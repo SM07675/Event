@@ -31,3 +31,8 @@ class AuthenticatedUser(BaseModel):
     id: int
     email: str
     role: Literal["user", "admin"]
+
+
+class LoginResponse(AuthenticatedUser):
+    access_token: str
+    token_type: Literal["bearer"] = "bearer"

@@ -9,10 +9,12 @@ from fastapi.responses import JSONResponse
 from app.database import Database
 from app.models import Base
 from app.routes.auth import router as auth_router
+from app.services.tokens import JWTSettings
 
 
 @asynccontextmanager
 async def lifespan(application: FastAPI):
+    application.state.jwt_settings = JWTSettings.from_environment()
     database = Database()
     try:
         Base.metadata.create_all(database.engine)
