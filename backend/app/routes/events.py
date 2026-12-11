@@ -1,13 +1,13 @@
-"""Administrator-only event creation endpoint."""
+"""Administrator event creation and authenticated upcoming event listing."""
 
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, status
 
 from app.database import Database
-from app.dependencies import get_database, require_admin
+from app.dependencies import get_current_user, get_database, require_admin
 from app.schemas import EventCreateRequest, EventResponse
-from app.services.events import DuplicateEventCodeError, create_event
+from app.services.events import DuplicateEventCodeError, create_event, list_upcoming_events
 
 
 router = APIRouter(prefix="/api/events", tags=["Events"])
@@ -24,3 +24,8 @@ def create(payload: EventCreateRequest, database: Annotated[Database, Depends(ge
         return create_event(database, payload)
     except DuplicateEventCodeError:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Event code is already in use") from None
+
+
+@router.get("", response_model=list[EventResponse], dependencies=[Depends(get_current_user)])
+def list_upcoming(database: Annotated[Database, Depends(get_database)]) -> list[EventResponse]:
+    return list_upcoming_events(database)
