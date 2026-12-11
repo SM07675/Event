@@ -1,7 +1,9 @@
-"""Transactional event creation."""
+"""Event persistence and upcoming event queries."""
 
 import sqlite3
+from datetime import datetime, timezone
 
+from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
 from app.database import Database
@@ -25,3 +27,12 @@ def create_event(database: Database, request: EventCreateRequest) -> EventRespon
         if getattr(exc.orig, "sqlite_errorcode", None) == sqlite3.SQLITE_CONSTRAINT_UNIQUE:
             raise DuplicateEventCodeError from exc
         raise
+
+
+def list_upcoming_events(database: Database) -> list[EventResponse]:
+    """Return events that have not started, regardless of seat availability."""
+    # SQLite stores UTC without an offset. Compare against the same representation.
+    cutoff = datetime.now(timezone.utc).replace(tzinfo=None)
+    with database.session() as session:
+        events = session.scalars(select(Event).where(Event.date_time > cutoff))
+        return [EventResponse.model_validate(event) for event in events]
