@@ -8,6 +8,7 @@ from sqlalchemy import select
 
 from app.database import Database
 from app.models import User
+from app.roles import is_valid_role
 from app.schemas import AuthenticatedUser, LoginRequest
 
 
@@ -44,7 +45,7 @@ def authenticate_user(database: Database, request: LoginRequest) -> Authenticate
     encoded = user.password_hash if user is not None else _dummy_password_hash
     verified = _verify_password(password, encoded)
 
-    if not verified or user is None or user.role not in ("user", "admin"):
+    if not verified or user is None or not is_valid_role(user.role):
         raise InvalidCredentialsError
 
     return AuthenticatedUser(id=user.id, email=user.email, role=user.role)
