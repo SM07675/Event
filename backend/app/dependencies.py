@@ -15,6 +15,10 @@ from app.services.tokens import InvalidTokenError, JWTSettings, decode_access_to
 _bearer = HTTPBearer(auto_error=False)
 
 
+def _permission_denied() -> HTTPException:
+    return HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Insufficient permissions")
+
+
 def get_database(request: Request) -> Database:
     return request.app.state.database
 
@@ -46,4 +50,16 @@ def get_current_user(
             headers={"WWW-Authenticate": "Bearer"},
         ) from None
 
+    # Reject corrupted or unknown persisted roles before constructing the
+    # public identity. A valid signature alone cannot grant permissions.
+    if user.role not in ("user", "admin"):
+        raise _permission_denied()
+
     return AuthenticatedUser(id=user.id, email=user.email, role=user.role)
+
+
+def require_admin(user: Annotated[AuthenticatedUser, Depends(get_current_user)]) -> AuthenticatedUser:
+    """Authorize only the current, trusted database administrator role."""
+    if user.role != "admin":
+        raise _permission_denied()
+    return user
