@@ -1,5 +1,36 @@
-"""FastAPI application entry point; business routes are added in later TDD phases."""
+"""FastAPI application entry point and database lifecycle."""
 
-from fastapi import FastAPI
+from contextlib import asynccontextmanager
 
-app = FastAPI(title="EventHub API", version="0.1.0")
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+
+from app.database import Database
+from app.models import Base
+from app.routes.auth import router as auth_router
+
+
+@asynccontextmanager
+async def lifespan(application: FastAPI):
+    database = Database()
+    try:
+        Base.metadata.create_all(database.engine)
+        application.state.database = database
+        yield
+    finally:
+        database.dispose()
+
+
+app = FastAPI(title="EventHub API", version="0.1.0", lifespan=lifespan)
+app.include_router(auth_router)
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error_handler(_request: Request, exc: RequestValidationError) -> JSONResponse:
+    # Never echo raw request values (particularly passwords) in error bodies.
+    details = [
+        {"loc": list(error["loc"]), "msg": error["msg"], "type": error["type"]}
+        for error in exc.errors()
+    ]
+    return JSONResponse(status_code=422, content={"detail": details})
