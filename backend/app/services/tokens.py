@@ -7,6 +7,9 @@ from datetime import datetime, timezone
 import jwt
 
 
+MAX_SQLITE_USER_ID = 2**63 - 1
+
+
 class InvalidTokenError(Exception):
     """The bearer token cannot authenticate a user."""
 
@@ -57,10 +60,18 @@ def decode_access_token(token: str, settings: JWTSettings) -> int:
             options={"require": ["sub", "iat", "exp"]},
         )
         # SQLite user IDs must be canonical positive, signed-64-bit integers.
-        user_id = int(claims["sub"])
-        if claims["sub"] != str(user_id) or not 0 < user_id <= 2**63 - 1:
+        subject = claims["sub"]
+        user_id = int(subject)
+        if subject != str(user_id) or not 0 < user_id <= MAX_SQLITE_USER_ID:
             raise InvalidTokenError
-        if type(claims["iat"]) is not int or type(claims["exp"]) is not int or claims["exp"] <= claims["iat"]:
+
+        issued_at = claims["iat"]
+        expires_at = claims["exp"]
+        if (
+            type(issued_at) is not int
+            or type(expires_at) is not int
+            or expires_at <= issued_at
+        ):
             raise InvalidTokenError
     except (jwt.InvalidTokenError, ValueError, TypeError, OverflowError):
         raise InvalidTokenError from None
