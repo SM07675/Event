@@ -1,0 +1,21 @@
+"""Administrator-only event creation endpoint."""
+
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, HTTPException, status
+
+from app.database import Database
+from app.dependencies import get_database, require_admin
+from app.schemas import EventCreateRequest, EventResponse
+from app.services.events import DuplicateEventCodeError, create_event
+
+
+router = APIRouter(prefix="/api/events", tags=["Events"])
+
+
+@router.post("", status_code=status.HTTP_201_CREATED, response_model=EventResponse, dependencies=[Depends(require_admin)])
+def create(payload: EventCreateRequest, database: Annotated[Database, Depends(get_database)]) -> EventResponse:
+    try:
+        return create_event(database, payload)
+    except DuplicateEventCodeError:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Event code is already in use") from None

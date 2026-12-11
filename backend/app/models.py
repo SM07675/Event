@@ -1,6 +1,9 @@
 """SQLAlchemy model definitions."""
 
-from sqlalchemy import String
+from datetime import datetime
+from decimal import Decimal
+
+from sqlalchemy import CheckConstraint, DateTime, Numeric, String
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -17,3 +20,22 @@ class User(Base):
     email: Mapped[str] = mapped_column(String(320), unique=True)
     password_hash: Mapped[str] = mapped_column(String(255))
     role: Mapped[str] = mapped_column(String(16), default="user")
+
+
+class Event(Base):
+    __tablename__ = "events"
+    __table_args__ = (
+        CheckConstraint("ticket_price >= 0", name="event_nonnegative_price"),
+        CheckConstraint("available_seats >= 0", name="event_nonnegative_seats"),
+        {"sqlite_autoincrement": True},
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    event_code: Mapped[str] = mapped_column(String, unique=True)
+    name: Mapped[str] = mapped_column(String)
+    venue: Mapped[str] = mapped_column(String)
+    category: Mapped[str] = mapped_column(String)
+    # SQLite stores UTC wall-clock values; the API restores the UTC offset.
+    date_time: Mapped[datetime] = mapped_column(DateTime)
+    ticket_price: Mapped[Decimal] = mapped_column(Numeric(12, 2))
+    available_seats: Mapped[int] = mapped_column()
