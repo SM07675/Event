@@ -18,3 +18,16 @@ class RegisteredUser(BaseModel):
     id: int
     email: str
     role: Literal["user"]
+
+
+class LoginRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    email: EmailStr
+    password: SecretStr = Field(min_length=1, max_length=128)
+
+
+class AuthenticatedUser(BaseModel):
+    id: int
+    email: str
+    role: Literal["user", "admin"]
