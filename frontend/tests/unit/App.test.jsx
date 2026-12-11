@@ -1,0 +1,16 @@
+import { screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { renderApp } from '../helpers/renderApp.jsx';
+
+describe('existing application shell', () => {
+  it('renders the EventHub heading with its accessible role', () => {
+    renderApp();
+    expect(screen.getByRole('heading', { level: 1, name: 'EventHub' })).toBeInTheDocument();
+  });
+
+  it('starts with a clean DOM and renders the setup message', () => {
+    expect(screen.queryByRole('heading', { name: 'EventHub' })).not.toBeInTheDocument();
+    renderApp();
+    expect(screen.getByText('Project setup in progress.')).toBeInTheDocument();
+  });
+});

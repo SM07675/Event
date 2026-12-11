@@ -1,0 +1,38 @@
+# Python and local virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Node and generated frontend assets
+node_modules/
+.npm-cache/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Local configuration, secrets and persistent database files
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.pem
+*.key
+
+# Editor, operating system and temporary files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+*.bundle
