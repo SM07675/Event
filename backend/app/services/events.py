@@ -8,7 +8,7 @@ from sqlalchemy.exc import IntegrityError
 
 from app.database import Database
 from app.models import Event
-from app.schemas import EventCreateRequest, EventResponse
+from app.schemas import EventCreateRequest, EventResponse, EventSearchFilters
 
 
 class DuplicateEventCodeError(Exception):
@@ -35,4 +35,27 @@ def list_upcoming_events(database: Database) -> list[EventResponse]:
     cutoff = datetime.now(timezone.utc).replace(tzinfo=None)
     with database.session() as session:
         events = session.scalars(select(Event).where(Event.date_time > cutoff))
+        return [EventResponse.model_validate(event) for event in events]
+
+
+def search_events(database: Database, filters: EventSearchFilters) -> list[EventResponse]:
+    """Apply all supplied filters in SQLite, without excluding sold-out events."""
+    cutoff = datetime.now(timezone.utc).replace(tzinfo=None)
+    statement = select(Event).where(Event.date_time > cutoff)
+
+    for column, value in ((Event.name, filters.name), (Event.venue, filters.venue), (Event.category, filters.category)):
+        if value is not None:
+            statement = statement.where(column.icontains(value, autoescape=True))
+
+    if filters.start_date is not None:
+        statement = statement.where(Event.date_time >= filters.start_date.replace(tzinfo=None))
+    if filters.end_date is not None:
+        statement = statement.where(Event.date_time <= filters.end_date.replace(tzinfo=None))
+    if filters.min_price is not None:
+        statement = statement.where(Event.ticket_price >= filters.min_price)
+    if filters.max_price is not None:
+        statement = statement.where(Event.ticket_price <= filters.max_price)
+
+    with database.session() as session:
+        events = session.scalars(statement)
         return [EventResponse.model_validate(event) for event in events]

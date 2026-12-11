@@ -2,12 +2,12 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from app.database import Database
 from app.dependencies import get_current_user, get_database, require_admin
-from app.schemas import EventCreateRequest, EventResponse
-from app.services.events import DuplicateEventCodeError, create_event, list_upcoming_events
+from app.schemas import EventCreateRequest, EventResponse, EventSearchFilters
+from app.services.events import DuplicateEventCodeError, create_event, list_upcoming_events, search_events
 
 
 router = APIRouter(prefix="/api/events", tags=["Events"])
@@ -29,3 +29,9 @@ def create(payload: EventCreateRequest, database: Annotated[Database, Depends(ge
 @router.get("", response_model=list[EventResponse], dependencies=[Depends(get_current_user)])
 def list_upcoming(database: Annotated[Database, Depends(get_database)]) -> list[EventResponse]:
     return list_upcoming_events(database)
+
+
+@router.get("/search", response_model=list[EventResponse], dependencies=[Depends(get_current_user)])
+def search(filters: Annotated[EventSearchFilters, Query()],
+           database: Annotated[Database, Depends(get_database)]) -> list[EventResponse]:
+    return search_events(database, filters)

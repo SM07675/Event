@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, SecretStr, StringConstraints, field_validator
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, SecretStr, StringConstraints, field_validator, model_validator
 
 from app.event_constraints import TICKET_PRICE_PRECISION, TICKET_PRICE_SCALE
 from app.roles import UserRole
@@ -87,3 +87,33 @@ class EventResponse(EventFields):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
+
+
+class EventSearchFilters(BaseModel):
+    """Optional filters for upcoming events, with inclusive range bounds."""
+
+    name: str | None = None
+    venue: str | None = None
+    category: str | None = None
+    start_date: datetime | None = None
+    end_date: datetime | None = None
+    min_price: Decimal | None = Field(default=None, ge=0, allow_inf_nan=False)
+    max_price: Decimal | None = Field(default=None, ge=0, allow_inf_nan=False)
+
+    @field_validator("start_date", "end_date")
+    @classmethod
+    def normalize_date_bound(cls, value: datetime | None) -> datetime | None:
+        if value is None:
+            return None
+        try:
+            return value.replace(tzinfo=value.tzinfo or timezone.utc).astimezone(timezone.utc)
+        except OverflowError:
+            raise ValueError("Date bound is outside the supported UTC range") from None
+
+    @model_validator(mode="after")
+    def validate_ranges(self):
+        if self.start_date is not None and self.end_date is not None and self.start_date > self.end_date:
+            raise ValueError("start_date must not be after end_date")
+        if self.min_price is not None and self.max_price is not None and self.min_price > self.max_price:
+            raise ValueError("min_price must not exceed max_price")
+        return self
