@@ -1,0 +1,1186 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="21" failures="19" errors="0" time="1.5823277">
+    <testsuite name="tests/integration/auth.test.jsx" timestamp="2026-12-12T04:23:25.608Z" hostname="Sarvesh" tests="19" failures="19" errors="0" skipped="0" time="1.3680262">
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; renders the login form with accessible email, password, submit, and register navigation" time="0.2371456">
+            <failure message="Unable to find an accessible element with the role &quot;heading&quot; and name `/sign in|log in/i`
+
+Here are the accessible roles:
+
+  main:
+
+  Name &quot;&quot;:
+  [36m&lt;main[39m
+    [33mclass[39m=[32m&quot;p-8&quot;[39m
+  [36m/&gt;[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name &quot;EventHub&quot;:
+  [36m&lt;h1[39m
+    [33mclass[39m=[32m&quot;text-3xl font-semibold&quot;[39m
+  [36m/&gt;[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name &quot;&quot;:
+  [36m&lt;p[39m
+    [33mclass[39m=[32m&quot;mt-2&quot;[39m
+  [36m/&gt;[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;main[39m
+      [33mclass[39m=[32m&quot;p-8&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;h1[39m
+        [33mclass[39m=[32m&quot;text-3xl font-semibold&quot;[39m
+      [36m&gt;[39m
+        [0mEventHub[0m
+      [36m&lt;/h1&gt;[39m
+      [36m&lt;p[39m
+        [33mclass[39m=[32m&quot;mt-2&quot;[39m
+      [36m&gt;[39m
+        [0mProject setup in progress.[0m
+      [36m&lt;/p&gt;[39m
+    [36m&lt;/main&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find an accessible element with the role &quot;heading&quot; and name `/sign in|log in/i`
+
+Here are the accessible roles:
+
+  main:
+
+  Name &quot;&quot;:
+  &lt;main
+    class=&quot;p-8&quot;
+  /&gt;
+
+  --------------------------------------------------
+  heading:
+
+  Name &quot;EventHub&quot;:
+  &lt;h1
+    class=&quot;text-3xl font-semibold&quot;
+  /&gt;
+
+  --------------------------------------------------
+  paragraph:
+
+  Name &quot;&quot;:
+  &lt;p
+    class=&quot;mt-2&quot;
+  /&gt;
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;main
+      class=&quot;p-8&quot;
+    &gt;
+      &lt;h1
+        class=&quot;text-3xl font-semibold&quot;
+      &gt;
+        EventHub
+      &lt;/h1&gt;
+      &lt;p
+        class=&quot;mt-2&quot;
+      &gt;
+        Project setup in progress.
+      &lt;/p&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/integration/auth.test.jsx:78:19
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; renders the registration form with accessible email, password, submit, and login navigation" time="0.0235748">
+            <failure message="Unable to find an accessible element with the role &quot;heading&quot; and name `/register|create account/i`
+
+Here are the accessible roles:
+
+  main:
+
+  Name &quot;&quot;:
+  [36m&lt;main[39m
+    [33mclass[39m=[32m&quot;p-8&quot;[39m
+  [36m/&gt;[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name &quot;EventHub&quot;:
+  [36m&lt;h1[39m
+    [33mclass[39m=[32m&quot;text-3xl font-semibold&quot;[39m
+  [36m/&gt;[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name &quot;&quot;:
+  [36m&lt;p[39m
+    [33mclass[39m=[32m&quot;mt-2&quot;[39m
+  [36m/&gt;[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;main[39m
+      [33mclass[39m=[32m&quot;p-8&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;h1[39m
+        [33mclass[39m=[32m&quot;text-3xl font-semibold&quot;[39m
+      [36m&gt;[39m
+        [0mEventHub[0m
+      [36m&lt;/h1&gt;[39m
+      [36m&lt;p[39m
+        [33mclass[39m=[32m&quot;mt-2&quot;[39m
+      [36m&gt;[39m
+        [0mProject setup in progress.[0m
+      [36m&lt;/p&gt;[39m
+    [36m&lt;/main&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find an accessible element with the role &quot;heading&quot; and name `/register|create account/i`
+
+Here are the accessible roles:
+
+  main:
+
+  Name &quot;&quot;:
+  &lt;main
+    class=&quot;p-8&quot;
+  /&gt;
+
+  --------------------------------------------------
+  heading:
+
+  Name &quot;EventHub&quot;:
+  &lt;h1
+    class=&quot;text-3xl font-semibold&quot;
+  /&gt;
+
+  --------------------------------------------------
+  paragraph:
+
+  Name &quot;&quot;:
+  &lt;p
+    class=&quot;mt-2&quot;
+  /&gt;
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;main
+      class=&quot;p-8&quot;
+    &gt;
+      &lt;h1
+        class=&quot;text-3xl font-semibold&quot;
+      &gt;
+        EventHub
+      &lt;/h1&gt;
+      &lt;p
+        class=&quot;mt-2&quot;
+      &gt;
+        Project setup in progress.
+      &lt;/p&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/integration/auth.test.jsx:89:19
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; validates required email and password fields on login and registration without calling the API" time="0.0180824">
+            <failure message="Unable to find an accessible element with the role &quot;button&quot; and name `/sign in|log in/i`
+
+Here are the accessible roles:
+
+  main:
+
+  Name &quot;&quot;:
+  [36m&lt;main[39m
+    [33mclass[39m=[32m&quot;p-8&quot;[39m
+  [36m/&gt;[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name &quot;EventHub&quot;:
+  [36m&lt;h1[39m
+    [33mclass[39m=[32m&quot;text-3xl font-semibold&quot;[39m
+  [36m/&gt;[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name &quot;&quot;:
+  [36m&lt;p[39m
+    [33mclass[39m=[32m&quot;mt-2&quot;[39m
+  [36m/&gt;[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;main[39m
+      [33mclass[39m=[32m&quot;p-8&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;h1[39m
+        [33mclass[39m=[32m&quot;text-3xl font-semibold&quot;[39m
+      [36m&gt;[39m
+        [0mEventHub[0m
+      [36m&lt;/h1&gt;[39m
+      [36m&lt;p[39m
+        [33mclass[39m=[32m&quot;mt-2&quot;[39m
+      [36m&gt;[39m
+        [0mProject setup in progress.[0m
+      [36m&lt;/p&gt;[39m
+    [36m&lt;/main&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find an accessible element with the role &quot;button&quot; and name `/sign in|log in/i`
+
+Here are the accessible roles:
+
+  main:
+
+  Name &quot;&quot;:
+  &lt;main
+    class=&quot;p-8&quot;
+  /&gt;
+
+  --------------------------------------------------
+  heading:
+
+  Name &quot;EventHub&quot;:
+  &lt;h1
+    class=&quot;text-3xl font-semibold&quot;
+  /&gt;
+
+  --------------------------------------------------
+  paragraph:
+
+  Name &quot;&quot;:
+  &lt;p
+    class=&quot;mt-2&quot;
+  /&gt;
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;main
+      class=&quot;p-8&quot;
+    &gt;
+      &lt;h1
+        class=&quot;text-3xl font-semibold&quot;
+      &gt;
+        EventHub
+      &lt;/h1&gt;
+      &lt;p
+        class=&quot;mt-2&quot;
+      &gt;
+        Project setup in progress.
+      &lt;/p&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/integration/auth.test.jsx:100:28
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; rejects invalid email addresses on registration and login without calling the API" time="0.0049424">
+            <failure message="Unable to find a label with the text of: /email/i
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;main[39m
+      [33mclass[39m=[32m&quot;p-8&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;h1[39m
+        [33mclass[39m=[32m&quot;text-3xl font-semibold&quot;[39m
+      [36m&gt;[39m
+        [0mEventHub[0m
+      [36m&lt;/h1&gt;[39m
+      [36m&lt;p[39m
+        [33mclass[39m=[32m&quot;mt-2&quot;[39m
+      [36m&gt;[39m
+        [0mProject setup in progress.[0m
+      [36m&lt;/p&gt;[39m
+    [36m&lt;/main&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find a label with the text of: /email/i
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;main
+      class=&quot;p-8&quot;
+    &gt;
+      &lt;h1
+        class=&quot;text-3xl font-semibold&quot;
+      &gt;
+        EventHub
+      &lt;/h1&gt;
+      &lt;p
+        class=&quot;mt-2&quot;
+      &gt;
+        Project setup in progress.
+      &lt;/p&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/integration/auth.test.jsx:120:29
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; enforces backend password length bounds (12-128 on registration, 1-128 on login)" time="0.0039064">
+            <failure message="Unable to find a label with the text of: /email/i
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;main[39m
+      [33mclass[39m=[32m&quot;p-8&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;h1[39m
+        [33mclass[39m=[32m&quot;text-3xl font-semibold&quot;[39m
+      [36m&gt;[39m
+        [0mEventHub[0m
+      [36m&lt;/h1&gt;[39m
+      [36m&lt;p[39m
+        [33mclass[39m=[32m&quot;mt-2&quot;[39m
+      [36m&gt;[39m
+        [0mProject setup in progress.[0m
+      [36m&lt;/p&gt;[39m
+    [36m&lt;/main&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find a label with the text of: /email/i
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;main
+      class=&quot;p-8&quot;
+    &gt;
+      &lt;h1
+        class=&quot;text-3xl font-semibold&quot;
+      &gt;
+        EventHub
+      &lt;/h1&gt;
+      &lt;p
+        class=&quot;mt-2&quot;
+      &gt;
+        Project setup in progress.
+      &lt;/p&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/integration/auth.test.jsx:143:29
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; registers a user through POST /api/auth/register and never exposes the password" time="0.0063052">
+            <failure message="Unable to find a label with the text of: /email/i
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;main[39m
+      [33mclass[39m=[32m&quot;p-8&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;h1[39m
+        [33mclass[39m=[32m&quot;text-3xl font-semibold&quot;[39m
+      [36m&gt;[39m
+        [0mEventHub[0m
+      [36m&lt;/h1&gt;[39m
+      [36m&lt;p[39m
+        [33mclass[39m=[32m&quot;mt-2&quot;[39m
+      [36m&gt;[39m
+        [0mProject setup in progress.[0m
+      [36m&lt;/p&gt;[39m
+    [36m&lt;/main&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find a label with the text of: /email/i
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;main
+      class=&quot;p-8&quot;
+    &gt;
+      &lt;h1
+        class=&quot;text-3xl font-semibold&quot;
+      &gt;
+        EventHub
+      &lt;/h1&gt;
+      &lt;p
+        class=&quot;mt-2&quot;
+      &gt;
+        Project setup in progress.
+      &lt;/p&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/integration/auth.test.jsx:187:29
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; displays duplicate email conflicts returned by POST /api/auth/register" time="0.0030395">
+            <failure message="Unable to find a label with the text of: /email/i
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;main[39m
+      [33mclass[39m=[32m&quot;p-8&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;h1[39m
+        [33mclass[39m=[32m&quot;text-3xl font-semibold&quot;[39m
+      [36m&gt;[39m
+        [0mEventHub[0m
+      [36m&lt;/h1&gt;[39m
+      [36m&lt;p[39m
+        [33mclass[39m=[32m&quot;mt-2&quot;[39m
+      [36m&gt;[39m
+        [0mProject setup in progress.[0m
+      [36m&lt;/p&gt;[39m
+    [36m&lt;/main&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find a label with the text of: /email/i
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;main
+      class=&quot;p-8&quot;
+    &gt;
+      &lt;h1
+        class=&quot;text-3xl font-semibold&quot;
+      &gt;
+        EventHub
+      &lt;/h1&gt;
+      &lt;p
+        class=&quot;mt-2&quot;
+      &gt;
+        Project setup in progress.
+      &lt;/p&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/integration/auth.test.jsx:213:29
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; logs in through POST /api/auth/login, stores JWT session safely, and redirects to events" time="0.0028776">
+            <failure message="Unable to find a label with the text of: /email/i
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;main[39m
+      [33mclass[39m=[32m&quot;p-8&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;h1[39m
+        [33mclass[39m=[32m&quot;text-3xl font-semibold&quot;[39m
+      [36m&gt;[39m
+        [0mEventHub[0m
+      [36m&lt;/h1&gt;[39m
+      [36m&lt;p[39m
+        [33mclass[39m=[32m&quot;mt-2&quot;[39m
+      [36m&gt;[39m
+        [0mProject setup in progress.[0m
+      [36m&lt;/p&gt;[39m
+    [36m&lt;/main&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find a label with the text of: /email/i
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;main
+      class=&quot;p-8&quot;
+    &gt;
+      &lt;h1
+        class=&quot;text-3xl font-semibold&quot;
+      &gt;
+        EventHub
+      &lt;/h1&gt;
+      &lt;p
+        class=&quot;mt-2&quot;
+      &gt;
+        Project setup in progress.
+      &lt;/p&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/integration/auth.test.jsx:237:29
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; handles 401 invalid credentials without storing a session or exposing the password" time="0.0027588">
+            <failure message="Unable to find a label with the text of: /email/i
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;main[39m
+      [33mclass[39m=[32m&quot;p-8&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;h1[39m
+        [33mclass[39m=[32m&quot;text-3xl font-semibold&quot;[39m
+      [36m&gt;[39m
+        [0mEventHub[0m
+      [36m&lt;/h1&gt;[39m
+      [36m&lt;p[39m
+        [33mclass[39m=[32m&quot;mt-2&quot;[39m
+      [36m&gt;[39m
+        [0mProject setup in progress.[0m
+      [36m&lt;/p&gt;[39m
+    [36m&lt;/main&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find a label with the text of: /email/i
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;main
+      class=&quot;p-8&quot;
+    &gt;
+      &lt;h1
+        class=&quot;text-3xl font-semibold&quot;
+      &gt;
+        EventHub
+      &lt;/h1&gt;
+      &lt;p
+        class=&quot;mt-2&quot;
+      &gt;
+        Project setup in progress.
+      &lt;/p&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/integration/auth.test.jsx:267:29
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; restores a valid JWT session via GET /api/auth/me and clears expired tokens" time="0.0029505">
+            <failure message="Unable to find a label with the text of: /email/i
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;main[39m
+      [33mclass[39m=[32m&quot;p-8&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;h1[39m
+        [33mclass[39m=[32m&quot;text-3xl font-semibold&quot;[39m
+      [36m&gt;[39m
+        [0mEventHub[0m
+      [36m&lt;/h1&gt;[39m
+      [36m&lt;p[39m
+        [33mclass[39m=[32m&quot;mt-2&quot;[39m
+      [36m&gt;[39m
+        [0mProject setup in progress.[0m
+      [36m&lt;/p&gt;[39m
+    [36m&lt;/main&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find a label with the text of: /email/i
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;main
+      class=&quot;p-8&quot;
+    &gt;
+      &lt;h1
+        class=&quot;text-3xl font-semibold&quot;
+      &gt;
+        EventHub
+      &lt;/h1&gt;
+      &lt;p
+        class=&quot;mt-2&quot;
+      &gt;
+        Project setup in progress.
+      &lt;/p&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ establishSession tests/integration/auth.test.jsx:55:27
+ ❯ tests/integration/auth.test.jsx:279:11
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; redirects already-authenticated users away from /login and /register" time="0.0024632">
+            <failure message="Unable to find a label with the text of: /email/i
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;main[39m
+      [33mclass[39m=[32m&quot;p-8&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;h1[39m
+        [33mclass[39m=[32m&quot;text-3xl font-semibold&quot;[39m
+      [36m&gt;[39m
+        [0mEventHub[0m
+      [36m&lt;/h1&gt;[39m
+      [36m&lt;p[39m
+        [33mclass[39m=[32m&quot;mt-2&quot;[39m
+      [36m&gt;[39m
+        [0mProject setup in progress.[0m
+      [36m&lt;/p&gt;[39m
+    [36m&lt;/main&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find a label with the text of: /email/i
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;main
+      class=&quot;p-8&quot;
+    &gt;
+      &lt;h1
+        class=&quot;text-3xl font-semibold&quot;
+      &gt;
+        EventHub
+      &lt;/h1&gt;
+      &lt;p
+        class=&quot;mt-2&quot;
+      &gt;
+        Project setup in progress.
+      &lt;/p&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ establishSession tests/integration/auth.test.jsx:55:27
+ ❯ tests/integration/auth.test.jsx:311:11
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; distinguishes regular user and administrator roles from the verified backend response" time="0.0026224">
+            <failure message="Unable to find a label with the text of: /email/i
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;main[39m
+      [33mclass[39m=[32m&quot;p-8&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;h1[39m
+        [33mclass[39m=[32m&quot;text-3xl font-semibold&quot;[39m
+      [36m&gt;[39m
+        [0mEventHub[0m
+      [36m&lt;/h1&gt;[39m
+      [36m&lt;p[39m
+        [33mclass[39m=[32m&quot;mt-2&quot;[39m
+      [36m&gt;[39m
+        [0mProject setup in progress.[0m
+      [36m&lt;/p&gt;[39m
+    [36m&lt;/main&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find a label with the text of: /email/i
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;main
+      class=&quot;p-8&quot;
+    &gt;
+      &lt;h1
+        class=&quot;text-3xl font-semibold&quot;
+      &gt;
+        EventHub
+      &lt;/h1&gt;
+      &lt;p
+        class=&quot;mt-2&quot;
+      &gt;
+        Project setup in progress.
+      &lt;/p&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ establishSession tests/integration/auth.test.jsx:55:27
+ ❯ tests/integration/auth.test.jsx:337:11
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; enforces protected route access for unauthenticated, regular user, and admin visitors" time="1.0165777">
+            <failure message="expected &apos;/events&apos; to be &apos;/login&apos; // Object.is equality
+
+Ignored nodes: comments, script, style
+[36m&lt;html&gt;[39m
+  [36m&lt;head /&gt;[39m
+  [36m&lt;body&gt;[39m
+    [36m&lt;div&gt;[39m
+      [36m&lt;main[39m
+        [33mclass[39m=[32m&quot;p-8&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;h1[39m
+          [33mclass[39m=[32m&quot;text-3xl font-semibold&quot;[39m
+        [36m&gt;[39m
+          [0mEventHub[0m
+        [36m&lt;/h1&gt;[39m
+        [36m&lt;p[39m
+          [33mclass[39m=[32m&quot;mt-2&quot;[39m
+        [36m&gt;[39m
+          [0mProject setup in progress.[0m
+        [36m&lt;/p&gt;[39m
+      [36m&lt;/main&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/body&gt;[39m
+[36m&lt;/html&gt;[39m" type="AssertionError">
+AssertionError: expected &apos;/events&apos; to be &apos;/login&apos; // Object.is equality
+
+Ignored nodes: comments, script, style
+&lt;html&gt;
+  &lt;head /&gt;
+  &lt;body&gt;
+    &lt;div&gt;
+      &lt;main
+        class=&quot;p-8&quot;
+      &gt;
+        &lt;h1
+          class=&quot;text-3xl font-semibold&quot;
+        &gt;
+          EventHub
+        &lt;/h1&gt;
+        &lt;p
+          class=&quot;mt-2&quot;
+        &gt;
+          Project setup in progress.
+        &lt;/p&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+
+Expected: &quot;/login&quot;
+Received: &quot;/events&quot;
+
+ ❯ tests/integration/auth.test.jsx:375:40
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; clears the JWT session and redirects to /login on logout" time="0.0045781">
+            <failure message="Unable to find a label with the text of: /email/i
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;main[39m
+      [33mclass[39m=[32m&quot;p-8&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;h1[39m
+        [33mclass[39m=[32m&quot;text-3xl font-semibold&quot;[39m
+      [36m&gt;[39m
+        [0mEventHub[0m
+      [36m&lt;/h1&gt;[39m
+      [36m&lt;p[39m
+        [33mclass[39m=[32m&quot;mt-2&quot;[39m
+      [36m&gt;[39m
+        [0mProject setup in progress.[0m
+      [36m&lt;/p&gt;[39m
+    [36m&lt;/main&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find a label with the text of: /email/i
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;main
+      class=&quot;p-8&quot;
+    &gt;
+      &lt;h1
+        class=&quot;text-3xl font-semibold&quot;
+      &gt;
+        EventHub
+      &lt;/h1&gt;
+      &lt;p
+        class=&quot;mt-2&quot;
+      &gt;
+        Project setup in progress.
+      &lt;/p&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ establishSession tests/integration/auth.test.jsx:55:27
+ ❯ tests/integration/auth.test.jsx:420:11
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; shows loading state and disables submission while an auth request is in flight" time="0.0033773">
+            <failure message="Unable to find a label with the text of: /email/i
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;main[39m
+      [33mclass[39m=[32m&quot;p-8&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;h1[39m
+        [33mclass[39m=[32m&quot;text-3xl font-semibold&quot;[39m
+      [36m&gt;[39m
+        [0mEventHub[0m
+      [36m&lt;/h1&gt;[39m
+      [36m&lt;p[39m
+        [33mclass[39m=[32m&quot;mt-2&quot;[39m
+      [36m&gt;[39m
+        [0mProject setup in progress.[0m
+      [36m&lt;/p&gt;[39m
+    [36m&lt;/main&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find a label with the text of: /email/i
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;main
+      class=&quot;p-8&quot;
+    &gt;
+      &lt;h1
+        class=&quot;text-3xl font-semibold&quot;
+      &gt;
+        EventHub
+      &lt;/h1&gt;
+      &lt;p
+        class=&quot;mt-2&quot;
+      &gt;
+        Project setup in progress.
+      &lt;/p&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/integration/auth.test.jsx:456:29
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; prevents duplicate API requests when a form is submitted repeatedly while pending" time="0.0024253">
+            <failure message="Unable to find a label with the text of: /email/i
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;main[39m
+      [33mclass[39m=[32m&quot;p-8&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;h1[39m
+        [33mclass[39m=[32m&quot;text-3xl font-semibold&quot;[39m
+      [36m&gt;[39m
+        [0mEventHub[0m
+      [36m&lt;/h1&gt;[39m
+      [36m&lt;p[39m
+        [33mclass[39m=[32m&quot;mt-2&quot;[39m
+      [36m&gt;[39m
+        [0mProject setup in progress.[0m
+      [36m&lt;/p&gt;[39m
+    [36m&lt;/main&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find a label with the text of: /email/i
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;main
+      class=&quot;p-8&quot;
+    &gt;
+      &lt;h1
+        class=&quot;text-3xl font-semibold&quot;
+      &gt;
+        EventHub
+      &lt;/h1&gt;
+      &lt;p
+        class=&quot;mt-2&quot;
+      &gt;
+        Project setup in progress.
+      &lt;/p&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/integration/auth.test.jsx:485:29
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; handles network failures, 500 server errors, and backend 422 validation responses safely" time="0.0023115">
+            <failure message="Unable to find a label with the text of: /email/i
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;main[39m
+      [33mclass[39m=[32m&quot;p-8&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;h1[39m
+        [33mclass[39m=[32m&quot;text-3xl font-semibold&quot;[39m
+      [36m&gt;[39m
+        [0mEventHub[0m
+      [36m&lt;/h1&gt;[39m
+      [36m&lt;p[39m
+        [33mclass[39m=[32m&quot;mt-2&quot;[39m
+      [36m&gt;[39m
+        [0mProject setup in progress.[0m
+      [36m&lt;/p&gt;[39m
+    [36m&lt;/main&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find a label with the text of: /email/i
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;main
+      class=&quot;p-8&quot;
+    &gt;
+      &lt;h1
+        class=&quot;text-3xl font-semibold&quot;
+      &gt;
+        EventHub
+      &lt;/h1&gt;
+      &lt;p
+        class=&quot;mt-2&quot;
+      &gt;
+        Project setup in progress.
+      &lt;/p&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/integration/auth.test.jsx:508:29
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; associates accessible labels, aria-invalid, and error descriptions on invalid inputs" time="0.021059">
+            <failure message="Unable to find an accessible element with the role &quot;button&quot; and name `/register|create account/i`
+
+Here are the accessible roles:
+
+  main:
+
+  Name &quot;&quot;:
+  [36m&lt;main[39m
+    [33mclass[39m=[32m&quot;p-8&quot;[39m
+  [36m/&gt;[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name &quot;EventHub&quot;:
+  [36m&lt;h1[39m
+    [33mclass[39m=[32m&quot;text-3xl font-semibold&quot;[39m
+  [36m/&gt;[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name &quot;&quot;:
+  [36m&lt;p[39m
+    [33mclass[39m=[32m&quot;mt-2&quot;[39m
+  [36m/&gt;[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;main[39m
+      [33mclass[39m=[32m&quot;p-8&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;h1[39m
+        [33mclass[39m=[32m&quot;text-3xl font-semibold&quot;[39m
+      [36m&gt;[39m
+        [0mEventHub[0m
+      [36m&lt;/h1&gt;[39m
+      [36m&lt;p[39m
+        [33mclass[39m=[32m&quot;mt-2&quot;[39m
+      [36m&gt;[39m
+        [0mProject setup in progress.[0m
+      [36m&lt;/p&gt;[39m
+    [36m&lt;/main&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find an accessible element with the role &quot;button&quot; and name `/register|create account/i`
+
+Here are the accessible roles:
+
+  main:
+
+  Name &quot;&quot;:
+  &lt;main
+    class=&quot;p-8&quot;
+  /&gt;
+
+  --------------------------------------------------
+  heading:
+
+  Name &quot;EventHub&quot;:
+  &lt;h1
+    class=&quot;text-3xl font-semibold&quot;
+  /&gt;
+
+  --------------------------------------------------
+  paragraph:
+
+  Name &quot;&quot;:
+  &lt;p
+    class=&quot;mt-2&quot;
+  /&gt;
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;main
+      class=&quot;p-8&quot;
+    &gt;
+      &lt;h1
+        class=&quot;text-3xl font-semibold&quot;
+      &gt;
+        EventHub
+      &lt;/h1&gt;
+      &lt;p
+        class=&quot;mt-2&quot;
+      &gt;
+        Project setup in progress.
+      &lt;/p&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/integration/auth.test.jsx:531:28
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; toggles password visibility without clearing the entered password" time="0.0045298">
+            <failure message="Unable to find a label with the text of: /^password$/i
+
+Ignored nodes: comments, script, style
+[36m&lt;div&gt;[39m
+  [36m&lt;main[39m
+    [33mclass[39m=[32m&quot;p-8&quot;[39m
+  [36m&gt;[39m
+    [36m&lt;h1[39m
+      [33mclass[39m=[32m&quot;text-3xl font-semibold&quot;[39m
+    [36m&gt;[39m
+      [0mEventHub[0m
+    [36m&lt;/h1&gt;[39m
+    [36m&lt;p[39m
+      [33mclass[39m=[32m&quot;mt-2&quot;[39m
+    [36m&gt;[39m
+      [0mProject setup in progress.[0m
+    [36m&lt;/p&gt;[39m
+  [36m&lt;/main&gt;[39m
+[36m&lt;/div&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find a label with the text of: /^password$/i
+
+Ignored nodes: comments, script, style
+&lt;div&gt;
+  &lt;main
+    class=&quot;p-8&quot;
+  &gt;
+    &lt;h1
+      class=&quot;text-3xl font-semibold&quot;
+    &gt;
+      EventHub
+    &lt;/h1&gt;
+    &lt;p
+      class=&quot;mt-2&quot;
+    &gt;
+      Project setup in progress.
+    &lt;/p&gt;
+  &lt;/main&gt;
+&lt;/div&gt;
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getAllByLabelText node_modules/@testing-library/dom/dist/queries/label-text.js:111:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/integration/auth.test.jsx:551:37
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/App.test.jsx" timestamp="2026-12-12T04:23:25.791Z" hostname="Sarvesh" tests="2" failures="0" errors="0" skipped="0" time="0.2143015">
+        <testcase classname="tests/unit/App.test.jsx" name="existing application shell &gt; renders the EventHub heading with its accessible role" time="0.2050939">
+        </testcase>
+        <testcase classname="tests/unit/App.test.jsx" name="existing application shell &gt; starts with a clean DOM and renders the setup message" time="0.0068838">
+        </testcase>
+    </testsuite>
+</testsuites>
