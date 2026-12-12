@@ -1,4 +1,5 @@
 import { useId, useRef, useState } from 'react';
+import { useDialogAction } from '../hooks/useDialogAction.js';
 import { addEventSeats } from '../services/eventsApi.js';
 import { getStoredToken } from '../services/sessionStorage.js';
 import { validateAddSeatsQuantity } from '../utils/adminEventValidation.js';
@@ -11,11 +12,12 @@ export default function AdminAddSeatsDialog({ event, onClose, onSeatsAdded, onUn
   const inputId = useId();
   const errorId = `${inputId}-error`;
   const seatsInputRef = useRef(null);
-  const submittingRef = useRef(false);
 
   const [rawSeats, setRawSeats] = useState('10');
-  const [errorMessage, setErrorMessage] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { errorMessage, setErrorMessage, clearError, isSubmitting, runAction } = useDialogAction({
+    defaultErrorMessage: 'Unable to add seats to this event. Please try again.',
+    onUnauthorized,
+  });
 
   const previewValidation = validateAddSeatsQuantity(rawSeats);
   const projectedTotal =
@@ -23,9 +25,6 @@ export default function AdminAddSeatsDialog({ event, onClose, onSeatsAdded, onUn
 
   const handleSubmit = async (submitEvent) => {
     submitEvent.preventDefault();
-    if (submittingRef.current) {
-      return;
-    }
 
     const validation = validateAddSeatsQuantity(rawSeats);
     if (validation.error) {
@@ -33,23 +32,10 @@ export default function AdminAddSeatsDialog({ event, onClose, onSeatsAdded, onUn
       return;
     }
 
-    submittingRef.current = true;
-    setIsSubmitting(true);
-    setErrorMessage('');
-
-    try {
+    await runAction(async () => {
       const updated = await addEventSeats(getStoredToken(), event.id, validation.seats);
       await onSeatsAdded(updated, validation.seats);
-    } catch (apiError) {
-      if (apiError?.status === 401) {
-        onUnauthorized?.();
-        return;
-      }
-      setErrorMessage(apiError?.message || 'Unable to add seats to this event. Please try again.');
-    } finally {
-      submittingRef.current = false;
-      setIsSubmitting(false);
-    }
+    });
   };
 
   return (
@@ -70,9 +56,11 @@ export default function AdminAddSeatsDialog({ event, onClose, onSeatsAdded, onUn
       </div>
 
       {errorMessage && (
-        <Alert variant="error" className="mt-4">
-          {errorMessage}
-        </Alert>
+        <div id={errorId}>
+          <Alert variant="error" className="mt-4">
+            {errorMessage}
+          </Alert>
+        </div>
       )}
 
       <form noValidate onSubmit={handleSubmit} className="mt-5 space-y-4">
@@ -92,7 +80,7 @@ export default function AdminAddSeatsDialog({ event, onClose, onSeatsAdded, onUn
             onChange={(changeEvent) => {
               setRawSeats(changeEvent.target.value);
               if (errorMessage) {
-                setErrorMessage('');
+                clearError();
               }
             }}
             aria-invalid={Boolean(errorMessage)}
