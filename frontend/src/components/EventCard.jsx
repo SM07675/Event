@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import { formatTicketPrice } from '../utils/bookingValidation.js';
 
 function formatEventDate(isoString) {
   const date = new Date(isoString);
@@ -13,14 +14,6 @@ function formatEventDate(isoString) {
   }).format(date);
   const timeLabel = `${String(date.getUTCHours()).padStart(2, '0')}:${String(date.getUTCMinutes()).padStart(2, '0')} UTC`;
   return { dateLabel, timeLabel };
-}
-
-function formatTicketPrice(price) {
-  const numeric = Number(price);
-  if (Number.isNaN(numeric)) {
-    return `$${price}`;
-  }
-  return `$${numeric.toFixed(2)}`;
 }
 
 function hasEventStarted(isoString) {
