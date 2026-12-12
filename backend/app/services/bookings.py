@@ -1,11 +1,12 @@
 """Atomic seat allocation and confirmed booking persistence."""
 
 from datetime import datetime, timezone
-from decimal import localcontext
+from decimal import Decimal, localcontext
 
-from sqlalchemy import update
+from sqlalchemy import select, update
 
 from app.database import Database
+from app.event_constraints import TICKET_PRICE_PRECISION, TICKET_PRICE_SCALE
 from app.models import Booking, Event
 from app.schemas import BookingRequest, BookingResponse
 from app.services.events import EventNotFoundError
@@ -13,6 +14,14 @@ from app.services.events import EventNotFoundError
 
 class EventUnavailableError(Exception):
     """The event has started or has too few seats."""
+
+
+def _total_price_text(unit_price: Decimal, tickets: int) -> str:
+    """Represent the historical total exactly, including the largest seat count."""
+    with localcontext() as context:
+        # The largest SQLite integer has 19 decimal digits.
+        context.prec = TICKET_PRICE_PRECISION + 19
+        return format(unit_price * tickets, f".{TICKET_PRICE_SCALE}f")
 
 
 def book_tickets(database: Database, user_id: int, event_id: int, request: BookingRequest) -> BookingResponse:
@@ -28,17 +37,18 @@ def book_tickets(database: Database, user_id: int, event_id: int, request: Booki
     with database.session() as session:
         price = session.scalars(reserve_seats).one_or_none()
         if price is None:
-            if session.get(Event, event_id) is None:
+            if session.scalar(select(Event.id).where(Event.id == event_id)) is None:
                 raise EventNotFoundError
             raise EventUnavailableError
 
-        # A 12-digit unit price times a 19-digit seat count fits in 31 digits.
-        with localcontext() as context:
-            context.prec = 31
-            total_price = format(price * tickets, ".2f")
-
-        booking = Booking(user_id=user_id, event_id=event_id, tickets=tickets,
-                          total_price=total_price, booked_at=booked_at, status="confirmed")
+        booking = Booking(
+            user_id=user_id,
+            event_id=event_id,
+            tickets=tickets,
+            total_price=_total_price_text(price, tickets),
+            booked_at=booked_at,
+            status="confirmed",
+        )
         session.add(booking)
         session.flush()
         return BookingResponse.model_validate(booking)
