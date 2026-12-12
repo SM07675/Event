@@ -6,6 +6,7 @@ import CancelBookingDialog from './CancelBookingDialog.jsx';
 import Alert from './ui/Alert.jsx';
 import AppLink from './ui/AppLink.jsx';
 import CardSkeletonGrid from './ui/CardSkeletonGrid.jsx';
+import PageHeaderCard from './ui/PageHeaderCard.jsx';
 
 export default function MyBookingsPage({ onNavigate, onUnauthorized }) {
   const [bookings, setBookings] = useState([]);
@@ -76,19 +77,15 @@ export default function MyBookingsPage({ onNavigate, onUnauthorized }) {
 
   return (
     <div className="space-y-6">
-      <section className="eh-glass-panel rounded-3xl border border-white/80 p-6 shadow-sm ring-1 ring-slate-200/75 sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5">
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900">My Bookings</h2>
-            <p className="mt-1 text-sm text-slate-600">
-              Review your confirmed and cancelled reservations or cancel eligible upcoming tickets.
-            </p>
-          </div>
+      <PageHeaderCard
+        title="My Bookings"
+        subtitle="Review your confirmed and cancelled reservations or cancel eligible upcoming tickets."
+        action={
           <span className="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
             {bookings.length} {bookings.length === 1 ? 'booking' : 'bookings'}
           </span>
-        </div>
-      </section>
+        }
+      />
 
       {confirmationMessage && <Alert variant="success">{confirmationMessage}</Alert>}
       {errorMessage && <Alert variant="error">{errorMessage}</Alert>}

@@ -96,4 +96,46 @@ describe('Phase 23 RED: Accessibility, touch-target, and contrast unit contracts
     expect(screen.getByText(/ticket price/i)).not.toHaveClass('text-slate-400');
     expect(screen.getByText(/original total/i)).not.toHaveClass('text-slate-400');
   });
+
+  it('keeps Tab trapped with empty/outside focus, blocks Escape while busy, and ignores unrelated keys', () => {
+    const onClose = vi.fn();
+    const { rerender } = render(
+      <ModalDialog titleId="empty-title" isBusy onClose={onClose}>
+        <h3 id="empty-title">No buttons</h3>
+      </ModalDialog>,
+    );
+
+    const tabOnEmpty = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true });
+    document.dispatchEvent(tabOnEmpty);
+    expect(tabOnEmpty.defaultPrevented).toBe(true);
+
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(onClose).not.toHaveBeenCalled();
+
+    rerender(
+      <div>
+        <button type="button">Outside trigger</button>
+        <ModalDialog titleId="trap-outside" onClose={onClose}>
+          <h3 id="trap-outside">Outside Recovery</h3>
+          <button type="button">First inner</button>
+          <button type="button">Last inner</button>
+        </ModalDialog>
+      </div>,
+    );
+
+    const outside = screen.getByRole('button', { name: /outside trigger/i });
+    const firstInner = screen.getByRole('button', { name: /first inner/i });
+    const lastInner = screen.getByRole('button', { name: /last inner/i });
+
+    outside.focus();
+    fireEvent.keyDown(document, { key: 'Tab' });
+    expect(firstInner).toHaveFocus();
+
+    outside.focus();
+    fireEvent.keyDown(document, { key: 'Tab', shiftKey: true });
+    expect(lastInner).toHaveFocus();
+
+    fireEvent.keyDown(document, { key: 'ArrowDown' });
+    expect(lastInner).toHaveFocus();
+  });
 });

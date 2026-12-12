@@ -7,6 +7,7 @@ import AdminEventFormDialog from './AdminEventFormDialog.jsx';
 import AdminEventTableRow from './AdminEventTableRow.jsx';
 import Alert from './ui/Alert.jsx';
 import CardSkeletonGrid from './ui/CardSkeletonGrid.jsx';
+import PageHeaderCard from './ui/PageHeaderCard.jsx';
 
 export default function AdminDashboard({ user, onUnauthorized }) {
   const [events, setEvents] = useState([]);
@@ -145,19 +146,15 @@ export default function AdminDashboard({ user, onUnauthorized }) {
 
   return (
     <div className="space-y-6">
-      <section className="eh-glass-panel rounded-3xl border border-white/80 p-6 shadow-sm ring-1 ring-slate-200/75 sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5">
-          <div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <h2 className="text-2xl font-bold tracking-tight text-slate-900">Admin Console</h2>
-              <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">
-                Administrator
-              </span>
-            </div>
-            <p className="mt-1 text-sm text-slate-600">
-              Manage events, pricing, schedules, and seat capacity for {user.email}.
-            </p>
-          </div>
+      <PageHeaderCard
+        title="Admin Console"
+        badge={
+          <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">
+            Administrator
+          </span>
+        }
+        subtitle={`Manage events, pricing, schedules, and seat capacity for ${user.email}.`}
+        action={
           <button
             type="button"
             onClick={handleOpenCreate}
@@ -165,8 +162,8 @@ export default function AdminDashboard({ user, onUnauthorized }) {
           >
             Create event
           </button>
-        </div>
-
+        }
+      >
         <dl className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="rounded-2xl border border-slate-200/80 bg-white/75 px-4 py-3.5 shadow-2xs">
             <dt className="text-xs font-semibold uppercase tracking-wide text-slate-600">Upcoming Events</dt>
@@ -181,7 +178,7 @@ export default function AdminDashboard({ user, onUnauthorized }) {
             <dd className="mt-1 text-2xl font-bold text-slate-900">{soldOutCount}</dd>
           </div>
         </dl>
-      </section>
+      </PageHeaderCard>
 
       {statusMessage && <Alert variant="success">{statusMessage}</Alert>}
       {errorMessage && (
