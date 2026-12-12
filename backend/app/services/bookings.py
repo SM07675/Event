@@ -4,9 +4,10 @@ from datetime import datetime, timezone
 from decimal import Decimal, localcontext
 
 from sqlalchemy import select, update
+from sqlalchemy.orm import Session
 
 from app.database import Database
-from app.event_constraints import TICKET_PRICE_PRECISION, TICKET_PRICE_SCALE
+from app.event_constraints import MAX_AVAILABLE_SEATS, TICKET_PRICE_PRECISION, TICKET_PRICE_SCALE
 from app.models import Booking, Event
 from app.schemas import BookingHistoryItem, BookingRequest, BookingResponse
 from app.services.events import EventNotFoundError
@@ -62,6 +63,24 @@ def book_tickets(database: Database, user_id: int, event_id: int, request: Booki
         return BookingResponse.model_validate(booking)
 
 
+def _restore_cancelled_booking_seats(session: Session, booking: Booking) -> None:
+    """Restore capacity only while the event is upcoming and the count fits."""
+    # The booking update has already acquired the SQLite writer lock.
+    now = datetime.now(timezone.utc).replace(tzinfo=None)
+    statement = (
+        update(Event)
+        .where(
+            Event.id == booking.event_id,
+            Event.date_time > now,
+            Event.available_seats <= MAX_AVAILABLE_SEATS - booking.tickets,
+        )
+        .values(available_seats=Event.available_seats + booking.tickets)
+        .returning(Event.id)
+    )
+    if session.scalar(statement) is None:
+        raise BookingCancellationConflict("Event has started or seats cannot be restored")
+
+
 def cancel_booking(database: Database, user_id: int, booking_id: int) -> BookingResponse:
     """Cancel a confirmed booking and restore its seats in the same transaction."""
     owned_booking = (Booking.id == booking_id, Booking.user_id == user_id)
@@ -79,18 +98,7 @@ def cancel_booking(database: Database, user_id: int, booking_id: int) -> Booking
                 raise BookingNotFoundError
             raise BookingCancellationConflict("Booking is already cancelled")
 
-        # Check the cutoff after the first write has acquired the SQLite writer lock.
-        now = datetime.now(timezone.utc).replace(tzinfo=None)
-        restore_seats = (
-            update(Event)
-            .where(Event.id == booking.event_id, Event.date_time > now,
-                   Event.available_seats <= (2**63 - 1) - booking.tickets)
-            .values(available_seats=Event.available_seats + booking.tickets)
-            .returning(Event.id)
-        )
-        if session.scalar(restore_seats) is None:
-            raise BookingCancellationConflict("Event has started or seats cannot be restored")
-
+        _restore_cancelled_booking_seats(session, booking)
         return BookingResponse.model_validate(booking)
 
 

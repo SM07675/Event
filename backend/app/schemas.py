@@ -6,7 +6,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, SecretStr, StringConstraints, field_validator, model_validator
 
-from app.event_constraints import TICKET_PRICE_PRECISION, TICKET_PRICE_SCALE
+from app.event_constraints import MAX_AVAILABLE_SEATS, TICKET_PRICE_PRECISION, TICKET_PRICE_SCALE
 from app.roles import UserRole
 
 
@@ -59,7 +59,7 @@ class EventFields(BaseModel):
     ticket_price: Decimal = Field(
         ge=0, max_digits=TICKET_PRICE_PRECISION, decimal_places=TICKET_PRICE_SCALE, allow_inf_nan=False
     )
-    available_seats: int = Field(strict=True, ge=0, le=2**63 - 1)
+    available_seats: int = Field(strict=True, ge=0, le=MAX_AVAILABLE_SEATS)
 
     @field_validator("date_time", mode="before")
     @classmethod
@@ -92,7 +92,7 @@ class EventResponse(EventFields):
 class BookingRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    tickets: int = Field(strict=True, ge=1, le=2**63 - 1)
+    tickets: int = Field(strict=True, ge=1, le=MAX_AVAILABLE_SEATS)
 
 
 class BookingResponse(BaseModel):
