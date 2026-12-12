@@ -557,7 +557,7 @@ Every backend and frontend feature followed strict **Red -> Green -> Refactor**:
 
 1. **Single-Node SQLite Locking**: File-backed SQLite handles atomic local transactions cleanly under single-server deployments, whereas horizontal multi-process scaling would require migrating `DATABASE_URL` to a client/server RDBMS (e.g., PostgreSQL) and generalizing SQLite constraint error code checks.
 2. **Assistive Technology Coverage Scope**: Automated `@axe-core/playwright` and JSDOM keyboard tests verify DOM accessibility, focus trapping, contrast ratios, and `prefers-reduced-motion`, but manual screen-reader walkthroughs (NVDA/VoiceOver) were not executed.
-3. **External ChatGPT Session History**: ChatGPT and ChatGPT Codex session transcripts from Phases 1–15 are not yet committed inside `prompts/` (see [AI Conversation History](prompts/README.md)).
+3. **AI conversation archive** is a pending submission requirement. Original ChatGPT and Codex exports are missing, and completeness of the Antigravity snapshot is unconfirmed. See the [archive inventory](prompts/README.md).
 
 ---
 
@@ -565,7 +565,7 @@ Every backend and frontend feature followed strict **Red -> Green -> Refactor**:
 
 ### Tools Used
 1. **ChatGPT**: Used for initial assessment specification analysis, architecture planning, phase roadmap breakdown, and TDD prompt preparation.
-2. **ChatGPT Codex**: Used across **Phases 1–15** to scaffold the repository, configure Pytest/Vitest infrastructure, and drive backend TDD cycles from SQLite persistence through booking cancellation (`41` Git commits with `Co-authored-by: ChatGPT <AI@users.noreply.github.com>`).
+2. **ChatGPT Codex**: Used across **Phases 1-15** to scaffold the repository, configure Pytest/Vitest infrastructure, and drive backend TDD cycles from SQLite persistence through booking cancellation. Codex also ran the Phase 25 verification and organized the archive inventory. The verified history through `a64d86e` contains `41` commits with `Co-authored-by: ChatGPT <AI@users.noreply.github.com>`.
 3. **Gemini in Antigravity**: Used from **Phase 16–24** after switching tools when the Codex usage limit was reached—covering backend admin seat management (`add-seats`), the complete React + Tailwind CSS SPA (authentication, dashboard/search, booking, My Bookings/cancellation, admin console), system/security/concurrency/Playwright E2E suites, WCAG/responsive polish, live screenshots, and final documentation (`24` committed Git revisions through `c3298c8` plus Phase 24 documentation, all attributed with `Co-authored-by: Gemini (Antigravity) <AI@users.noreply.github.com>`).
 
 ### How AI Output Was Reviewed & Verified
@@ -581,7 +581,8 @@ Pairing structured Red–Green–Refactor TDD gates with AI coding agents signif
 
 ## AI Conversation History & Submission Notes
 
-- **AI Chat Logs**: Inspect [`prompts/README.md`](prompts/README.md) for the exact inventory. Antigravity's native JSONL transcript snapshot (`prompts/antigravity-gemini-session.jsonl`) is included (with `<USER_HOME>` path redaction), while external ChatGPT and ChatGPT Codex session exports/share links must be added manually before final submission.
+- The [archive inventory](prompts/README.md) lists the original files and missing sessions. The Antigravity snapshot is in `prompts/antigravity/`. Add the original ChatGPT and Codex exports to `prompts/chatgpt/` and `prompts/codex/` before submission.
+- **Submission is on hold** until the archive is complete and verified. See the [Phase 25 final audit](reports/phase-25-final-audit.md) and [current test results](reports/final-test-report.md).
 - **Compliance & Hygiene**: See [Phase 24 Compliance Checklist](reports/phase-24-compliance-checklist.md) and [Assessment Requirements](docs/assessment-requirements.md).
 - **Submitting via Git Bundle**:
   1. Ensure every modified/new file—including `prompts/` exports and Phase 24 commits—is committed cleanly on `main`.

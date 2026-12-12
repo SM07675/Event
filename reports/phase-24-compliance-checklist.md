@@ -1,5 +1,7 @@
 # Phase 24 — Incubyte Assessment Compliance Checklist
 
+For current test results, archive paths, and submission blockers, see the [Phase 25 verification report](phase-25-verification.md). The entries below record the state at the Phase 24 audit.
+
 Verification source: attached *TDD Kata: Event Ticket Booking System* specification (4 pages) and repository inspection at commit `c3298c8`.
 
 ## 1. Backend API (RESTful)
