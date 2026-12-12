@@ -1,0 +1,18 @@
+<testsuites id="" name="" tests="6" failures="0" skipped="0" errors="0" time="19.603131">
+<testsuite name="eventhub.e2e.spec.js" timestamp="2026-12-12T06:15:12.044Z" hostname="" tests="1" failures="0" skipped="0" time="4.973" errors="0">
+<testcase name="Phase 22 E2E: real-browser EventHub with live FastAPI + isolated SQLite › admin creates/adds seats/deletes and user registers, searches, books, cancels, and sees persistence across reload" classname="eventhub.e2e.spec.js" time="4.973">
+</testcase>
+</testsuite>
+<testsuite name="uiAccessibilityAndResponsive.spec.js" timestamp="2026-12-12T06:15:12.044Z" hostname="" tests="5" failures="0" skipped="0" time="8.14" errors="0">
+<testcase name="Phase 23 RED: UI/UX, Responsive Design, Accessibility &amp; Visual Audit › captures viewport screenshots across public, attendee, and admin flows" classname="uiAccessibilityAndResponsive.spec.js" time="1.795">
+</testcase>
+<testcase name="Phase 23 RED: UI/UX, Responsive Design, Accessibility &amp; Visual Audit › passes WCAG 2.1 AA axe-core audits across all pages and provides a skip link" classname="uiAccessibilityAndResponsive.spec.js" time="4.067">
+</testcase>
+<testcase name="Phase 23 RED: UI/UX, Responsive Design, Accessibility &amp; Visual Audit › traps Tab and Shift+Tab keyboard focus inside open modal dialogs" classname="uiAccessibilityAndResponsive.spec.js" time="1.015">
+</testcase>
+<testcase name="Phase 23 RED: UI/UX, Responsive Design, Accessibility &amp; Visual Audit › avoids horizontal overflow and provides &gt;=44px mobile touch targets across viewports" classname="uiAccessibilityAndResponsive.spec.js" time="0.86">
+</testcase>
+<testcase name="Phase 23 RED: UI/UX, Responsive Design, Accessibility &amp; Visual Audit › honors prefers-reduced-motion media query with near-zero transition duration" classname="uiAccessibilityAndResponsive.spec.js" time="0.403">
+</testcase>
+</testsuite>
+</testsuites>
