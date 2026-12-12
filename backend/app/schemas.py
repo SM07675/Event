@@ -89,16 +89,19 @@ class EventResponse(EventFields):
     id: int
 
 
+PositiveSeatCount = Annotated[int, Field(strict=True, ge=1, le=MAX_AVAILABLE_SEATS)]
+
+
 class AddSeatsRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    seats: int = Field(strict=True, ge=1, le=MAX_AVAILABLE_SEATS)
+    seats: PositiveSeatCount
 
 
 class BookingRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    tickets: int = Field(strict=True, ge=1, le=MAX_AVAILABLE_SEATS)
+    tickets: PositiveSeatCount
 
 
 class BookingResponse(BaseModel):
