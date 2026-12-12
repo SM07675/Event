@@ -76,7 +76,7 @@ export default function MyBookingsPage({ onNavigate, onUnauthorized }) {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl border border-slate-200/90 bg-white/95 p-6 shadow-sm backdrop-blur sm:p-8">
+      <section className="eh-glass-panel rounded-3xl border border-white/80 p-6 shadow-sm ring-1 ring-slate-200/75 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5">
           <div>
             <h2 className="text-2xl font-bold tracking-tight text-slate-900">My Bookings</h2>

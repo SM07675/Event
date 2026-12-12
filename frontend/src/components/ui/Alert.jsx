@@ -1,6 +1,6 @@
 const VARIANT_CLASSES = {
-  error: 'border-rose-200 bg-rose-50 text-rose-800',
-  success: 'border-emerald-200 bg-emerald-50 text-emerald-800',
+  error: 'border-rose-200/90 bg-rose-50/90 text-rose-900 shadow-xs backdrop-blur-sm',
+  success: 'border-emerald-200/90 bg-emerald-50/90 text-emerald-900 shadow-xs backdrop-blur-sm',
 };
 
 export default function Alert({ variant = 'error', children, className = '' }) {

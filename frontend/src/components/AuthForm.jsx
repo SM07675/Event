@@ -91,7 +91,7 @@ export default function AuthForm({ mode, onSubmit, onNavigate }) {
 
   return (
     <section className="mx-auto w-full max-w-md">
-      <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xl shadow-slate-200/50 transition-shadow sm:p-8">
+      <div className="eh-glass-panel rounded-3xl border border-white/80 p-6 shadow-xl shadow-slate-900/5 ring-1 ring-slate-200/75 transition-shadow sm:p-8">
         <div className="mb-6">
           <span className="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
             {copy.badge}
@@ -170,7 +170,7 @@ export default function AuthForm({ mode, onSubmit, onNavigate }) {
             type="submit"
             disabled={isSubmitting}
             aria-busy={isSubmitting}
-            className="flex w-full items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex min-h-11 w-full items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting ? copy.loadingLabel : copy.submitLabel}
           </button>
