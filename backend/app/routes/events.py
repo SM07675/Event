@@ -1,13 +1,20 @@
-"""Administrator event creation and authenticated upcoming event listing."""
+"""Administrator event writes and authenticated upcoming event queries."""
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
 
 from app.database import Database
 from app.dependencies import get_current_user, get_database, require_admin
 from app.schemas import EventCreateRequest, EventResponse, EventSearchFilters
-from app.services.events import DuplicateEventCodeError, create_event, list_upcoming_events, search_events
+from app.services.events import (
+    DuplicateEventCodeError,
+    EventNotFoundError,
+    create_event,
+    list_upcoming_events,
+    search_events,
+    update_event,
+)
 
 
 router = APIRouter(prefix="/api/events", tags=["Events"])
@@ -35,3 +42,17 @@ def list_upcoming(database: Annotated[Database, Depends(get_database)]) -> list[
 def search(filters: Annotated[EventSearchFilters, Query()],
            database: Annotated[Database, Depends(get_database)]) -> list[EventResponse]:
     return search_events(database, filters)
+
+
+@router.put("/{event_id}", response_model=EventResponse, dependencies=[Depends(require_admin)])
+def replace(
+    event_id: Annotated[int, Path(ge=1, le=2**63 - 1)],
+    payload: EventCreateRequest,
+    database: Annotated[Database, Depends(get_database)],
+) -> EventResponse:
+    try:
+        return update_event(database, event_id, payload)
+    except EventNotFoundError:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Event not found") from None
+    except DuplicateEventCodeError:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Event code is already in use") from None

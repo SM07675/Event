@@ -3,7 +3,7 @@
 import sqlite3
 from datetime import datetime, timezone
 
-from sqlalchemy import Select, select
+from sqlalchemy import Select, select, update
 from sqlalchemy.exc import IntegrityError
 
 from app.database import Database
@@ -15,6 +15,10 @@ class DuplicateEventCodeError(Exception):
     """The event code is already in use."""
 
 
+class EventNotFoundError(Exception):
+    """No event exists with the requested ID."""
+
+
 def create_event(database: Database, request: EventCreateRequest) -> EventResponse:
     """Insert and return a validated snapshot only after the transaction commits."""
     try:
@@ -22,6 +26,21 @@ def create_event(database: Database, request: EventCreateRequest) -> EventRespon
             event = Event(**request.model_dump())
             session.add(event)
             session.flush()
+            return EventResponse.model_validate(event)
+    except IntegrityError as exc:
+        if getattr(exc.orig, "sqlite_errorcode", None) == sqlite3.SQLITE_CONSTRAINT_UNIQUE:
+            raise DuplicateEventCodeError from exc
+        raise
+
+
+def update_event(database: Database, event_id: int, request: EventCreateRequest) -> EventResponse:
+    """Replace writable event fields in a single transactional update."""
+    statement = update(Event).where(Event.id == event_id).values(**request.model_dump()).returning(Event)
+    try:
+        with database.session() as session:
+            event = session.scalars(statement).one_or_none()
+            if event is None:
+                raise EventNotFoundError
             return EventResponse.model_validate(event)
     except IntegrityError as exc:
         if getattr(exc.orig, "sqlite_errorcode", None) == sqlite3.SQLITE_CONSTRAINT_UNIQUE:
