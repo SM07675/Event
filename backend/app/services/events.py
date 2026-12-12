@@ -3,7 +3,7 @@
 import sqlite3
 from datetime import datetime, timezone
 
-from sqlalchemy import select
+from sqlalchemy import Select, select
 from sqlalchemy.exc import IntegrityError
 
 from app.database import Database
@@ -29,19 +29,25 @@ def create_event(database: Database, request: EventCreateRequest) -> EventRespon
         raise
 
 
-def list_upcoming_events(database: Database) -> list[EventResponse]:
-    """Return events that have not started, regardless of seat availability."""
+def _upcoming_events_statement() -> Select[tuple[Event]]:
     # SQLite stores UTC without an offset. Compare against the same representation.
     cutoff = datetime.now(timezone.utc).replace(tzinfo=None)
+    return select(Event).where(Event.date_time > cutoff)
+
+
+def _event_responses(database: Database, statement: Select[tuple[Event]]) -> list[EventResponse]:
     with database.session() as session:
-        events = session.scalars(select(Event).where(Event.date_time > cutoff))
-        return [EventResponse.model_validate(event) for event in events]
+        return [EventResponse.model_validate(event) for event in session.scalars(statement)]
+
+
+def list_upcoming_events(database: Database) -> list[EventResponse]:
+    """Return events that have not started, regardless of seat availability."""
+    return _event_responses(database, _upcoming_events_statement())
 
 
 def search_events(database: Database, filters: EventSearchFilters) -> list[EventResponse]:
     """Apply all supplied filters in SQLite, without excluding sold-out events."""
-    cutoff = datetime.now(timezone.utc).replace(tzinfo=None)
-    statement = select(Event).where(Event.date_time > cutoff)
+    statement = _upcoming_events_statement()
 
     for column, value in ((Event.name, filters.name), (Event.venue, filters.venue), (Event.category, filters.category)):
         if value is not None:
@@ -56,6 +62,4 @@ def search_events(database: Database, filters: EventSearchFilters) -> list[Event
     if filters.max_price is not None:
         statement = statement.where(Event.ticket_price <= filters.max_price)
 
-    with database.session() as session:
-        events = session.scalars(statement)
-        return [EventResponse.model_validate(event) for event in events]
+    return _event_responses(database, statement)
