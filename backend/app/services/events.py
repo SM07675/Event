@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 
 from app.database import Database
 from app.models import Event
-from app.schemas import EventCreateRequest, EventResponse, EventSearchFilters
+from app.schemas import AddSeatsRequest, EventCreateRequest, EventResponse, EventSearchFilters
 
 
 class DuplicateEventCodeError(Exception):
@@ -47,6 +47,21 @@ def update_event(database: Database, event_id: int, request: EventCreateRequest)
     """Replace writable event fields in a single transactional update."""
     statement = update(Event).where(Event.id == event_id).values(**request.model_dump()).returning(Event)
     with _event_write_session(database) as session:
+        event = session.scalars(statement).one_or_none()
+        if event is None:
+            raise EventNotFoundError
+        return EventResponse.model_validate(event)
+
+
+def add_event_seats(database: Database, event_id: int, request: AddSeatsRequest) -> EventResponse:
+    """Atomically increase an event's available seats in a single transactional update."""
+    statement = (
+        update(Event)
+        .where(Event.id == event_id)
+        .values(available_seats=Event.available_seats + request.seats)
+        .returning(Event)
+    )
+    with database.session() as session:
         event = session.scalars(statement).one_or_none()
         if event is None:
             raise EventNotFoundError

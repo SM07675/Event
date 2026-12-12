@@ -89,6 +89,12 @@ class EventResponse(EventFields):
     id: int
 
 
+class AddSeatsRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    seats: int = Field(strict=True, ge=1, le=MAX_AVAILABLE_SEATS)
+
+
 class BookingRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
