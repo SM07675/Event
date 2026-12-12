@@ -19,15 +19,15 @@ export default function Navbar({ user, currentPath, onNavigate, onLogout }) {
     : [];
 
   return (
-    <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+    <header className="sticky top-0 z-20 border-b border-slate-200/75 bg-white/80 backdrop-blur-xl shadow-xs">
+      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4 sm:px-6">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-700 text-sm font-bold text-white shadow-sm shadow-indigo-500/20">
             EH
           </div>
           <div>
             <h1 className="text-xl font-bold tracking-tight text-slate-900">EventHub</h1>
-            <p className="text-xs text-slate-500">Live event ticketing &amp; seat management</p>
+            <p className="text-xs text-slate-600">Live event ticketing &amp; seat management</p>
           </div>
         </div>
 
@@ -46,13 +46,13 @@ export default function Navbar({ user, currentPath, onNavigate, onLogout }) {
                 </AppLink>
               ))}
               <div className="hidden h-5 w-px bg-slate-200 sm:block" aria-hidden="true" />
-              <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs">
+              <div className="flex items-center gap-2 rounded-full border border-slate-200/90 bg-white/80 px-3 py-1 text-xs shadow-2xs">
                 <span className="max-w-44 truncate font-medium text-slate-700 sm:max-w-none">{user.email}</span>
                 <span
                   className={`rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide ${
                     user.role === 'admin'
-                      ? 'bg-amber-100 text-amber-800'
-                      : 'bg-indigo-100 text-indigo-700'
+                      ? 'bg-amber-100 text-amber-900'
+                      : 'bg-indigo-100 text-indigo-800'
                   }`}
                 >
                   {user.role}
@@ -61,13 +61,13 @@ export default function Navbar({ user, currentPath, onNavigate, onLogout }) {
               <button
                 type="button"
                 onClick={onLogout}
-                className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                className="min-h-10 rounded-lg border border-slate-300 bg-white/90 px-3.5 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:min-h-9"
               >
                 Log out
               </button>
             </>
           ) : (
-            <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600">
+            <span className="rounded-full border border-slate-200/90 bg-white/80 px-3 py-1 text-xs font-medium text-slate-700 shadow-2xs">
               Account Portal
             </span>
           )}

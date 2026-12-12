@@ -145,12 +145,12 @@ export default function AdminDashboard({ user, onUnauthorized }) {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl border border-slate-200/90 bg-white/95 p-6 shadow-sm backdrop-blur sm:p-8">
+      <section className="eh-glass-panel rounded-3xl border border-white/80 p-6 shadow-sm ring-1 ring-slate-200/75 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
               <h2 className="text-2xl font-bold tracking-tight text-slate-900">Admin Console</h2>
-              <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">
+              <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">
                 Administrator
               </span>
             </div>
@@ -161,23 +161,23 @@ export default function AdminDashboard({ user, onUnauthorized }) {
           <button
             type="button"
             onClick={handleOpenCreate}
-            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
           >
             Create event
           </button>
         </div>
 
         <dl className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 px-4 py-3">
-            <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">Upcoming Events</dt>
+          <div className="rounded-2xl border border-slate-200/80 bg-white/75 px-4 py-3.5 shadow-2xs">
+            <dt className="text-xs font-semibold uppercase tracking-wide text-slate-600">Upcoming Events</dt>
             <dd className="mt-1 text-2xl font-bold text-slate-900">{events.length}</dd>
           </div>
-          <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 px-4 py-3">
-            <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">Total Available Seats</dt>
+          <div className="rounded-2xl border border-slate-200/80 bg-white/75 px-4 py-3.5 shadow-2xs">
+            <dt className="text-xs font-semibold uppercase tracking-wide text-slate-600">Total Available Seats</dt>
             <dd className="mt-1 text-2xl font-bold text-slate-900">{totalSeats}</dd>
           </div>
-          <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 px-4 py-3">
-            <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">Sold-Out Events</dt>
+          <div className="rounded-2xl border border-slate-200/80 bg-white/75 px-4 py-3.5 shadow-2xs">
+            <dt className="text-xs font-semibold uppercase tracking-wide text-slate-600">Sold-Out Events</dt>
             <dd className="mt-1 text-2xl font-bold text-slate-900">{soldOutCount}</dd>
           </div>
         </dl>
@@ -226,10 +226,10 @@ export default function AdminDashboard({ user, onUnauthorized }) {
           </section>
         )
       ) : (
-        <section className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm">
-          <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-              <thead className="bg-slate-50/90 text-xs font-semibold uppercase tracking-wide text-slate-600">
+        <section className="eh-glass-card overflow-hidden rounded-3xl border border-white/80 shadow-sm ring-1 ring-slate-200/75">
+          <div className="w-full md:overflow-x-auto">
+            <table className="w-full divide-y divide-slate-200 text-left text-sm">
+              <thead className="hidden bg-slate-50/90 text-xs font-semibold uppercase tracking-wide text-slate-600 md:table-header-group">
                 <tr>
                   <th scope="col" className="px-5 py-3.5">
                     Event
@@ -251,7 +251,7 @@ export default function AdminDashboard({ user, onUnauthorized }) {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 bg-white">
+              <tbody className="divide-y divide-slate-200/80 bg-transparent md:divide-y md:divide-slate-100">
                 {events.map((eventItem) => (
                   <AdminEventTableRow
                     key={eventItem.id}
