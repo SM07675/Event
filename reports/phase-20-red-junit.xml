@@ -1,0 +1,4027 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="71" failures="10" errors="0" time="18.7446634">
+    <testsuite name="tests/integration/auth.test.jsx" timestamp="2026-12-12T04:58:58.323Z" hostname="Sarvesh" tests="19" failures="0" errors="0" skipped="0" time="1.8952301">
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; renders the login form with accessible email, password, submit, and register navigation" time="0.3551013">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; renders the registration form with accessible email, password, submit, and login navigation" time="0.0678959">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; validates required email and password fields on login and registration without calling the API" time="0.0794527">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; rejects invalid email addresses on registration and login without calling the API" time="0.0963546">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; enforces backend password length bounds (12-128 on registration, 1-128 on login)" time="0.1798335">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; registers a user through POST /api/auth/register and never exposes the password" time="0.0448395">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; displays duplicate email conflicts returned by POST /api/auth/register" time="0.0489862">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; logs in through POST /api/auth/login, stores JWT session safely, and redirects to events" time="0.0487535">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; handles 401 invalid credentials without storing a session or exposing the password" time="0.0486517">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; restores a valid JWT session via GET /api/auth/me and clears expired tokens" time="0.0766955">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; redirects already-authenticated users away from /login and /register" time="0.077003">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; distinguishes regular user and administrator roles from the verified backend response" time="0.1328913">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; enforces protected route access for unauthenticated, regular user, and admin visitors" time="0.1781797">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; clears the JWT session and redirects to /login on logout" time="0.1248594">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; shows loading state and disables submission while an auth request is in flight" time="0.0632653">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; prevents duplicate API requests when a form is submitted repeatedly while pending" time="0.0475381">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; handles network failures, 500 server errors, and backend 422 validation responses safely" time="0.1231666">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; associates accessible labels, aria-invalid, and error descriptions on invalid inputs" time="0.0320519">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; toggles password visibility without clearing the entered password" time="0.066436">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/integration/eventsDashboard.test.jsx" timestamp="2026-12-12T04:58:58.368Z" hostname="Sarvesh" tests="16" failures="0" errors="0" skipped="0" time="2.1377354">
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; renders the event dashboard and fetches upcoming events with the bearer JWT" time="0.4156639">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; displays event name, code, venue, category, date, time, ticket price, and seats in reusable event cards" time="0.0868981">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; searches events by name using GET /api/events/search" time="0.1672467">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; filters events by venue and category" time="0.1445307">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; filters events by start and end date range" time="0.1011113">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; filters events by minimum and maximum ticket prices" time="0.1054691">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; applies all search and range filters together in a single API query" time="0.1201759">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; clears all filters and reloads the full upcoming event list" time="0.164208">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; rejects reversed date ranges, reversed price ranges, and negative prices without calling search" time="0.2117772">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; displays sold-out upcoming events distinctly with zero available seats" time="0.0324577">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; displays loading indicators while initial events or search results are fetching" time="0.0525618">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; displays an informative empty state when no events match search filters" time="0.0964807">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; handles backend API errors and network failures safely without crashing" time="0.0979212">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; clears the session and redirects to /login when the events API returns 401" time="0.0727521">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; renders accessible labels for all search and filter controls" time="0.088598">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; supports navigation between the events dashboard, bookings/admin routes, and logout" time="0.1772881">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/integration/myBookings.test.jsx" timestamp="2026-12-12T04:58:58.372Z" hostname="Sarvesh" tests="10" failures="10" errors="0" skipped="0" time="10.4759986">
+        <testcase classname="tests/integration/myBookings.test.jsx" name="Phase 20 RED: My Bookings history and cancellation interface &gt; renders My Bookings page and fetches GET /api/bookings/me with bearer JWT" time="1.3351547">
+            <failure message="expected &quot;vi.fn()&quot; to be called with arguments: [ …(2) ][90m
+
+Received:
+
+[1m  1st vi.fn() call:
+
+[22m[2m  [[22m
+[32m-   &quot;http://127.0.0.1:8000/api/bookings/me&quot;,[90m
+[32m-   ObjectContaining {[90m
+[32m-     &quot;headers&quot;: ObjectContaining {[90m
+[31m+   &quot;http://127.0.0.1:8000/api/auth/me&quot;,[90m
+[31m+   {[90m
+[31m+     &quot;body&quot;: undefined,[90m
+[31m+     &quot;headers&quot;: {[90m
+[2m        &quot;Authorization&quot;: &quot;Bearer valid.jwt.token&quot;,[22m
+[2m      },[22m
+[31m+     &quot;method&quot;: &quot;GET&quot;,[90m
+[2m    },[22m
+[2m  ][22m
+[39m[90m
+
+Number of calls: [1m1[22m
+[39m
+
+Ignored nodes: comments, script, style
+[36m&lt;html&gt;[39m
+  [36m&lt;head /&gt;[39m
+  [36m&lt;body&gt;[39m
+    [36m&lt;div&gt;[39m
+      [36m&lt;div[39m
+        [33mclass[39m=[32m&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;header[39m
+          [33mclass[39m=[32m&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex items-center gap-3&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;div[39m
+                [33mclass[39m=[32m&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;[39m
+              [36m&gt;[39m
+                [0mEH[0m
+              [36m&lt;/div&gt;[39m
+              [36m&lt;div&gt;[39m
+                [36m&lt;h1[39m
+                  [33mclass[39m=[32m&quot;text-xl font-bold tracking-tight text-slate-900&quot;[39m
+                [36m&gt;[39m
+                  [0mEventHub[0m
+                [36m&lt;/h1&gt;[39m
+                [36m&lt;p[39m
+                  [33mclass[39m=[32m&quot;text-xs text-slate-500&quot;[39m
+                [36m&gt;[39m
+                  [0mLive event ticketing &amp; seat management[0m
+                [36m&lt;/p&gt;[39m
+              [36m&lt;/div&gt;[39m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;nav[39m
+              [33maria-label[39m=[32m&quot;Primary navigation&quot;[39m
+              [33mclass[39m=[32m&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;a[39m
+                [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;[39m
+                [33mhref[39m=[32m&quot;/events&quot;[39m
+              [36m&gt;[39m
+                [0mEvents[0m
+              [36m&lt;/a&gt;[39m
+              [36m&lt;a[39m
+                [33maria-current[39m=[32m&quot;page&quot;[39m
+                [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;[39m
+                [33mhref[39m=[32m&quot;/bookings&quot;[39m
+              [36m&gt;[39m
+                [0mMy Bookings[0m
+              [36m&lt;/a&gt;[39m
+              [36m&lt;div[39m
+                [33maria-hidden[39m=[32m&quot;true&quot;[39m
+                [33mclass[39m=[32m&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;[39m
+              [36m/&gt;[39m
+              [36m&lt;div[39m
+                [33mclass[39m=[32m&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;[39m
+              [36m&gt;[39m
+                [36m&lt;span[39m
+                  [33mclass[39m=[32m&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;[39m
+                [36m&gt;[39m
+                  [0mattendee@example.com[0m
+                [36m&lt;/span&gt;[39m
+                [36m&lt;span[39m
+                  [33mclass[39m=[32m&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;[39m
+                [36m&gt;[39m
+                  [0muser[0m
+                [36m&lt;/span&gt;[39m
+              [36m&lt;/div&gt;[39m
+              [36m&lt;button[39m
+                [33mclass[39m=[32m&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;[39m
+                [33mtype[39m=[32m&quot;button&quot;[39m
+              [36m&gt;[39m
+                [0mLog out[0m
+              [36m&lt;/button&gt;[39m
+            [36m&lt;/nav&gt;[39m
+          [36m&lt;/div&gt;[39m
+        [36m&lt;/header&gt;[39m
+        [36m&lt;main[39m
+          [33mclass[39m=[32m&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;section[39m
+            [33mclass[39m=[32m&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;h2[39m
+              [33mclass[39m=[32m&quot;text-2xl font-bold tracking-tight text-slate-900&quot;[39m
+            [36m&gt;[39m
+              [0mMy Bookings[0m
+            [36m&lt;/h2&gt;[39m
+            [36m&lt;p[39m
+              [33mclass[39m=[32m&quot;mt-1 text-sm text-slate-600&quot;[39m
+            [36m&gt;[39m
+              [0mView your reservation history and manage upcoming bookings.[0m
+            [36m&lt;/p&gt;[39m
+            [36m&lt;p[39m
+              [33mclass[39m=[32m&quot;mt-5 text-sm text-slate-600&quot;[39m
+            [36m&gt;[39m
+              [0mConfirmed and cancelled ticket history will be displayed here in the bookings phase.[0m
+            [36m&lt;/p&gt;[39m
+          [36m&lt;/section&gt;[39m
+        [36m&lt;/main&gt;[39m
+      [36m&lt;/div&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/body&gt;[39m
+[36m&lt;/html&gt;[39m" type="AssertionError">
+AssertionError: expected &quot;vi.fn()&quot; to be called with arguments: [ …(2) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   &quot;http://127.0.0.1:8000/api/bookings/me&quot;,
+-   ObjectContaining {
+-     &quot;headers&quot;: ObjectContaining {
++   &quot;http://127.0.0.1:8000/api/auth/me&quot;,
++   {
++     &quot;body&quot;: undefined,
++     &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer valid.jwt.token&quot;,
+      },
++     &quot;method&quot;: &quot;GET&quot;,
+    },
+  ]
+
+
+Number of calls: 1
+
+
+Ignored nodes: comments, script, style
+&lt;html&gt;
+  &lt;head /&gt;
+  &lt;body&gt;
+    &lt;div&gt;
+      &lt;div
+        class=&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;
+      &gt;
+        &lt;header
+          class=&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;
+        &gt;
+          &lt;div
+            class=&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex items-center gap-3&quot;
+            &gt;
+              &lt;div
+                class=&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;
+              &gt;
+                EH
+              &lt;/div&gt;
+              &lt;div&gt;
+                &lt;h1
+                  class=&quot;text-xl font-bold tracking-tight text-slate-900&quot;
+                &gt;
+                  EventHub
+                &lt;/h1&gt;
+                &lt;p
+                  class=&quot;text-xs text-slate-500&quot;
+                &gt;
+                  Live event ticketing &amp; seat management
+                &lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;nav
+              aria-label=&quot;Primary navigation&quot;
+              class=&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;
+            &gt;
+              &lt;a
+                class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;
+                href=&quot;/events&quot;
+              &gt;
+                Events
+              &lt;/a&gt;
+              &lt;a
+                aria-current=&quot;page&quot;
+                class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;
+                href=&quot;/bookings&quot;
+              &gt;
+                My Bookings
+              &lt;/a&gt;
+              &lt;div
+                aria-hidden=&quot;true&quot;
+                class=&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;
+              /&gt;
+              &lt;div
+                class=&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;
+              &gt;
+                &lt;span
+                  class=&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;
+                &gt;
+                  attendee@example.com
+                &lt;/span&gt;
+                &lt;span
+                  class=&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;
+                &gt;
+                  user
+                &lt;/span&gt;
+              &lt;/div&gt;
+              &lt;button
+                class=&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;
+                type=&quot;button&quot;
+              &gt;
+                Log out
+              &lt;/button&gt;
+            &lt;/nav&gt;
+          &lt;/div&gt;
+        &lt;/header&gt;
+        &lt;main
+          class=&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;
+        &gt;
+          &lt;section
+            class=&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;
+          &gt;
+            &lt;h2
+              class=&quot;text-2xl font-bold tracking-tight text-slate-900&quot;
+            &gt;
+              My Bookings
+            &lt;/h2&gt;
+            &lt;p
+              class=&quot;mt-1 text-sm text-slate-600&quot;
+            &gt;
+              View your reservation history and manage upcoming bookings.
+            &lt;/p&gt;
+            &lt;p
+              class=&quot;mt-5 text-sm text-slate-600&quot;
+            &gt;
+              Confirmed and cancelled ticket history will be displayed here in the bookings phase.
+            &lt;/p&gt;
+          &lt;/section&gt;
+        &lt;/main&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+ ❯ tests/integration/myBookings.test.jsx:140:21
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/myBookings.test.jsx" name="Phase 20 RED: My Bookings history and cancellation interface &gt; displays multiple bookings with event, price, timestamp, booking ID, and statuses" time="1.0144623">
+            <failure message="Unable to find role=&quot;article&quot;
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;div[39m
+      [33mclass[39m=[32m&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;header[39m
+        [33mclass[39m=[32m&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;flex items-center gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;[39m
+            [36m&gt;[39m
+              [0mEH[0m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;div&gt;[39m
+              [36m&lt;h1[39m
+                [33mclass[39m=[32m&quot;text-xl font-bold tracking-tight text-slate-900&quot;[39m
+              [36m&gt;[39m
+                [0mEventHub[0m
+              [36m&lt;/h1&gt;[39m
+              [36m&lt;p[39m
+                [33mclass[39m=[32m&quot;text-xs text-slate-500&quot;[39m
+              [36m&gt;[39m
+                [0mLive event ticketing &amp; seat management[0m
+              [36m&lt;/p&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+          [36m&lt;nav[39m
+            [33maria-label[39m=[32m&quot;Primary navigation&quot;[39m
+            [33mclass[39m=[32m&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;a[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;[39m
+              [33mhref[39m=[32m&quot;/events&quot;[39m
+            [36m&gt;[39m
+              [0mEvents[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;a[39m
+              [33maria-current[39m=[32m&quot;page&quot;[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;[39m
+              [33mhref[39m=[32m&quot;/bookings&quot;[39m
+            [36m&gt;[39m
+              [0mMy Bookings[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;div[39m
+              [33maria-hidden[39m=[32m&quot;true&quot;[39m
+              [33mclass[39m=[32m&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;[39m
+            [36m/&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;[39m
+              [36m&gt;[39m
+                [0mattendee@example.com[0m
+              [36m&lt;/span&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;[39m
+              [36m&gt;[39m
+                [0muser[0m
+              [36m&lt;/span&gt;[39m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;button[39m
+              [33mclass[39m=[32m&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;[39m
+              [33mtype[39m=[32m&quot;button&quot;[39m
+            [36m&gt;[39m
+              [0mLog out[0m
+            [36m&lt;/button&gt;[39m
+          [36m&lt;/nav&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/header&gt;[39m
+      [36m&lt;main[39m
+        [33mclass[39m=[32m&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;section[39m
+          [33mclass[39m=[32m&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;h2[39m
+            [33mclass[39m=[32m&quot;text-2xl font-bold tracking-tight text-slate-900&quot;[39m
+          [36m&gt;[39m
+            [0mMy Bookings[0m
+          [36m&lt;/h2&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-1 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mView your reservation history and manage upcoming bookings.[0m
+          [36m&lt;/p&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-5 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mConfirmed and cancelled ticket history will be displayed here in the bookings phase.[0m
+          [36m&lt;/p&gt;[39m
+        [36m&lt;/section&gt;[39m
+      [36m&lt;/main&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;div[39m
+      [33mclass[39m=[32m&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;header[39m
+        [33mclass[39m=[32m&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;flex items-center gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;[39m
+            [36m&gt;[39m
+              [0mEH[0m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;div&gt;[39m
+              [36m&lt;h1[39m
+                [33mclass[39m=[32m&quot;text-xl font-bold tracking-tight text-slate-900&quot;[39m
+              [36m&gt;[39m
+                [0mEventHub[0m
+              [36m&lt;/h1&gt;[39m
+              [36m&lt;p[39m
+                [33mclass[39m=[32m&quot;text-xs text-slate-500&quot;[39m
+              [36m&gt;[39m
+                [0mLive event ticketing &amp; seat management[0m
+              [36m&lt;/p&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+          [36m&lt;nav[39m
+            [33maria-label[39m=[32m&quot;Primary navigation&quot;[39m
+            [33mclass[39m=[32m&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;a[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;[39m
+              [33mhref[39m=[32m&quot;/events&quot;[39m
+            [36m&gt;[39m
+              [0mEvents[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;a[39m
+              [33maria-current[39m=[32m&quot;page&quot;[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;[39m
+              [33mhref[39m=[32m&quot;/bookings&quot;[39m
+            [36m&gt;[39m
+              [0mMy Bookings[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;div[39m
+              [33maria-hidden[39m=[32m&quot;true&quot;[39m
+              [33mclass[39m=[32m&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;[39m
+            [36m/&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;[39m
+              [36m&gt;[39m
+                [0mattendee@example.com[0m
+              [36m&lt;/span&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;[39m
+              [36m&gt;[39m
+                [0muser[0m
+              [36m&lt;/span&gt;[39m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;button[39m
+              [33mclass[39m=[32m&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;[39m
+              [33mtype[39m=[32m&quot;button&quot;[39m
+            [36m&gt;[39m
+              [0mLog out[0m
+            [36m&lt;/button&gt;[39m
+          [36m&lt;/nav&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/header&gt;[39m
+      [36m&lt;main[39m
+        [33mclass[39m=[32m&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;section[39m
+          [33mclass[39m=[32m&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;h2[39m
+            [33mclass[39m=[32m&quot;text-2xl font-bold tracking-tight text-slate-900&quot;[39m
+          [36m&gt;[39m
+            [0mMy Bookings[0m
+          [36m&lt;/h2&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-1 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mView your reservation history and manage upcoming bookings.[0m
+          [36m&lt;/p&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-5 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mConfirmed and cancelled ticket history will be displayed here in the bookings phase.[0m
+          [36m&lt;/p&gt;[39m
+        [36m&lt;/section&gt;[39m
+      [36m&lt;/main&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find role=&quot;article&quot;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;
+    &gt;
+      &lt;header
+        class=&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;
+      &gt;
+        &lt;div
+          class=&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex items-center gap-3&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;
+            &gt;
+              EH
+            &lt;/div&gt;
+            &lt;div&gt;
+              &lt;h1
+                class=&quot;text-xl font-bold tracking-tight text-slate-900&quot;
+              &gt;
+                EventHub
+              &lt;/h1&gt;
+              &lt;p
+                class=&quot;text-xs text-slate-500&quot;
+              &gt;
+                Live event ticketing &amp; seat management
+              &lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;nav
+            aria-label=&quot;Primary navigation&quot;
+            class=&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;
+          &gt;
+            &lt;a
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;
+              href=&quot;/events&quot;
+            &gt;
+              Events
+            &lt;/a&gt;
+            &lt;a
+              aria-current=&quot;page&quot;
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;
+              href=&quot;/bookings&quot;
+            &gt;
+              My Bookings
+            &lt;/a&gt;
+            &lt;div
+              aria-hidden=&quot;true&quot;
+              class=&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;
+            /&gt;
+            &lt;div
+              class=&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;
+            &gt;
+              &lt;span
+                class=&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;
+              &gt;
+                attendee@example.com
+              &lt;/span&gt;
+              &lt;span
+                class=&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;
+              &gt;
+                user
+              &lt;/span&gt;
+            &lt;/div&gt;
+            &lt;button
+              class=&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;
+              type=&quot;button&quot;
+            &gt;
+              Log out
+            &lt;/button&gt;
+          &lt;/nav&gt;
+        &lt;/div&gt;
+      &lt;/header&gt;
+      &lt;main
+        class=&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;
+      &gt;
+        &lt;section
+          class=&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;
+        &gt;
+          &lt;h2
+            class=&quot;text-2xl font-bold tracking-tight text-slate-900&quot;
+          &gt;
+            My Bookings
+          &lt;/h2&gt;
+          &lt;p
+            class=&quot;mt-1 text-sm text-slate-600&quot;
+          &gt;
+            View your reservation history and manage upcoming bookings.
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;mt-5 text-sm text-slate-600&quot;
+          &gt;
+            Confirmed and cancelled ticket history will be displayed here in the bookings phase.
+          &lt;/p&gt;
+        &lt;/section&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;
+    &gt;
+      &lt;header
+        class=&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;
+      &gt;
+        &lt;div
+          class=&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex items-center gap-3&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;
+            &gt;
+              EH
+            &lt;/div&gt;
+            &lt;div&gt;
+              &lt;h1
+                class=&quot;text-xl font-bold tracking-tight text-slate-900&quot;
+              &gt;
+                EventHub
+              &lt;/h1&gt;
+              &lt;p
+                class=&quot;text-xs text-slate-500&quot;
+              &gt;
+                Live event ticketing &amp; seat management
+              &lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;nav
+            aria-label=&quot;Primary navigation&quot;
+            class=&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;
+          &gt;
+            &lt;a
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;
+              href=&quot;/events&quot;
+            &gt;
+              Events
+            &lt;/a&gt;
+            &lt;a
+              aria-current=&quot;page&quot;
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;
+              href=&quot;/bookings&quot;
+            &gt;
+              My Bookings
+            &lt;/a&gt;
+            &lt;div
+              aria-hidden=&quot;true&quot;
+              class=&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;
+            /&gt;
+            &lt;div
+              class=&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;
+            &gt;
+              &lt;span
+                class=&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;
+              &gt;
+                attendee@example.com
+              &lt;/span&gt;
+              &lt;span
+                class=&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;
+              &gt;
+                user
+              &lt;/span&gt;
+            &lt;/div&gt;
+            &lt;button
+              class=&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;
+              type=&quot;button&quot;
+            &gt;
+              Log out
+            &lt;/button&gt;
+          &lt;/nav&gt;
+        &lt;/div&gt;
+      &lt;/header&gt;
+      &lt;main
+        class=&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;
+      &gt;
+        &lt;section
+          class=&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;
+        &gt;
+          &lt;h2
+            class=&quot;text-2xl font-bold tracking-tight text-slate-900&quot;
+          &gt;
+            My Bookings
+          &lt;/h2&gt;
+          &lt;p
+            class=&quot;mt-1 text-sm text-slate-600&quot;
+          &gt;
+            View your reservation history and manage upcoming bookings.
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;mt-5 text-sm text-slate-600&quot;
+          &gt;
+            Confirmed and cancelled ticket history will be displayed here in the bookings phase.
+          &lt;/p&gt;
+        &lt;/section&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/integration/myBookings.test.jsx:152:32
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/myBookings.test.jsx" name="Phase 20 RED: My Bookings history and cancellation interface &gt; displays an empty state when the user has no bookings" time="1.0065522">
+            <failure message="Unable to find an element with the text: /no bookings|haven&apos;t booked/i. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;div[39m
+      [33mclass[39m=[32m&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;header[39m
+        [33mclass[39m=[32m&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;flex items-center gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;[39m
+            [36m&gt;[39m
+              [0mEH[0m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;div&gt;[39m
+              [36m&lt;h1[39m
+                [33mclass[39m=[32m&quot;text-xl font-bold tracking-tight text-slate-900&quot;[39m
+              [36m&gt;[39m
+                [0mEventHub[0m
+              [36m&lt;/h1&gt;[39m
+              [36m&lt;p[39m
+                [33mclass[39m=[32m&quot;text-xs text-slate-500&quot;[39m
+              [36m&gt;[39m
+                [0mLive event ticketing &amp; seat management[0m
+              [36m&lt;/p&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+          [36m&lt;nav[39m
+            [33maria-label[39m=[32m&quot;Primary navigation&quot;[39m
+            [33mclass[39m=[32m&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;a[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;[39m
+              [33mhref[39m=[32m&quot;/events&quot;[39m
+            [36m&gt;[39m
+              [0mEvents[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;a[39m
+              [33maria-current[39m=[32m&quot;page&quot;[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;[39m
+              [33mhref[39m=[32m&quot;/bookings&quot;[39m
+            [36m&gt;[39m
+              [0mMy Bookings[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;div[39m
+              [33maria-hidden[39m=[32m&quot;true&quot;[39m
+              [33mclass[39m=[32m&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;[39m
+            [36m/&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;[39m
+              [36m&gt;[39m
+                [0mattendee@example.com[0m
+              [36m&lt;/span&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;[39m
+              [36m&gt;[39m
+                [0muser[0m
+              [36m&lt;/span&gt;[39m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;button[39m
+              [33mclass[39m=[32m&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;[39m
+              [33mtype[39m=[32m&quot;button&quot;[39m
+            [36m&gt;[39m
+              [0mLog out[0m
+            [36m&lt;/button&gt;[39m
+          [36m&lt;/nav&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/header&gt;[39m
+      [36m&lt;main[39m
+        [33mclass[39m=[32m&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;section[39m
+          [33mclass[39m=[32m&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;h2[39m
+            [33mclass[39m=[32m&quot;text-2xl font-bold tracking-tight text-slate-900&quot;[39m
+          [36m&gt;[39m
+            [0mMy Bookings[0m
+          [36m&lt;/h2&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-1 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mView your reservation history and manage upcoming bookings.[0m
+          [36m&lt;/p&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-5 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mConfirmed and cancelled ticket history will be displayed here in the bookings phase.[0m
+          [36m&lt;/p&gt;[39m
+        [36m&lt;/section&gt;[39m
+      [36m&lt;/main&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;div[39m
+      [33mclass[39m=[32m&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;header[39m
+        [33mclass[39m=[32m&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;flex items-center gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;[39m
+            [36m&gt;[39m
+              [0mEH[0m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;div&gt;[39m
+              [36m&lt;h1[39m
+                [33mclass[39m=[32m&quot;text-xl font-bold tracking-tight text-slate-900&quot;[39m
+              [36m&gt;[39m
+                [0mEventHub[0m
+              [36m&lt;/h1&gt;[39m
+              [36m&lt;p[39m
+                [33mclass[39m=[32m&quot;text-xs text-slate-500&quot;[39m
+              [36m&gt;[39m
+                [0mLive event ticketing &amp; seat management[0m
+              [36m&lt;/p&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+          [36m&lt;nav[39m
+            [33maria-label[39m=[32m&quot;Primary navigation&quot;[39m
+            [33mclass[39m=[32m&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;a[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;[39m
+              [33mhref[39m=[32m&quot;/events&quot;[39m
+            [36m&gt;[39m
+              [0mEvents[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;a[39m
+              [33maria-current[39m=[32m&quot;page&quot;[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;[39m
+              [33mhref[39m=[32m&quot;/bookings&quot;[39m
+            [36m&gt;[39m
+              [0mMy Bookings[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;div[39m
+              [33maria-hidden[39m=[32m&quot;true&quot;[39m
+              [33mclass[39m=[32m&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;[39m
+            [36m/&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;[39m
+              [36m&gt;[39m
+                [0mattendee@example.com[0m
+              [36m&lt;/span&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;[39m
+              [36m&gt;[39m
+                [0muser[0m
+              [36m&lt;/span&gt;[39m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;button[39m
+              [33mclass[39m=[32m&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;[39m
+              [33mtype[39m=[32m&quot;button&quot;[39m
+            [36m&gt;[39m
+              [0mLog out[0m
+            [36m&lt;/button&gt;[39m
+          [36m&lt;/nav&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/header&gt;[39m
+      [36m&lt;main[39m
+        [33mclass[39m=[32m&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;section[39m
+          [33mclass[39m=[32m&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;h2[39m
+            [33mclass[39m=[32m&quot;text-2xl font-bold tracking-tight text-slate-900&quot;[39m
+          [36m&gt;[39m
+            [0mMy Bookings[0m
+          [36m&lt;/h2&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-1 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mView your reservation history and manage upcoming bookings.[0m
+          [36m&lt;/p&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-5 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mConfirmed and cancelled ticket history will be displayed here in the bookings phase.[0m
+          [36m&lt;/p&gt;[39m
+        [36m&lt;/section&gt;[39m
+      [36m&lt;/main&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find an element with the text: /no bookings|haven&apos;t booked/i. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;
+    &gt;
+      &lt;header
+        class=&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;
+      &gt;
+        &lt;div
+          class=&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex items-center gap-3&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;
+            &gt;
+              EH
+            &lt;/div&gt;
+            &lt;div&gt;
+              &lt;h1
+                class=&quot;text-xl font-bold tracking-tight text-slate-900&quot;
+              &gt;
+                EventHub
+              &lt;/h1&gt;
+              &lt;p
+                class=&quot;text-xs text-slate-500&quot;
+              &gt;
+                Live event ticketing &amp; seat management
+              &lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;nav
+            aria-label=&quot;Primary navigation&quot;
+            class=&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;
+          &gt;
+            &lt;a
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;
+              href=&quot;/events&quot;
+            &gt;
+              Events
+            &lt;/a&gt;
+            &lt;a
+              aria-current=&quot;page&quot;
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;
+              href=&quot;/bookings&quot;
+            &gt;
+              My Bookings
+            &lt;/a&gt;
+            &lt;div
+              aria-hidden=&quot;true&quot;
+              class=&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;
+            /&gt;
+            &lt;div
+              class=&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;
+            &gt;
+              &lt;span
+                class=&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;
+              &gt;
+                attendee@example.com
+              &lt;/span&gt;
+              &lt;span
+                class=&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;
+              &gt;
+                user
+              &lt;/span&gt;
+            &lt;/div&gt;
+            &lt;button
+              class=&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;
+              type=&quot;button&quot;
+            &gt;
+              Log out
+            &lt;/button&gt;
+          &lt;/nav&gt;
+        &lt;/div&gt;
+      &lt;/header&gt;
+      &lt;main
+        class=&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;
+      &gt;
+        &lt;section
+          class=&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;
+        &gt;
+          &lt;h2
+            class=&quot;text-2xl font-bold tracking-tight text-slate-900&quot;
+          &gt;
+            My Bookings
+          &lt;/h2&gt;
+          &lt;p
+            class=&quot;mt-1 text-sm text-slate-600&quot;
+          &gt;
+            View your reservation history and manage upcoming bookings.
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;mt-5 text-sm text-slate-600&quot;
+          &gt;
+            Confirmed and cancelled ticket history will be displayed here in the bookings phase.
+          &lt;/p&gt;
+        &lt;/section&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;
+    &gt;
+      &lt;header
+        class=&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;
+      &gt;
+        &lt;div
+          class=&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex items-center gap-3&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;
+            &gt;
+              EH
+            &lt;/div&gt;
+            &lt;div&gt;
+              &lt;h1
+                class=&quot;text-xl font-bold tracking-tight text-slate-900&quot;
+              &gt;
+                EventHub
+              &lt;/h1&gt;
+              &lt;p
+                class=&quot;text-xs text-slate-500&quot;
+              &gt;
+                Live event ticketing &amp; seat management
+              &lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;nav
+            aria-label=&quot;Primary navigation&quot;
+            class=&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;
+          &gt;
+            &lt;a
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;
+              href=&quot;/events&quot;
+            &gt;
+              Events
+            &lt;/a&gt;
+            &lt;a
+              aria-current=&quot;page&quot;
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;
+              href=&quot;/bookings&quot;
+            &gt;
+              My Bookings
+            &lt;/a&gt;
+            &lt;div
+              aria-hidden=&quot;true&quot;
+              class=&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;
+            /&gt;
+            &lt;div
+              class=&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;
+            &gt;
+              &lt;span
+                class=&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;
+              &gt;
+                attendee@example.com
+              &lt;/span&gt;
+              &lt;span
+                class=&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;
+              &gt;
+                user
+              &lt;/span&gt;
+            &lt;/div&gt;
+            &lt;button
+              class=&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;
+              type=&quot;button&quot;
+            &gt;
+              Log out
+            &lt;/button&gt;
+          &lt;/nav&gt;
+        &lt;/div&gt;
+      &lt;/header&gt;
+      &lt;main
+        class=&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;
+      &gt;
+        &lt;section
+          class=&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;
+        &gt;
+          &lt;h2
+            class=&quot;text-2xl font-bold tracking-tight text-slate-900&quot;
+          &gt;
+            My Bookings
+          &lt;/h2&gt;
+          &lt;p
+            class=&quot;mt-1 text-sm text-slate-600&quot;
+          &gt;
+            View your reservation history and manage upcoming bookings.
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;mt-5 text-sm text-slate-600&quot;
+          &gt;
+            Confirmed and cancelled ticket history will be displayed here in the bookings phase.
+          &lt;/p&gt;
+        &lt;/section&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/integration/myBookings.test.jsx:177:25
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/myBookings.test.jsx" name="Phase 20 RED: My Bookings history and cancellation interface &gt; enables Cancel Booking only for confirmed upcoming bookings, disabling started or cancelled ones" time="1.0103984">
+            <failure message="Unable to find role=&quot;article&quot;
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;div[39m
+      [33mclass[39m=[32m&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;header[39m
+        [33mclass[39m=[32m&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;flex items-center gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;[39m
+            [36m&gt;[39m
+              [0mEH[0m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;div&gt;[39m
+              [36m&lt;h1[39m
+                [33mclass[39m=[32m&quot;text-xl font-bold tracking-tight text-slate-900&quot;[39m
+              [36m&gt;[39m
+                [0mEventHub[0m
+              [36m&lt;/h1&gt;[39m
+              [36m&lt;p[39m
+                [33mclass[39m=[32m&quot;text-xs text-slate-500&quot;[39m
+              [36m&gt;[39m
+                [0mLive event ticketing &amp; seat management[0m
+              [36m&lt;/p&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+          [36m&lt;nav[39m
+            [33maria-label[39m=[32m&quot;Primary navigation&quot;[39m
+            [33mclass[39m=[32m&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;a[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;[39m
+              [33mhref[39m=[32m&quot;/events&quot;[39m
+            [36m&gt;[39m
+              [0mEvents[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;a[39m
+              [33maria-current[39m=[32m&quot;page&quot;[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;[39m
+              [33mhref[39m=[32m&quot;/bookings&quot;[39m
+            [36m&gt;[39m
+              [0mMy Bookings[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;div[39m
+              [33maria-hidden[39m=[32m&quot;true&quot;[39m
+              [33mclass[39m=[32m&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;[39m
+            [36m/&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;[39m
+              [36m&gt;[39m
+                [0mattendee@example.com[0m
+              [36m&lt;/span&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;[39m
+              [36m&gt;[39m
+                [0muser[0m
+              [36m&lt;/span&gt;[39m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;button[39m
+              [33mclass[39m=[32m&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;[39m
+              [33mtype[39m=[32m&quot;button&quot;[39m
+            [36m&gt;[39m
+              [0mLog out[0m
+            [36m&lt;/button&gt;[39m
+          [36m&lt;/nav&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/header&gt;[39m
+      [36m&lt;main[39m
+        [33mclass[39m=[32m&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;section[39m
+          [33mclass[39m=[32m&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;h2[39m
+            [33mclass[39m=[32m&quot;text-2xl font-bold tracking-tight text-slate-900&quot;[39m
+          [36m&gt;[39m
+            [0mMy Bookings[0m
+          [36m&lt;/h2&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-1 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mView your reservation history and manage upcoming bookings.[0m
+          [36m&lt;/p&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-5 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mConfirmed and cancelled ticket history will be displayed here in the bookings phase.[0m
+          [36m&lt;/p&gt;[39m
+        [36m&lt;/section&gt;[39m
+      [36m&lt;/main&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;div[39m
+      [33mclass[39m=[32m&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;header[39m
+        [33mclass[39m=[32m&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;flex items-center gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;[39m
+            [36m&gt;[39m
+              [0mEH[0m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;div&gt;[39m
+              [36m&lt;h1[39m
+                [33mclass[39m=[32m&quot;text-xl font-bold tracking-tight text-slate-900&quot;[39m
+              [36m&gt;[39m
+                [0mEventHub[0m
+              [36m&lt;/h1&gt;[39m
+              [36m&lt;p[39m
+                [33mclass[39m=[32m&quot;text-xs text-slate-500&quot;[39m
+              [36m&gt;[39m
+                [0mLive event ticketing &amp; seat management[0m
+              [36m&lt;/p&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+          [36m&lt;nav[39m
+            [33maria-label[39m=[32m&quot;Primary navigation&quot;[39m
+            [33mclass[39m=[32m&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;a[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;[39m
+              [33mhref[39m=[32m&quot;/events&quot;[39m
+            [36m&gt;[39m
+              [0mEvents[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;a[39m
+              [33maria-current[39m=[32m&quot;page&quot;[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;[39m
+              [33mhref[39m=[32m&quot;/bookings&quot;[39m
+            [36m&gt;[39m
+              [0mMy Bookings[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;div[39m
+              [33maria-hidden[39m=[32m&quot;true&quot;[39m
+              [33mclass[39m=[32m&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;[39m
+            [36m/&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;[39m
+              [36m&gt;[39m
+                [0mattendee@example.com[0m
+              [36m&lt;/span&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;[39m
+              [36m&gt;[39m
+                [0muser[0m
+              [36m&lt;/span&gt;[39m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;button[39m
+              [33mclass[39m=[32m&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;[39m
+              [33mtype[39m=[32m&quot;button&quot;[39m
+            [36m&gt;[39m
+              [0mLog out[0m
+            [36m&lt;/button&gt;[39m
+          [36m&lt;/nav&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/header&gt;[39m
+      [36m&lt;main[39m
+        [33mclass[39m=[32m&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;section[39m
+          [33mclass[39m=[32m&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;h2[39m
+            [33mclass[39m=[32m&quot;text-2xl font-bold tracking-tight text-slate-900&quot;[39m
+          [36m&gt;[39m
+            [0mMy Bookings[0m
+          [36m&lt;/h2&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-1 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mView your reservation history and manage upcoming bookings.[0m
+          [36m&lt;/p&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-5 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mConfirmed and cancelled ticket history will be displayed here in the bookings phase.[0m
+          [36m&lt;/p&gt;[39m
+        [36m&lt;/section&gt;[39m
+      [36m&lt;/main&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find role=&quot;article&quot;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;
+    &gt;
+      &lt;header
+        class=&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;
+      &gt;
+        &lt;div
+          class=&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex items-center gap-3&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;
+            &gt;
+              EH
+            &lt;/div&gt;
+            &lt;div&gt;
+              &lt;h1
+                class=&quot;text-xl font-bold tracking-tight text-slate-900&quot;
+              &gt;
+                EventHub
+              &lt;/h1&gt;
+              &lt;p
+                class=&quot;text-xs text-slate-500&quot;
+              &gt;
+                Live event ticketing &amp; seat management
+              &lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;nav
+            aria-label=&quot;Primary navigation&quot;
+            class=&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;
+          &gt;
+            &lt;a
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;
+              href=&quot;/events&quot;
+            &gt;
+              Events
+            &lt;/a&gt;
+            &lt;a
+              aria-current=&quot;page&quot;
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;
+              href=&quot;/bookings&quot;
+            &gt;
+              My Bookings
+            &lt;/a&gt;
+            &lt;div
+              aria-hidden=&quot;true&quot;
+              class=&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;
+            /&gt;
+            &lt;div
+              class=&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;
+            &gt;
+              &lt;span
+                class=&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;
+              &gt;
+                attendee@example.com
+              &lt;/span&gt;
+              &lt;span
+                class=&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;
+              &gt;
+                user
+              &lt;/span&gt;
+            &lt;/div&gt;
+            &lt;button
+              class=&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;
+              type=&quot;button&quot;
+            &gt;
+              Log out
+            &lt;/button&gt;
+          &lt;/nav&gt;
+        &lt;/div&gt;
+      &lt;/header&gt;
+      &lt;main
+        class=&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;
+      &gt;
+        &lt;section
+          class=&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;
+        &gt;
+          &lt;h2
+            class=&quot;text-2xl font-bold tracking-tight text-slate-900&quot;
+          &gt;
+            My Bookings
+          &lt;/h2&gt;
+          &lt;p
+            class=&quot;mt-1 text-sm text-slate-600&quot;
+          &gt;
+            View your reservation history and manage upcoming bookings.
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;mt-5 text-sm text-slate-600&quot;
+          &gt;
+            Confirmed and cancelled ticket history will be displayed here in the bookings phase.
+          &lt;/p&gt;
+        &lt;/section&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;
+    &gt;
+      &lt;header
+        class=&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;
+      &gt;
+        &lt;div
+          class=&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex items-center gap-3&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;
+            &gt;
+              EH
+            &lt;/div&gt;
+            &lt;div&gt;
+              &lt;h1
+                class=&quot;text-xl font-bold tracking-tight text-slate-900&quot;
+              &gt;
+                EventHub
+              &lt;/h1&gt;
+              &lt;p
+                class=&quot;text-xs text-slate-500&quot;
+              &gt;
+                Live event ticketing &amp; seat management
+              &lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;nav
+            aria-label=&quot;Primary navigation&quot;
+            class=&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;
+          &gt;
+            &lt;a
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;
+              href=&quot;/events&quot;
+            &gt;
+              Events
+            &lt;/a&gt;
+            &lt;a
+              aria-current=&quot;page&quot;
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;
+              href=&quot;/bookings&quot;
+            &gt;
+              My Bookings
+            &lt;/a&gt;
+            &lt;div
+              aria-hidden=&quot;true&quot;
+              class=&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;
+            /&gt;
+            &lt;div
+              class=&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;
+            &gt;
+              &lt;span
+                class=&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;
+              &gt;
+                attendee@example.com
+              &lt;/span&gt;
+              &lt;span
+                class=&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;
+              &gt;
+                user
+              &lt;/span&gt;
+            &lt;/div&gt;
+            &lt;button
+              class=&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;
+              type=&quot;button&quot;
+            &gt;
+              Log out
+            &lt;/button&gt;
+          &lt;/nav&gt;
+        &lt;/div&gt;
+      &lt;/header&gt;
+      &lt;main
+        class=&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;
+      &gt;
+        &lt;section
+          class=&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;
+        &gt;
+          &lt;h2
+            class=&quot;text-2xl font-bold tracking-tight text-slate-900&quot;
+          &gt;
+            My Bookings
+          &lt;/h2&gt;
+          &lt;p
+            class=&quot;mt-1 text-sm text-slate-600&quot;
+          &gt;
+            View your reservation history and manage upcoming bookings.
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;mt-5 text-sm text-slate-600&quot;
+          &gt;
+            Confirmed and cancelled ticket history will be displayed here in the bookings phase.
+          &lt;/p&gt;
+        &lt;/section&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/integration/myBookings.test.jsx:184:32
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/myBookings.test.jsx" name="Phase 20 RED: My Bookings history and cancellation interface &gt; opens an accessible cancellation confirmation dialog and closes cleanly without cancelling" time="1.0199658">
+            <failure message="Unable to find role=&quot;article&quot;
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;div[39m
+      [33mclass[39m=[32m&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;header[39m
+        [33mclass[39m=[32m&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;flex items-center gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;[39m
+            [36m&gt;[39m
+              [0mEH[0m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;div&gt;[39m
+              [36m&lt;h1[39m
+                [33mclass[39m=[32m&quot;text-xl font-bold tracking-tight text-slate-900&quot;[39m
+              [36m&gt;[39m
+                [0mEventHub[0m
+              [36m&lt;/h1&gt;[39m
+              [36m&lt;p[39m
+                [33mclass[39m=[32m&quot;text-xs text-slate-500&quot;[39m
+              [36m&gt;[39m
+                [0mLive event ticketing &amp; seat management[0m
+              [36m&lt;/p&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+          [36m&lt;nav[39m
+            [33maria-label[39m=[32m&quot;Primary navigation&quot;[39m
+            [33mclass[39m=[32m&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;a[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;[39m
+              [33mhref[39m=[32m&quot;/events&quot;[39m
+            [36m&gt;[39m
+              [0mEvents[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;a[39m
+              [33maria-current[39m=[32m&quot;page&quot;[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;[39m
+              [33mhref[39m=[32m&quot;/bookings&quot;[39m
+            [36m&gt;[39m
+              [0mMy Bookings[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;div[39m
+              [33maria-hidden[39m=[32m&quot;true&quot;[39m
+              [33mclass[39m=[32m&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;[39m
+            [36m/&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;[39m
+              [36m&gt;[39m
+                [0mattendee@example.com[0m
+              [36m&lt;/span&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;[39m
+              [36m&gt;[39m
+                [0muser[0m
+              [36m&lt;/span&gt;[39m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;button[39m
+              [33mclass[39m=[32m&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;[39m
+              [33mtype[39m=[32m&quot;button&quot;[39m
+            [36m&gt;[39m
+              [0mLog out[0m
+            [36m&lt;/button&gt;[39m
+          [36m&lt;/nav&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/header&gt;[39m
+      [36m&lt;main[39m
+        [33mclass[39m=[32m&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;section[39m
+          [33mclass[39m=[32m&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;h2[39m
+            [33mclass[39m=[32m&quot;text-2xl font-bold tracking-tight text-slate-900&quot;[39m
+          [36m&gt;[39m
+            [0mMy Bookings[0m
+          [36m&lt;/h2&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-1 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mView your reservation history and manage upcoming bookings.[0m
+          [36m&lt;/p&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-5 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mConfirmed and cancelled ticket history will be displayed here in the bookings phase.[0m
+          [36m&lt;/p&gt;[39m
+        [36m&lt;/section&gt;[39m
+      [36m&lt;/main&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;div[39m
+      [33mclass[39m=[32m&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;header[39m
+        [33mclass[39m=[32m&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;flex items-center gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;[39m
+            [36m&gt;[39m
+              [0mEH[0m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;div&gt;[39m
+              [36m&lt;h1[39m
+                [33mclass[39m=[32m&quot;text-xl font-bold tracking-tight text-slate-900&quot;[39m
+              [36m&gt;[39m
+                [0mEventHub[0m
+              [36m&lt;/h1&gt;[39m
+              [36m&lt;p[39m
+                [33mclass[39m=[32m&quot;text-xs text-slate-500&quot;[39m
+              [36m&gt;[39m
+                [0mLive event ticketing &amp; seat management[0m
+              [36m&lt;/p&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+          [36m&lt;nav[39m
+            [33maria-label[39m=[32m&quot;Primary navigation&quot;[39m
+            [33mclass[39m=[32m&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;a[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;[39m
+              [33mhref[39m=[32m&quot;/events&quot;[39m
+            [36m&gt;[39m
+              [0mEvents[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;a[39m
+              [33maria-current[39m=[32m&quot;page&quot;[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;[39m
+              [33mhref[39m=[32m&quot;/bookings&quot;[39m
+            [36m&gt;[39m
+              [0mMy Bookings[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;div[39m
+              [33maria-hidden[39m=[32m&quot;true&quot;[39m
+              [33mclass[39m=[32m&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;[39m
+            [36m/&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;[39m
+              [36m&gt;[39m
+                [0mattendee@example.com[0m
+              [36m&lt;/span&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;[39m
+              [36m&gt;[39m
+                [0muser[0m
+              [36m&lt;/span&gt;[39m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;button[39m
+              [33mclass[39m=[32m&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;[39m
+              [33mtype[39m=[32m&quot;button&quot;[39m
+            [36m&gt;[39m
+              [0mLog out[0m
+            [36m&lt;/button&gt;[39m
+          [36m&lt;/nav&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/header&gt;[39m
+      [36m&lt;main[39m
+        [33mclass[39m=[32m&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;section[39m
+          [33mclass[39m=[32m&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;h2[39m
+            [33mclass[39m=[32m&quot;text-2xl font-bold tracking-tight text-slate-900&quot;[39m
+          [36m&gt;[39m
+            [0mMy Bookings[0m
+          [36m&lt;/h2&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-1 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mView your reservation history and manage upcoming bookings.[0m
+          [36m&lt;/p&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-5 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mConfirmed and cancelled ticket history will be displayed here in the bookings phase.[0m
+          [36m&lt;/p&gt;[39m
+        [36m&lt;/section&gt;[39m
+      [36m&lt;/main&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find role=&quot;article&quot;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;
+    &gt;
+      &lt;header
+        class=&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;
+      &gt;
+        &lt;div
+          class=&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex items-center gap-3&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;
+            &gt;
+              EH
+            &lt;/div&gt;
+            &lt;div&gt;
+              &lt;h1
+                class=&quot;text-xl font-bold tracking-tight text-slate-900&quot;
+              &gt;
+                EventHub
+              &lt;/h1&gt;
+              &lt;p
+                class=&quot;text-xs text-slate-500&quot;
+              &gt;
+                Live event ticketing &amp; seat management
+              &lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;nav
+            aria-label=&quot;Primary navigation&quot;
+            class=&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;
+          &gt;
+            &lt;a
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;
+              href=&quot;/events&quot;
+            &gt;
+              Events
+            &lt;/a&gt;
+            &lt;a
+              aria-current=&quot;page&quot;
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;
+              href=&quot;/bookings&quot;
+            &gt;
+              My Bookings
+            &lt;/a&gt;
+            &lt;div
+              aria-hidden=&quot;true&quot;
+              class=&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;
+            /&gt;
+            &lt;div
+              class=&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;
+            &gt;
+              &lt;span
+                class=&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;
+              &gt;
+                attendee@example.com
+              &lt;/span&gt;
+              &lt;span
+                class=&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;
+              &gt;
+                user
+              &lt;/span&gt;
+            &lt;/div&gt;
+            &lt;button
+              class=&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;
+              type=&quot;button&quot;
+            &gt;
+              Log out
+            &lt;/button&gt;
+          &lt;/nav&gt;
+        &lt;/div&gt;
+      &lt;/header&gt;
+      &lt;main
+        class=&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;
+      &gt;
+        &lt;section
+          class=&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;
+        &gt;
+          &lt;h2
+            class=&quot;text-2xl font-bold tracking-tight text-slate-900&quot;
+          &gt;
+            My Bookings
+          &lt;/h2&gt;
+          &lt;p
+            class=&quot;mt-1 text-sm text-slate-600&quot;
+          &gt;
+            View your reservation history and manage upcoming bookings.
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;mt-5 text-sm text-slate-600&quot;
+          &gt;
+            Confirmed and cancelled ticket history will be displayed here in the bookings phase.
+          &lt;/p&gt;
+        &lt;/section&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;
+    &gt;
+      &lt;header
+        class=&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;
+      &gt;
+        &lt;div
+          class=&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex items-center gap-3&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;
+            &gt;
+              EH
+            &lt;/div&gt;
+            &lt;div&gt;
+              &lt;h1
+                class=&quot;text-xl font-bold tracking-tight text-slate-900&quot;
+              &gt;
+                EventHub
+              &lt;/h1&gt;
+              &lt;p
+                class=&quot;text-xs text-slate-500&quot;
+              &gt;
+                Live event ticketing &amp; seat management
+              &lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;nav
+            aria-label=&quot;Primary navigation&quot;
+            class=&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;
+          &gt;
+            &lt;a
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;
+              href=&quot;/events&quot;
+            &gt;
+              Events
+            &lt;/a&gt;
+            &lt;a
+              aria-current=&quot;page&quot;
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;
+              href=&quot;/bookings&quot;
+            &gt;
+              My Bookings
+            &lt;/a&gt;
+            &lt;div
+              aria-hidden=&quot;true&quot;
+              class=&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;
+            /&gt;
+            &lt;div
+              class=&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;
+            &gt;
+              &lt;span
+                class=&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;
+              &gt;
+                attendee@example.com
+              &lt;/span&gt;
+              &lt;span
+                class=&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;
+              &gt;
+                user
+              &lt;/span&gt;
+            &lt;/div&gt;
+            &lt;button
+              class=&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;
+              type=&quot;button&quot;
+            &gt;
+              Log out
+            &lt;/button&gt;
+          &lt;/nav&gt;
+        &lt;/div&gt;
+      &lt;/header&gt;
+      &lt;main
+        class=&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;
+      &gt;
+        &lt;section
+          class=&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;
+        &gt;
+          &lt;h2
+            class=&quot;text-2xl font-bold tracking-tight text-slate-900&quot;
+          &gt;
+            My Bookings
+          &lt;/h2&gt;
+          &lt;p
+            class=&quot;mt-1 text-sm text-slate-600&quot;
+          &gt;
+            View your reservation history and manage upcoming bookings.
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;mt-5 text-sm text-slate-600&quot;
+          &gt;
+            Confirmed and cancelled ticket history will be displayed here in the bookings phase.
+          &lt;/p&gt;
+        &lt;/section&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/integration/myBookings.test.jsx:209:31
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/myBookings.test.jsx" name="Phase 20 RED: My Bookings history and cancellation interface &gt; cancels a booking via POST /api/bookings/:id/cancel, preserves price/details, and updates status" time="1.0221609">
+            <failure message="Unable to find role=&quot;article&quot;
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;div[39m
+      [33mclass[39m=[32m&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;header[39m
+        [33mclass[39m=[32m&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;flex items-center gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;[39m
+            [36m&gt;[39m
+              [0mEH[0m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;div&gt;[39m
+              [36m&lt;h1[39m
+                [33mclass[39m=[32m&quot;text-xl font-bold tracking-tight text-slate-900&quot;[39m
+              [36m&gt;[39m
+                [0mEventHub[0m
+              [36m&lt;/h1&gt;[39m
+              [36m&lt;p[39m
+                [33mclass[39m=[32m&quot;text-xs text-slate-500&quot;[39m
+              [36m&gt;[39m
+                [0mLive event ticketing &amp; seat management[0m
+              [36m&lt;/p&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+          [36m&lt;nav[39m
+            [33maria-label[39m=[32m&quot;Primary navigation&quot;[39m
+            [33mclass[39m=[32m&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;a[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;[39m
+              [33mhref[39m=[32m&quot;/events&quot;[39m
+            [36m&gt;[39m
+              [0mEvents[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;a[39m
+              [33maria-current[39m=[32m&quot;page&quot;[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;[39m
+              [33mhref[39m=[32m&quot;/bookings&quot;[39m
+            [36m&gt;[39m
+              [0mMy Bookings[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;div[39m
+              [33maria-hidden[39m=[32m&quot;true&quot;[39m
+              [33mclass[39m=[32m&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;[39m
+            [36m/&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;[39m
+              [36m&gt;[39m
+                [0mattendee@example.com[0m
+              [36m&lt;/span&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;[39m
+              [36m&gt;[39m
+                [0muser[0m
+              [36m&lt;/span&gt;[39m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;button[39m
+              [33mclass[39m=[32m&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;[39m
+              [33mtype[39m=[32m&quot;button&quot;[39m
+            [36m&gt;[39m
+              [0mLog out[0m
+            [36m&lt;/button&gt;[39m
+          [36m&lt;/nav&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/header&gt;[39m
+      [36m&lt;main[39m
+        [33mclass[39m=[32m&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;section[39m
+          [33mclass[39m=[32m&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;h2[39m
+            [33mclass[39m=[32m&quot;text-2xl font-bold tracking-tight text-slate-900&quot;[39m
+          [36m&gt;[39m
+            [0mMy Bookings[0m
+          [36m&lt;/h2&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-1 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mView your reservation history and manage upcoming bookings.[0m
+          [36m&lt;/p&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-5 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mConfirmed and cancelled ticket history will be displayed here in the bookings phase.[0m
+          [36m&lt;/p&gt;[39m
+        [36m&lt;/section&gt;[39m
+      [36m&lt;/main&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;div[39m
+      [33mclass[39m=[32m&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;header[39m
+        [33mclass[39m=[32m&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;flex items-center gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;[39m
+            [36m&gt;[39m
+              [0mEH[0m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;div&gt;[39m
+              [36m&lt;h1[39m
+                [33mclass[39m=[32m&quot;text-xl font-bold tracking-tight text-slate-900&quot;[39m
+              [36m&gt;[39m
+                [0mEventHub[0m
+              [36m&lt;/h1&gt;[39m
+              [36m&lt;p[39m
+                [33mclass[39m=[32m&quot;text-xs text-slate-500&quot;[39m
+              [36m&gt;[39m
+                [0mLive event ticketing &amp; seat management[0m
+              [36m&lt;/p&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+          [36m&lt;nav[39m
+            [33maria-label[39m=[32m&quot;Primary navigation&quot;[39m
+            [33mclass[39m=[32m&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;a[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;[39m
+              [33mhref[39m=[32m&quot;/events&quot;[39m
+            [36m&gt;[39m
+              [0mEvents[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;a[39m
+              [33maria-current[39m=[32m&quot;page&quot;[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;[39m
+              [33mhref[39m=[32m&quot;/bookings&quot;[39m
+            [36m&gt;[39m
+              [0mMy Bookings[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;div[39m
+              [33maria-hidden[39m=[32m&quot;true&quot;[39m
+              [33mclass[39m=[32m&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;[39m
+            [36m/&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;[39m
+              [36m&gt;[39m
+                [0mattendee@example.com[0m
+              [36m&lt;/span&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;[39m
+              [36m&gt;[39m
+                [0muser[0m
+              [36m&lt;/span&gt;[39m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;button[39m
+              [33mclass[39m=[32m&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;[39m
+              [33mtype[39m=[32m&quot;button&quot;[39m
+            [36m&gt;[39m
+              [0mLog out[0m
+            [36m&lt;/button&gt;[39m
+          [36m&lt;/nav&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/header&gt;[39m
+      [36m&lt;main[39m
+        [33mclass[39m=[32m&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;section[39m
+          [33mclass[39m=[32m&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;h2[39m
+            [33mclass[39m=[32m&quot;text-2xl font-bold tracking-tight text-slate-900&quot;[39m
+          [36m&gt;[39m
+            [0mMy Bookings[0m
+          [36m&lt;/h2&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-1 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mView your reservation history and manage upcoming bookings.[0m
+          [36m&lt;/p&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-5 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mConfirmed and cancelled ticket history will be displayed here in the bookings phase.[0m
+          [36m&lt;/p&gt;[39m
+        [36m&lt;/section&gt;[39m
+      [36m&lt;/main&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find role=&quot;article&quot;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;
+    &gt;
+      &lt;header
+        class=&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;
+      &gt;
+        &lt;div
+          class=&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex items-center gap-3&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;
+            &gt;
+              EH
+            &lt;/div&gt;
+            &lt;div&gt;
+              &lt;h1
+                class=&quot;text-xl font-bold tracking-tight text-slate-900&quot;
+              &gt;
+                EventHub
+              &lt;/h1&gt;
+              &lt;p
+                class=&quot;text-xs text-slate-500&quot;
+              &gt;
+                Live event ticketing &amp; seat management
+              &lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;nav
+            aria-label=&quot;Primary navigation&quot;
+            class=&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;
+          &gt;
+            &lt;a
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;
+              href=&quot;/events&quot;
+            &gt;
+              Events
+            &lt;/a&gt;
+            &lt;a
+              aria-current=&quot;page&quot;
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;
+              href=&quot;/bookings&quot;
+            &gt;
+              My Bookings
+            &lt;/a&gt;
+            &lt;div
+              aria-hidden=&quot;true&quot;
+              class=&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;
+            /&gt;
+            &lt;div
+              class=&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;
+            &gt;
+              &lt;span
+                class=&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;
+              &gt;
+                attendee@example.com
+              &lt;/span&gt;
+              &lt;span
+                class=&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;
+              &gt;
+                user
+              &lt;/span&gt;
+            &lt;/div&gt;
+            &lt;button
+              class=&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;
+              type=&quot;button&quot;
+            &gt;
+              Log out
+            &lt;/button&gt;
+          &lt;/nav&gt;
+        &lt;/div&gt;
+      &lt;/header&gt;
+      &lt;main
+        class=&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;
+      &gt;
+        &lt;section
+          class=&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;
+        &gt;
+          &lt;h2
+            class=&quot;text-2xl font-bold tracking-tight text-slate-900&quot;
+          &gt;
+            My Bookings
+          &lt;/h2&gt;
+          &lt;p
+            class=&quot;mt-1 text-sm text-slate-600&quot;
+          &gt;
+            View your reservation history and manage upcoming bookings.
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;mt-5 text-sm text-slate-600&quot;
+          &gt;
+            Confirmed and cancelled ticket history will be displayed here in the bookings phase.
+          &lt;/p&gt;
+        &lt;/section&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;
+    &gt;
+      &lt;header
+        class=&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;
+      &gt;
+        &lt;div
+          class=&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex items-center gap-3&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;
+            &gt;
+              EH
+            &lt;/div&gt;
+            &lt;div&gt;
+              &lt;h1
+                class=&quot;text-xl font-bold tracking-tight text-slate-900&quot;
+              &gt;
+                EventHub
+              &lt;/h1&gt;
+              &lt;p
+                class=&quot;text-xs text-slate-500&quot;
+              &gt;
+                Live event ticketing &amp; seat management
+              &lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;nav
+            aria-label=&quot;Primary navigation&quot;
+            class=&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;
+          &gt;
+            &lt;a
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;
+              href=&quot;/events&quot;
+            &gt;
+              Events
+            &lt;/a&gt;
+            &lt;a
+              aria-current=&quot;page&quot;
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;
+              href=&quot;/bookings&quot;
+            &gt;
+              My Bookings
+            &lt;/a&gt;
+            &lt;div
+              aria-hidden=&quot;true&quot;
+              class=&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;
+            /&gt;
+            &lt;div
+              class=&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;
+            &gt;
+              &lt;span
+                class=&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;
+              &gt;
+                attendee@example.com
+              &lt;/span&gt;
+              &lt;span
+                class=&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;
+              &gt;
+                user
+              &lt;/span&gt;
+            &lt;/div&gt;
+            &lt;button
+              class=&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;
+              type=&quot;button&quot;
+            &gt;
+              Log out
+            &lt;/button&gt;
+          &lt;/nav&gt;
+        &lt;/div&gt;
+      &lt;/header&gt;
+      &lt;main
+        class=&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;
+      &gt;
+        &lt;section
+          class=&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;
+        &gt;
+          &lt;h2
+            class=&quot;text-2xl font-bold tracking-tight text-slate-900&quot;
+          &gt;
+            My Bookings
+          &lt;/h2&gt;
+          &lt;p
+            class=&quot;mt-1 text-sm text-slate-600&quot;
+          &gt;
+            View your reservation history and manage upcoming bookings.
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;mt-5 text-sm text-slate-600&quot;
+          &gt;
+            Confirmed and cancelled ticket history will be displayed here in the bookings phase.
+          &lt;/p&gt;
+        &lt;/section&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/integration/myBookings.test.jsx:252:31
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/myBookings.test.jsx" name="Phase 20 RED: My Bookings history and cancellation interface &gt; refreshes event availability from GET /api/events after cancellation when returning to Events" time="1.0120684">
+            <failure message="Unable to find role=&quot;article&quot;
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;div[39m
+      [33mclass[39m=[32m&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;header[39m
+        [33mclass[39m=[32m&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;flex items-center gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;[39m
+            [36m&gt;[39m
+              [0mEH[0m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;div&gt;[39m
+              [36m&lt;h1[39m
+                [33mclass[39m=[32m&quot;text-xl font-bold tracking-tight text-slate-900&quot;[39m
+              [36m&gt;[39m
+                [0mEventHub[0m
+              [36m&lt;/h1&gt;[39m
+              [36m&lt;p[39m
+                [33mclass[39m=[32m&quot;text-xs text-slate-500&quot;[39m
+              [36m&gt;[39m
+                [0mLive event ticketing &amp; seat management[0m
+              [36m&lt;/p&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+          [36m&lt;nav[39m
+            [33maria-label[39m=[32m&quot;Primary navigation&quot;[39m
+            [33mclass[39m=[32m&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;a[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;[39m
+              [33mhref[39m=[32m&quot;/events&quot;[39m
+            [36m&gt;[39m
+              [0mEvents[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;a[39m
+              [33maria-current[39m=[32m&quot;page&quot;[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;[39m
+              [33mhref[39m=[32m&quot;/bookings&quot;[39m
+            [36m&gt;[39m
+              [0mMy Bookings[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;div[39m
+              [33maria-hidden[39m=[32m&quot;true&quot;[39m
+              [33mclass[39m=[32m&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;[39m
+            [36m/&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;[39m
+              [36m&gt;[39m
+                [0mattendee@example.com[0m
+              [36m&lt;/span&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;[39m
+              [36m&gt;[39m
+                [0muser[0m
+              [36m&lt;/span&gt;[39m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;button[39m
+              [33mclass[39m=[32m&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;[39m
+              [33mtype[39m=[32m&quot;button&quot;[39m
+            [36m&gt;[39m
+              [0mLog out[0m
+            [36m&lt;/button&gt;[39m
+          [36m&lt;/nav&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/header&gt;[39m
+      [36m&lt;main[39m
+        [33mclass[39m=[32m&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;section[39m
+          [33mclass[39m=[32m&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;h2[39m
+            [33mclass[39m=[32m&quot;text-2xl font-bold tracking-tight text-slate-900&quot;[39m
+          [36m&gt;[39m
+            [0mMy Bookings[0m
+          [36m&lt;/h2&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-1 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mView your reservation history and manage upcoming bookings.[0m
+          [36m&lt;/p&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-5 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mConfirmed and cancelled ticket history will be displayed here in the bookings phase.[0m
+          [36m&lt;/p&gt;[39m
+        [36m&lt;/section&gt;[39m
+      [36m&lt;/main&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;div[39m
+      [33mclass[39m=[32m&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;header[39m
+        [33mclass[39m=[32m&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;flex items-center gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;[39m
+            [36m&gt;[39m
+              [0mEH[0m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;div&gt;[39m
+              [36m&lt;h1[39m
+                [33mclass[39m=[32m&quot;text-xl font-bold tracking-tight text-slate-900&quot;[39m
+              [36m&gt;[39m
+                [0mEventHub[0m
+              [36m&lt;/h1&gt;[39m
+              [36m&lt;p[39m
+                [33mclass[39m=[32m&quot;text-xs text-slate-500&quot;[39m
+              [36m&gt;[39m
+                [0mLive event ticketing &amp; seat management[0m
+              [36m&lt;/p&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+          [36m&lt;nav[39m
+            [33maria-label[39m=[32m&quot;Primary navigation&quot;[39m
+            [33mclass[39m=[32m&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;a[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;[39m
+              [33mhref[39m=[32m&quot;/events&quot;[39m
+            [36m&gt;[39m
+              [0mEvents[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;a[39m
+              [33maria-current[39m=[32m&quot;page&quot;[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;[39m
+              [33mhref[39m=[32m&quot;/bookings&quot;[39m
+            [36m&gt;[39m
+              [0mMy Bookings[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;div[39m
+              [33maria-hidden[39m=[32m&quot;true&quot;[39m
+              [33mclass[39m=[32m&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;[39m
+            [36m/&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;[39m
+              [36m&gt;[39m
+                [0mattendee@example.com[0m
+              [36m&lt;/span&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;[39m
+              [36m&gt;[39m
+                [0muser[0m
+              [36m&lt;/span&gt;[39m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;button[39m
+              [33mclass[39m=[32m&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;[39m
+              [33mtype[39m=[32m&quot;button&quot;[39m
+            [36m&gt;[39m
+              [0mLog out[0m
+            [36m&lt;/button&gt;[39m
+          [36m&lt;/nav&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/header&gt;[39m
+      [36m&lt;main[39m
+        [33mclass[39m=[32m&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;section[39m
+          [33mclass[39m=[32m&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;h2[39m
+            [33mclass[39m=[32m&quot;text-2xl font-bold tracking-tight text-slate-900&quot;[39m
+          [36m&gt;[39m
+            [0mMy Bookings[0m
+          [36m&lt;/h2&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-1 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mView your reservation history and manage upcoming bookings.[0m
+          [36m&lt;/p&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-5 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mConfirmed and cancelled ticket history will be displayed here in the bookings phase.[0m
+          [36m&lt;/p&gt;[39m
+        [36m&lt;/section&gt;[39m
+      [36m&lt;/main&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find role=&quot;article&quot;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;
+    &gt;
+      &lt;header
+        class=&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;
+      &gt;
+        &lt;div
+          class=&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex items-center gap-3&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;
+            &gt;
+              EH
+            &lt;/div&gt;
+            &lt;div&gt;
+              &lt;h1
+                class=&quot;text-xl font-bold tracking-tight text-slate-900&quot;
+              &gt;
+                EventHub
+              &lt;/h1&gt;
+              &lt;p
+                class=&quot;text-xs text-slate-500&quot;
+              &gt;
+                Live event ticketing &amp; seat management
+              &lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;nav
+            aria-label=&quot;Primary navigation&quot;
+            class=&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;
+          &gt;
+            &lt;a
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;
+              href=&quot;/events&quot;
+            &gt;
+              Events
+            &lt;/a&gt;
+            &lt;a
+              aria-current=&quot;page&quot;
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;
+              href=&quot;/bookings&quot;
+            &gt;
+              My Bookings
+            &lt;/a&gt;
+            &lt;div
+              aria-hidden=&quot;true&quot;
+              class=&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;
+            /&gt;
+            &lt;div
+              class=&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;
+            &gt;
+              &lt;span
+                class=&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;
+              &gt;
+                attendee@example.com
+              &lt;/span&gt;
+              &lt;span
+                class=&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;
+              &gt;
+                user
+              &lt;/span&gt;
+            &lt;/div&gt;
+            &lt;button
+              class=&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;
+              type=&quot;button&quot;
+            &gt;
+              Log out
+            &lt;/button&gt;
+          &lt;/nav&gt;
+        &lt;/div&gt;
+      &lt;/header&gt;
+      &lt;main
+        class=&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;
+      &gt;
+        &lt;section
+          class=&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;
+        &gt;
+          &lt;h2
+            class=&quot;text-2xl font-bold tracking-tight text-slate-900&quot;
+          &gt;
+            My Bookings
+          &lt;/h2&gt;
+          &lt;p
+            class=&quot;mt-1 text-sm text-slate-600&quot;
+          &gt;
+            View your reservation history and manage upcoming bookings.
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;mt-5 text-sm text-slate-600&quot;
+          &gt;
+            Confirmed and cancelled ticket history will be displayed here in the bookings phase.
+          &lt;/p&gt;
+        &lt;/section&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;
+    &gt;
+      &lt;header
+        class=&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;
+      &gt;
+        &lt;div
+          class=&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex items-center gap-3&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;
+            &gt;
+              EH
+            &lt;/div&gt;
+            &lt;div&gt;
+              &lt;h1
+                class=&quot;text-xl font-bold tracking-tight text-slate-900&quot;
+              &gt;
+                EventHub
+              &lt;/h1&gt;
+              &lt;p
+                class=&quot;text-xs text-slate-500&quot;
+              &gt;
+                Live event ticketing &amp; seat management
+              &lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;nav
+            aria-label=&quot;Primary navigation&quot;
+            class=&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;
+          &gt;
+            &lt;a
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;
+              href=&quot;/events&quot;
+            &gt;
+              Events
+            &lt;/a&gt;
+            &lt;a
+              aria-current=&quot;page&quot;
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;
+              href=&quot;/bookings&quot;
+            &gt;
+              My Bookings
+            &lt;/a&gt;
+            &lt;div
+              aria-hidden=&quot;true&quot;
+              class=&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;
+            /&gt;
+            &lt;div
+              class=&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;
+            &gt;
+              &lt;span
+                class=&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;
+              &gt;
+                attendee@example.com
+              &lt;/span&gt;
+              &lt;span
+                class=&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;
+              &gt;
+                user
+              &lt;/span&gt;
+            &lt;/div&gt;
+            &lt;button
+              class=&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;
+              type=&quot;button&quot;
+            &gt;
+              Log out
+            &lt;/button&gt;
+          &lt;/nav&gt;
+        &lt;/div&gt;
+      &lt;/header&gt;
+      &lt;main
+        class=&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;
+      &gt;
+        &lt;section
+          class=&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;
+        &gt;
+          &lt;h2
+            class=&quot;text-2xl font-bold tracking-tight text-slate-900&quot;
+          &gt;
+            My Bookings
+          &lt;/h2&gt;
+          &lt;p
+            class=&quot;mt-1 text-sm text-slate-600&quot;
+          &gt;
+            View your reservation history and manage upcoming bookings.
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;mt-5 text-sm text-slate-600&quot;
+          &gt;
+            Confirmed and cancelled ticket history will be displayed here in the bookings phase.
+          &lt;/p&gt;
+        &lt;/section&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/integration/myBookings.test.jsx:283:31
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/myBookings.test.jsx" name="Phase 20 RED: My Bookings history and cancellation interface &gt; shows loading states and prevents duplicate cancellation submissions while pending" time="1.017695">
+            <failure message="Unable to find an element with the text: /loading bookings/i. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;div[39m
+      [33mclass[39m=[32m&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;header[39m
+        [33mclass[39m=[32m&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;flex items-center gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;[39m
+            [36m&gt;[39m
+              [0mEH[0m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;div&gt;[39m
+              [36m&lt;h1[39m
+                [33mclass[39m=[32m&quot;text-xl font-bold tracking-tight text-slate-900&quot;[39m
+              [36m&gt;[39m
+                [0mEventHub[0m
+              [36m&lt;/h1&gt;[39m
+              [36m&lt;p[39m
+                [33mclass[39m=[32m&quot;text-xs text-slate-500&quot;[39m
+              [36m&gt;[39m
+                [0mLive event ticketing &amp; seat management[0m
+              [36m&lt;/p&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+          [36m&lt;nav[39m
+            [33maria-label[39m=[32m&quot;Primary navigation&quot;[39m
+            [33mclass[39m=[32m&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;a[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;[39m
+              [33mhref[39m=[32m&quot;/events&quot;[39m
+            [36m&gt;[39m
+              [0mEvents[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;a[39m
+              [33maria-current[39m=[32m&quot;page&quot;[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;[39m
+              [33mhref[39m=[32m&quot;/bookings&quot;[39m
+            [36m&gt;[39m
+              [0mMy Bookings[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;div[39m
+              [33maria-hidden[39m=[32m&quot;true&quot;[39m
+              [33mclass[39m=[32m&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;[39m
+            [36m/&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;[39m
+              [36m&gt;[39m
+                [0mattendee@example.com[0m
+              [36m&lt;/span&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;[39m
+              [36m&gt;[39m
+                [0muser[0m
+              [36m&lt;/span&gt;[39m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;button[39m
+              [33mclass[39m=[32m&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;[39m
+              [33mtype[39m=[32m&quot;button&quot;[39m
+            [36m&gt;[39m
+              [0mLog out[0m
+            [36m&lt;/button&gt;[39m
+          [36m&lt;/nav&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/header&gt;[39m
+      [36m&lt;main[39m
+        [33mclass[39m=[32m&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;section[39m
+          [33mclass[39m=[32m&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;h2[39m
+            [33mclass[39m=[32m&quot;text-2xl font-bold tracking-tight text-slate-900&quot;[39m
+          [36m&gt;[39m
+            [0mMy Bookings[0m
+          [36m&lt;/h2&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-1 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mView your reservation history and manage upcoming bookings.[0m
+          [36m&lt;/p&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-5 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mConfirmed and cancelled ticket history will be displayed here in the bookings phase.[0m
+          [36m&lt;/p&gt;[39m
+        [36m&lt;/section&gt;[39m
+      [36m&lt;/main&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;div[39m
+      [33mclass[39m=[32m&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;header[39m
+        [33mclass[39m=[32m&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;flex items-center gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;[39m
+            [36m&gt;[39m
+              [0mEH[0m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;div&gt;[39m
+              [36m&lt;h1[39m
+                [33mclass[39m=[32m&quot;text-xl font-bold tracking-tight text-slate-900&quot;[39m
+              [36m&gt;[39m
+                [0mEventHub[0m
+              [36m&lt;/h1&gt;[39m
+              [36m&lt;p[39m
+                [33mclass[39m=[32m&quot;text-xs text-slate-500&quot;[39m
+              [36m&gt;[39m
+                [0mLive event ticketing &amp; seat management[0m
+              [36m&lt;/p&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+          [36m&lt;nav[39m
+            [33maria-label[39m=[32m&quot;Primary navigation&quot;[39m
+            [33mclass[39m=[32m&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;a[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;[39m
+              [33mhref[39m=[32m&quot;/events&quot;[39m
+            [36m&gt;[39m
+              [0mEvents[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;a[39m
+              [33maria-current[39m=[32m&quot;page&quot;[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;[39m
+              [33mhref[39m=[32m&quot;/bookings&quot;[39m
+            [36m&gt;[39m
+              [0mMy Bookings[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;div[39m
+              [33maria-hidden[39m=[32m&quot;true&quot;[39m
+              [33mclass[39m=[32m&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;[39m
+            [36m/&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;[39m
+              [36m&gt;[39m
+                [0mattendee@example.com[0m
+              [36m&lt;/span&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;[39m
+              [36m&gt;[39m
+                [0muser[0m
+              [36m&lt;/span&gt;[39m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;button[39m
+              [33mclass[39m=[32m&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;[39m
+              [33mtype[39m=[32m&quot;button&quot;[39m
+            [36m&gt;[39m
+              [0mLog out[0m
+            [36m&lt;/button&gt;[39m
+          [36m&lt;/nav&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/header&gt;[39m
+      [36m&lt;main[39m
+        [33mclass[39m=[32m&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;section[39m
+          [33mclass[39m=[32m&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;h2[39m
+            [33mclass[39m=[32m&quot;text-2xl font-bold tracking-tight text-slate-900&quot;[39m
+          [36m&gt;[39m
+            [0mMy Bookings[0m
+          [36m&lt;/h2&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-1 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mView your reservation history and manage upcoming bookings.[0m
+          [36m&lt;/p&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-5 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mConfirmed and cancelled ticket history will be displayed here in the bookings phase.[0m
+          [36m&lt;/p&gt;[39m
+        [36m&lt;/section&gt;[39m
+      [36m&lt;/main&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find an element with the text: /loading bookings/i. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;
+    &gt;
+      &lt;header
+        class=&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;
+      &gt;
+        &lt;div
+          class=&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex items-center gap-3&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;
+            &gt;
+              EH
+            &lt;/div&gt;
+            &lt;div&gt;
+              &lt;h1
+                class=&quot;text-xl font-bold tracking-tight text-slate-900&quot;
+              &gt;
+                EventHub
+              &lt;/h1&gt;
+              &lt;p
+                class=&quot;text-xs text-slate-500&quot;
+              &gt;
+                Live event ticketing &amp; seat management
+              &lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;nav
+            aria-label=&quot;Primary navigation&quot;
+            class=&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;
+          &gt;
+            &lt;a
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;
+              href=&quot;/events&quot;
+            &gt;
+              Events
+            &lt;/a&gt;
+            &lt;a
+              aria-current=&quot;page&quot;
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;
+              href=&quot;/bookings&quot;
+            &gt;
+              My Bookings
+            &lt;/a&gt;
+            &lt;div
+              aria-hidden=&quot;true&quot;
+              class=&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;
+            /&gt;
+            &lt;div
+              class=&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;
+            &gt;
+              &lt;span
+                class=&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;
+              &gt;
+                attendee@example.com
+              &lt;/span&gt;
+              &lt;span
+                class=&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;
+              &gt;
+                user
+              &lt;/span&gt;
+            &lt;/div&gt;
+            &lt;button
+              class=&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;
+              type=&quot;button&quot;
+            &gt;
+              Log out
+            &lt;/button&gt;
+          &lt;/nav&gt;
+        &lt;/div&gt;
+      &lt;/header&gt;
+      &lt;main
+        class=&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;
+      &gt;
+        &lt;section
+          class=&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;
+        &gt;
+          &lt;h2
+            class=&quot;text-2xl font-bold tracking-tight text-slate-900&quot;
+          &gt;
+            My Bookings
+          &lt;/h2&gt;
+          &lt;p
+            class=&quot;mt-1 text-sm text-slate-600&quot;
+          &gt;
+            View your reservation history and manage upcoming bookings.
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;mt-5 text-sm text-slate-600&quot;
+          &gt;
+            Confirmed and cancelled ticket history will be displayed here in the bookings phase.
+          &lt;/p&gt;
+        &lt;/section&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;
+    &gt;
+      &lt;header
+        class=&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;
+      &gt;
+        &lt;div
+          class=&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex items-center gap-3&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;
+            &gt;
+              EH
+            &lt;/div&gt;
+            &lt;div&gt;
+              &lt;h1
+                class=&quot;text-xl font-bold tracking-tight text-slate-900&quot;
+              &gt;
+                EventHub
+              &lt;/h1&gt;
+              &lt;p
+                class=&quot;text-xs text-slate-500&quot;
+              &gt;
+                Live event ticketing &amp; seat management
+              &lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;nav
+            aria-label=&quot;Primary navigation&quot;
+            class=&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;
+          &gt;
+            &lt;a
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;
+              href=&quot;/events&quot;
+            &gt;
+              Events
+            &lt;/a&gt;
+            &lt;a
+              aria-current=&quot;page&quot;
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;
+              href=&quot;/bookings&quot;
+            &gt;
+              My Bookings
+            &lt;/a&gt;
+            &lt;div
+              aria-hidden=&quot;true&quot;
+              class=&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;
+            /&gt;
+            &lt;div
+              class=&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;
+            &gt;
+              &lt;span
+                class=&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;
+              &gt;
+                attendee@example.com
+              &lt;/span&gt;
+              &lt;span
+                class=&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;
+              &gt;
+                user
+              &lt;/span&gt;
+            &lt;/div&gt;
+            &lt;button
+              class=&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;
+              type=&quot;button&quot;
+            &gt;
+              Log out
+            &lt;/button&gt;
+          &lt;/nav&gt;
+        &lt;/div&gt;
+      &lt;/header&gt;
+      &lt;main
+        class=&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;
+      &gt;
+        &lt;section
+          class=&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;
+        &gt;
+          &lt;h2
+            class=&quot;text-2xl font-bold tracking-tight text-slate-900&quot;
+          &gt;
+            My Bookings
+          &lt;/h2&gt;
+          &lt;p
+            class=&quot;mt-1 text-sm text-slate-600&quot;
+          &gt;
+            View your reservation history and manage upcoming bookings.
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;mt-5 text-sm text-slate-600&quot;
+          &gt;
+            Confirmed and cancelled ticket history will be displayed here in the bookings phase.
+          &lt;/p&gt;
+        &lt;/section&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/integration/myBookings.test.jsx:306:25
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/myBookings.test.jsx" name="Phase 20 RED: My Bookings history and cancellation interface &gt; clears the JWT session and redirects to /login on 401 from bookings endpoints" time="1.0164986">
+            <failure message="expected &apos;/bookings&apos; to be &apos;/login&apos; // Object.is equality
+
+Ignored nodes: comments, script, style
+[36m&lt;html&gt;[39m
+  [36m&lt;head /&gt;[39m
+  [36m&lt;body&gt;[39m
+    [36m&lt;div&gt;[39m
+      [36m&lt;div[39m
+        [33mclass[39m=[32m&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;header[39m
+          [33mclass[39m=[32m&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex items-center gap-3&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;div[39m
+                [33mclass[39m=[32m&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;[39m
+              [36m&gt;[39m
+                [0mEH[0m
+              [36m&lt;/div&gt;[39m
+              [36m&lt;div&gt;[39m
+                [36m&lt;h1[39m
+                  [33mclass[39m=[32m&quot;text-xl font-bold tracking-tight text-slate-900&quot;[39m
+                [36m&gt;[39m
+                  [0mEventHub[0m
+                [36m&lt;/h1&gt;[39m
+                [36m&lt;p[39m
+                  [33mclass[39m=[32m&quot;text-xs text-slate-500&quot;[39m
+                [36m&gt;[39m
+                  [0mLive event ticketing &amp; seat management[0m
+                [36m&lt;/p&gt;[39m
+              [36m&lt;/div&gt;[39m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;nav[39m
+              [33maria-label[39m=[32m&quot;Primary navigation&quot;[39m
+              [33mclass[39m=[32m&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;a[39m
+                [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;[39m
+                [33mhref[39m=[32m&quot;/events&quot;[39m
+              [36m&gt;[39m
+                [0mEvents[0m
+              [36m&lt;/a&gt;[39m
+              [36m&lt;a[39m
+                [33maria-current[39m=[32m&quot;page&quot;[39m
+                [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;[39m
+                [33mhref[39m=[32m&quot;/bookings&quot;[39m
+              [36m&gt;[39m
+                [0mMy Bookings[0m
+              [36m&lt;/a&gt;[39m
+              [36m&lt;div[39m
+                [33maria-hidden[39m=[32m&quot;true&quot;[39m
+                [33mclass[39m=[32m&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;[39m
+              [36m/&gt;[39m
+              [36m&lt;div[39m
+                [33mclass[39m=[32m&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;[39m
+              [36m&gt;[39m
+                [36m&lt;span[39m
+                  [33mclass[39m=[32m&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;[39m
+                [36m&gt;[39m
+                  [0mattendee@example.com[0m
+                [36m&lt;/span&gt;[39m
+                [36m&lt;span[39m
+                  [33mclass[39m=[32m&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;[39m
+                [36m&gt;[39m
+                  [0muser[0m
+                [36m&lt;/span&gt;[39m
+              [36m&lt;/div&gt;[39m
+              [36m&lt;button[39m
+                [33mclass[39m=[32m&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;[39m
+                [33mtype[39m=[32m&quot;button&quot;[39m
+              [36m&gt;[39m
+                [0mLog out[0m
+              [36m&lt;/button&gt;[39m
+            [36m&lt;/nav&gt;[39m
+          [36m&lt;/div&gt;[39m
+        [36m&lt;/header&gt;[39m
+        [36m&lt;main[39m
+          [33mclass[39m=[32m&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;section[39m
+            [33mclass[39m=[32m&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;h2[39m
+              [33mclass[39m=[32m&quot;text-2xl font-bold tracking-tight text-slate-900&quot;[39m
+            [36m&gt;[39m
+              [0mMy Bookings[0m
+            [36m&lt;/h2&gt;[39m
+            [36m&lt;p[39m
+              [33mclass[39m=[32m&quot;mt-1 text-sm text-slate-600&quot;[39m
+            [36m&gt;[39m
+              [0mView your reservation history and manage upcoming bookings.[0m
+            [36m&lt;/p&gt;[39m
+            [36m&lt;p[39m
+              [33mclass[39m=[32m&quot;mt-5 text-sm text-slate-600&quot;[39m
+            [36m&gt;[39m
+              [0mConfirmed and cancelled ticket history will be displayed here in the bookings phase.[0m
+            [36m&lt;/p&gt;[39m
+          [36m&lt;/section&gt;[39m
+        [36m&lt;/main&gt;[39m
+      [36m&lt;/div&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/body&gt;[39m
+[36m&lt;/html&gt;[39m" type="AssertionError">
+AssertionError: expected &apos;/bookings&apos; to be &apos;/login&apos; // Object.is equality
+
+Ignored nodes: comments, script, style
+&lt;html&gt;
+  &lt;head /&gt;
+  &lt;body&gt;
+    &lt;div&gt;
+      &lt;div
+        class=&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;
+      &gt;
+        &lt;header
+          class=&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;
+        &gt;
+          &lt;div
+            class=&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex items-center gap-3&quot;
+            &gt;
+              &lt;div
+                class=&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;
+              &gt;
+                EH
+              &lt;/div&gt;
+              &lt;div&gt;
+                &lt;h1
+                  class=&quot;text-xl font-bold tracking-tight text-slate-900&quot;
+                &gt;
+                  EventHub
+                &lt;/h1&gt;
+                &lt;p
+                  class=&quot;text-xs text-slate-500&quot;
+                &gt;
+                  Live event ticketing &amp; seat management
+                &lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;nav
+              aria-label=&quot;Primary navigation&quot;
+              class=&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;
+            &gt;
+              &lt;a
+                class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;
+                href=&quot;/events&quot;
+              &gt;
+                Events
+              &lt;/a&gt;
+              &lt;a
+                aria-current=&quot;page&quot;
+                class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;
+                href=&quot;/bookings&quot;
+              &gt;
+                My Bookings
+              &lt;/a&gt;
+              &lt;div
+                aria-hidden=&quot;true&quot;
+                class=&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;
+              /&gt;
+              &lt;div
+                class=&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;
+              &gt;
+                &lt;span
+                  class=&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;
+                &gt;
+                  attendee@example.com
+                &lt;/span&gt;
+                &lt;span
+                  class=&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;
+                &gt;
+                  user
+                &lt;/span&gt;
+              &lt;/div&gt;
+              &lt;button
+                class=&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;
+                type=&quot;button&quot;
+              &gt;
+                Log out
+              &lt;/button&gt;
+            &lt;/nav&gt;
+          &lt;/div&gt;
+        &lt;/header&gt;
+        &lt;main
+          class=&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;
+        &gt;
+          &lt;section
+            class=&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;
+          &gt;
+            &lt;h2
+              class=&quot;text-2xl font-bold tracking-tight text-slate-900&quot;
+            &gt;
+              My Bookings
+            &lt;/h2&gt;
+            &lt;p
+              class=&quot;mt-1 text-sm text-slate-600&quot;
+            &gt;
+              View your reservation history and manage upcoming bookings.
+            &lt;/p&gt;
+            &lt;p
+              class=&quot;mt-5 text-sm text-slate-600&quot;
+            &gt;
+              Confirmed and cancelled ticket history will be displayed here in the bookings phase.
+            &lt;/p&gt;
+          &lt;/section&gt;
+        &lt;/main&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+
+Expected: &quot;/login&quot;
+Received: &quot;/bookings&quot;
+
+ ❯ tests/integration/myBookings.test.jsx:330:40
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/myBookings.test.jsx" name="Phase 20 RED: My Bookings history and cancellation interface &gt; handles network failures and 409/404/500 cancellation errors cleanly without corrupting state" time="1.018515">
+            <failure message="Unable to find role=&quot;article&quot;
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;div[39m
+      [33mclass[39m=[32m&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;header[39m
+        [33mclass[39m=[32m&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;flex items-center gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;[39m
+            [36m&gt;[39m
+              [0mEH[0m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;div&gt;[39m
+              [36m&lt;h1[39m
+                [33mclass[39m=[32m&quot;text-xl font-bold tracking-tight text-slate-900&quot;[39m
+              [36m&gt;[39m
+                [0mEventHub[0m
+              [36m&lt;/h1&gt;[39m
+              [36m&lt;p[39m
+                [33mclass[39m=[32m&quot;text-xs text-slate-500&quot;[39m
+              [36m&gt;[39m
+                [0mLive event ticketing &amp; seat management[0m
+              [36m&lt;/p&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+          [36m&lt;nav[39m
+            [33maria-label[39m=[32m&quot;Primary navigation&quot;[39m
+            [33mclass[39m=[32m&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;a[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;[39m
+              [33mhref[39m=[32m&quot;/events&quot;[39m
+            [36m&gt;[39m
+              [0mEvents[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;a[39m
+              [33maria-current[39m=[32m&quot;page&quot;[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;[39m
+              [33mhref[39m=[32m&quot;/bookings&quot;[39m
+            [36m&gt;[39m
+              [0mMy Bookings[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;div[39m
+              [33maria-hidden[39m=[32m&quot;true&quot;[39m
+              [33mclass[39m=[32m&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;[39m
+            [36m/&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;[39m
+              [36m&gt;[39m
+                [0mattendee@example.com[0m
+              [36m&lt;/span&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;[39m
+              [36m&gt;[39m
+                [0muser[0m
+              [36m&lt;/span&gt;[39m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;button[39m
+              [33mclass[39m=[32m&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;[39m
+              [33mtype[39m=[32m&quot;button&quot;[39m
+            [36m&gt;[39m
+              [0mLog out[0m
+            [36m&lt;/button&gt;[39m
+          [36m&lt;/nav&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/header&gt;[39m
+      [36m&lt;main[39m
+        [33mclass[39m=[32m&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;section[39m
+          [33mclass[39m=[32m&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;h2[39m
+            [33mclass[39m=[32m&quot;text-2xl font-bold tracking-tight text-slate-900&quot;[39m
+          [36m&gt;[39m
+            [0mMy Bookings[0m
+          [36m&lt;/h2&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-1 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mView your reservation history and manage upcoming bookings.[0m
+          [36m&lt;/p&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-5 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mConfirmed and cancelled ticket history will be displayed here in the bookings phase.[0m
+          [36m&lt;/p&gt;[39m
+        [36m&lt;/section&gt;[39m
+      [36m&lt;/main&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;div[39m
+      [33mclass[39m=[32m&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;header[39m
+        [33mclass[39m=[32m&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;flex items-center gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;[39m
+            [36m&gt;[39m
+              [0mEH[0m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;div&gt;[39m
+              [36m&lt;h1[39m
+                [33mclass[39m=[32m&quot;text-xl font-bold tracking-tight text-slate-900&quot;[39m
+              [36m&gt;[39m
+                [0mEventHub[0m
+              [36m&lt;/h1&gt;[39m
+              [36m&lt;p[39m
+                [33mclass[39m=[32m&quot;text-xs text-slate-500&quot;[39m
+              [36m&gt;[39m
+                [0mLive event ticketing &amp; seat management[0m
+              [36m&lt;/p&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+          [36m&lt;nav[39m
+            [33maria-label[39m=[32m&quot;Primary navigation&quot;[39m
+            [33mclass[39m=[32m&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;a[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;[39m
+              [33mhref[39m=[32m&quot;/events&quot;[39m
+            [36m&gt;[39m
+              [0mEvents[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;a[39m
+              [33maria-current[39m=[32m&quot;page&quot;[39m
+              [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;[39m
+              [33mhref[39m=[32m&quot;/bookings&quot;[39m
+            [36m&gt;[39m
+              [0mMy Bookings[0m
+            [36m&lt;/a&gt;[39m
+            [36m&lt;div[39m
+              [33maria-hidden[39m=[32m&quot;true&quot;[39m
+              [33mclass[39m=[32m&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;[39m
+            [36m/&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;[39m
+              [36m&gt;[39m
+                [0mattendee@example.com[0m
+              [36m&lt;/span&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;[39m
+              [36m&gt;[39m
+                [0muser[0m
+              [36m&lt;/span&gt;[39m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;button[39m
+              [33mclass[39m=[32m&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;[39m
+              [33mtype[39m=[32m&quot;button&quot;[39m
+            [36m&gt;[39m
+              [0mLog out[0m
+            [36m&lt;/button&gt;[39m
+          [36m&lt;/nav&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/header&gt;[39m
+      [36m&lt;main[39m
+        [33mclass[39m=[32m&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;section[39m
+          [33mclass[39m=[32m&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;h2[39m
+            [33mclass[39m=[32m&quot;text-2xl font-bold tracking-tight text-slate-900&quot;[39m
+          [36m&gt;[39m
+            [0mMy Bookings[0m
+          [36m&lt;/h2&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-1 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mView your reservation history and manage upcoming bookings.[0m
+          [36m&lt;/p&gt;[39m
+          [36m&lt;p[39m
+            [33mclass[39m=[32m&quot;mt-5 text-sm text-slate-600&quot;[39m
+          [36m&gt;[39m
+            [0mConfirmed and cancelled ticket history will be displayed here in the bookings phase.[0m
+          [36m&lt;/p&gt;[39m
+        [36m&lt;/section&gt;[39m
+      [36m&lt;/main&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find role=&quot;article&quot;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;
+    &gt;
+      &lt;header
+        class=&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;
+      &gt;
+        &lt;div
+          class=&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex items-center gap-3&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;
+            &gt;
+              EH
+            &lt;/div&gt;
+            &lt;div&gt;
+              &lt;h1
+                class=&quot;text-xl font-bold tracking-tight text-slate-900&quot;
+              &gt;
+                EventHub
+              &lt;/h1&gt;
+              &lt;p
+                class=&quot;text-xs text-slate-500&quot;
+              &gt;
+                Live event ticketing &amp; seat management
+              &lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;nav
+            aria-label=&quot;Primary navigation&quot;
+            class=&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;
+          &gt;
+            &lt;a
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;
+              href=&quot;/events&quot;
+            &gt;
+              Events
+            &lt;/a&gt;
+            &lt;a
+              aria-current=&quot;page&quot;
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;
+              href=&quot;/bookings&quot;
+            &gt;
+              My Bookings
+            &lt;/a&gt;
+            &lt;div
+              aria-hidden=&quot;true&quot;
+              class=&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;
+            /&gt;
+            &lt;div
+              class=&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;
+            &gt;
+              &lt;span
+                class=&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;
+              &gt;
+                attendee@example.com
+              &lt;/span&gt;
+              &lt;span
+                class=&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;
+              &gt;
+                user
+              &lt;/span&gt;
+            &lt;/div&gt;
+            &lt;button
+              class=&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;
+              type=&quot;button&quot;
+            &gt;
+              Log out
+            &lt;/button&gt;
+          &lt;/nav&gt;
+        &lt;/div&gt;
+      &lt;/header&gt;
+      &lt;main
+        class=&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;
+      &gt;
+        &lt;section
+          class=&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;
+        &gt;
+          &lt;h2
+            class=&quot;text-2xl font-bold tracking-tight text-slate-900&quot;
+          &gt;
+            My Bookings
+          &lt;/h2&gt;
+          &lt;p
+            class=&quot;mt-1 text-sm text-slate-600&quot;
+          &gt;
+            View your reservation history and manage upcoming bookings.
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;mt-5 text-sm text-slate-600&quot;
+          &gt;
+            Confirmed and cancelled ticket history will be displayed here in the bookings phase.
+          &lt;/p&gt;
+        &lt;/section&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;
+    &gt;
+      &lt;header
+        class=&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;
+      &gt;
+        &lt;div
+          class=&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex items-center gap-3&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;
+            &gt;
+              EH
+            &lt;/div&gt;
+            &lt;div&gt;
+              &lt;h1
+                class=&quot;text-xl font-bold tracking-tight text-slate-900&quot;
+              &gt;
+                EventHub
+              &lt;/h1&gt;
+              &lt;p
+                class=&quot;text-xs text-slate-500&quot;
+              &gt;
+                Live event ticketing &amp; seat management
+              &lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;nav
+            aria-label=&quot;Primary navigation&quot;
+            class=&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;
+          &gt;
+            &lt;a
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;
+              href=&quot;/events&quot;
+            &gt;
+              Events
+            &lt;/a&gt;
+            &lt;a
+              aria-current=&quot;page&quot;
+              class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;
+              href=&quot;/bookings&quot;
+            &gt;
+              My Bookings
+            &lt;/a&gt;
+            &lt;div
+              aria-hidden=&quot;true&quot;
+              class=&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;
+            /&gt;
+            &lt;div
+              class=&quot;flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs&quot;
+            &gt;
+              &lt;span
+                class=&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;
+              &gt;
+                attendee@example.com
+              &lt;/span&gt;
+              &lt;span
+                class=&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-indigo-100 text-indigo-700&quot;
+              &gt;
+                user
+              &lt;/span&gt;
+            &lt;/div&gt;
+            &lt;button
+              class=&quot;rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;
+              type=&quot;button&quot;
+            &gt;
+              Log out
+            &lt;/button&gt;
+          &lt;/nav&gt;
+        &lt;/div&gt;
+      &lt;/header&gt;
+      &lt;main
+        class=&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;
+      &gt;
+        &lt;section
+          class=&quot;rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8&quot;
+        &gt;
+          &lt;h2
+            class=&quot;text-2xl font-bold tracking-tight text-slate-900&quot;
+          &gt;
+            My Bookings
+          &lt;/h2&gt;
+          &lt;p
+            class=&quot;mt-1 text-sm text-slate-600&quot;
+          &gt;
+            View your reservation history and manage upcoming bookings.
+          &lt;/p&gt;
+          &lt;p
+            class=&quot;mt-5 text-sm text-slate-600&quot;
+          &gt;
+            Confirmed and cancelled ticket history will be displayed here in the bookings phase.
+          &lt;/p&gt;
+        &lt;/section&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/integration/myBookings.test.jsx:351:31
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/integration/ticketBooking.test.jsx" timestamp="2026-12-12T04:58:58.393Z" hostname="Sarvesh" tests="11" failures="0" errors="0" skipped="0" time="1.5338466">
+        <testcase classname="tests/integration/ticketBooking.test.jsx" name="Phase 19 RED: ticket booking dialog and reservation flows &gt; displays an enabled Book Ticket button on available upcoming events" time="0.388374">
+        </testcase>
+        <testcase classname="tests/integration/ticketBooking.test.jsx" name="Phase 19 RED: ticket booking dialog and reservation flows &gt; opens an accessible booking dialog defaulting to quantity 1 and showing unit/total price" time="0.1058366">
+        </testcase>
+        <testcase classname="tests/integration/ticketBooking.test.jsx" name="Phase 19 RED: ticket booking dialog and reservation flows &gt; increases and decreases ticket quantity and updates the calculated total price" time="0.127138">
+        </testcase>
+        <testcase classname="tests/integration/ticketBooking.test.jsx" name="Phase 19 RED: ticket booking dialog and reservation flows &gt; prevents zero, negative, fractional, and above-available-seat quantities without calling the API" time="0.2133311">
+        </testcase>
+        <testcase classname="tests/integration/ticketBooking.test.jsx" name="Phase 19 RED: ticket booking dialog and reservation flows &gt; submits POST /api/events/:id/book, displays confirmation, and updates available seats" time="0.1053247">
+        </testcase>
+        <testcase classname="tests/integration/ticketBooking.test.jsx" name="Phase 19 RED: ticket booking dialog and reservation flows &gt; disables booking for sold-out events and events that have already started" time="0.0655619">
+        </testcase>
+        <testcase classname="tests/integration/ticketBooking.test.jsx" name="Phase 19 RED: ticket booking dialog and reservation flows &gt; handles 409 insufficient seats or concurrent booking conflicts without changing seat counts erroneously" time="0.1063884">
+        </testcase>
+        <testcase classname="tests/integration/ticketBooking.test.jsx" name="Phase 19 RED: ticket booking dialog and reservation flows &gt; clears session and redirects to /login when booking returns 401" time="0.0822994">
+        </testcase>
+        <testcase classname="tests/integration/ticketBooking.test.jsx" name="Phase 19 RED: ticket booking dialog and reservation flows &gt; shows loading state and prevents duplicate booking submissions while pending" time="0.1090279">
+        </testcase>
+        <testcase classname="tests/integration/ticketBooking.test.jsx" name="Phase 19 RED: ticket booking dialog and reservation flows &gt; closes the booking dialog via Cancel or Escape without making a booking" time="0.1000311">
+        </testcase>
+        <testcase classname="tests/integration/ticketBooking.test.jsx" name="Phase 19 RED: ticket booking dialog and reservation flows &gt; handles network failures and 500 backend errors inside the booking dialog" time="0.128389">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/App.test.jsx" timestamp="2026-12-12T04:58:58.397Z" hostname="Sarvesh" tests="2" failures="0" errors="0" skipped="0" time="0.3147146">
+        <testcase classname="tests/unit/App.test.jsx" name="existing application shell &gt; renders the EventHub heading with its accessible role" time="0.2966907">
+        </testcase>
+        <testcase classname="tests/unit/App.test.jsx" name="existing application shell &gt; starts with a clean DOM and renders the application shell subtitle" time="0.0153583">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/authComponents.test.jsx" timestamp="2026-12-12T04:58:58.398Z" hostname="Sarvesh" tests="5" failures="0" errors="0" skipped="0" time="0.8148543">
+        <testcase classname="tests/unit/authComponents.test.jsx" name="Phase 17 REFACTOR: navigation, accessibility, and session regressions &gt; switches between /login and /register via form links and clears field errors on input" time="0.4490175">
+        </testcase>
+        <testcase classname="tests/unit/authComponents.test.jsx" name="Phase 17 REFACTOR: navigation, accessibility, and session regressions &gt; navigates between authenticated routes via Navbar links, aria-current, and browser popstate" time="0.1754999">
+        </testcase>
+        <testcase classname="tests/unit/authComponents.test.jsx" name="Phase 17 REFACTOR: navigation, accessibility, and session regressions &gt; returns regular users from unauthorized /admin view back to /events via the action link" time="0.1078141">
+        </testcase>
+        <testcase classname="tests/unit/authComponents.test.jsx" name="Phase 17 REFACTOR: navigation, accessibility, and session regressions &gt; fails closed when /api/auth/me returns an unrecognized role or storage throws" time="0.030764">
+        </testcase>
+        <testcase classname="tests/unit/authComponents.test.jsx" name="Phase 17 REFACTOR: navigation, accessibility, and session regressions &gt; handles non-JSON or detail-less API error responses safely" time="0.0489977">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/eventsDashboardRegressions.test.jsx" timestamp="2026-12-12T04:58:58.399Z" hostname="Sarvesh" tests="5" failures="0" errors="0" skipped="0" time="0.7262244">
+        <testcase classname="tests/unit/eventsDashboardRegressions.test.jsx" name="Phase 18 REFACTOR: dashboard edge cases and race-condition regressions &gt; ignores stale overlapping search responses and AbortErrors so latest results win" time="0.494681">
+        </testcase>
+        <testcase classname="tests/unit/eventsDashboardRegressions.test.jsx" name="Phase 18 REFACTOR: dashboard edge cases and race-condition regressions &gt; clears the session and redirects to /login when search returns 401" time="0.1091298">
+        </testcase>
+        <testcase classname="tests/unit/eventsDashboardRegressions.test.jsx" name="Phase 18 REFACTOR: dashboard edge cases and race-condition regressions &gt; validates negative max price and shows empty initial state cleanly" time="0.104872">
+        </testcase>
+        <testcase classname="tests/unit/eventsDashboardRegressions.test.jsx" name="Phase 18 REFACTOR: dashboard edge cases and race-condition regressions &gt; formats singular seat counts and falls back safely on unusual date or price strings" time="0.009329">
+        </testcase>
+        <testcase classname="tests/unit/eventsDashboardRegressions.test.jsx" name="Phase 18 REFACTOR: dashboard edge cases and race-condition regressions &gt; builds /api/events/search without a trailing question mark when filters are empty" time="0.0057574">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/ticketBookingRegressions.test.jsx" timestamp="2026-12-12T04:58:58.401Z" hostname="Sarvesh" tests="3" failures="0" errors="0" skipped="0" time="0.8460594">
+        <testcase classname="tests/unit/ticketBookingRegressions.test.jsx" name="Phase 19 REFACTOR: booking focus management, conflict sync, and edge cases &gt; focuses the quantity input on open, restores focus on close, and closes via backdrop click" time="0.4277322">
+        </testcase>
+        <testcase classname="tests/unit/ticketBookingRegressions.test.jsx" name="Phase 19 REFACTOR: booking focus management, conflict sync, and edge cases &gt; rejects empty quantity, clears error on stepper adjust, and guards synchronous double-submit" time="0.2065065">
+        </testcase>
+        <testcase classname="tests/unit/ticketBookingRegressions.test.jsx" name="Phase 19 REFACTOR: booking focus management, conflict sync, and edge cases &gt; syncs updated seat availability after a 409 conflict and handles 404 errors safely" time="0.2092114">
+        </testcase>
+    </testsuite>
+</testsuites>
