@@ -1,4 +1,5 @@
 import EventsDashboard from './EventsDashboard.jsx';
+import MyBookingsPage from './MyBookingsPage.jsx';
 import Alert from './ui/Alert.jsx';
 import AppLink from './ui/AppLink.jsx';
 
@@ -6,18 +7,8 @@ export function EventsWorkspace({ onUnauthorized }) {
   return <EventsDashboard onUnauthorized={onUnauthorized} />;
 }
 
-export function BookingsWorkspace() {
-  return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-      <h2 className="text-2xl font-bold tracking-tight text-slate-900">My Bookings</h2>
-      <p className="mt-1 text-sm text-slate-600">
-        View your reservation history and manage upcoming bookings.
-      </p>
-      <p className="mt-5 text-sm text-slate-600">
-        Confirmed and cancelled ticket history will be displayed here in the bookings phase.
-      </p>
-    </section>
-  );
+export function BookingsWorkspace({ onNavigate, onUnauthorized }) {
+  return <MyBookingsPage onNavigate={onNavigate} onUnauthorized={onUnauthorized} />;
 }
 
 export function AdminWorkspace({ user, onNavigate }) {

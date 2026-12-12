@@ -1,31 +1,12 @@
 import { memo } from 'react';
 import { formatTicketPrice } from '../utils/bookingValidation.js';
-
-function formatEventDate(isoString) {
-  const date = new Date(isoString);
-  if (Number.isNaN(date.getTime())) {
-    return { dateLabel: String(isoString), timeLabel: '' };
-  }
-  const dateLabel = new Intl.DateTimeFormat('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    timeZone: 'UTC',
-  }).format(date);
-  const timeLabel = `${String(date.getUTCHours()).padStart(2, '0')}:${String(date.getUTCMinutes()).padStart(2, '0')} UTC`;
-  return { dateLabel, timeLabel };
-}
-
-function hasEventStarted(isoString) {
-  const parsed = Date.parse(isoString);
-  return !Number.isNaN(parsed) && parsed <= Date.now();
-}
+import { formatUtcDateTime, isPastDateTime } from '../utils/dateFormatting.js';
 
 const EventCard = memo(function EventCard({ event, onBook }) {
   const isSoldOut = event.available_seats === 0;
-  const isStarted = hasEventStarted(event.date_time);
+  const isStarted = isPastDateTime(event.date_time);
   const isUnavailable = isSoldOut || isStarted;
-  const { dateLabel, timeLabel } = formatEventDate(event.date_time);
+  const { dateLabel, timeLabel } = formatUtcDateTime(event.date_time);
   const seatUnit = event.available_seats === 1 ? 'seat' : 'seats';
 
   return (
