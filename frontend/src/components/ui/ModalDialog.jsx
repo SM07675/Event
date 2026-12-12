@@ -5,6 +5,7 @@ export default function ModalDialog({
   isBusy = false,
   initialFocusRef,
   onClose,
+  maxWidthClass = 'max-w-md',
   children,
 }) {
   const busyRef = useRef(isBusy);
@@ -44,7 +45,7 @@ export default function ModalDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl sm:p-7"
+        className={`w-full ${maxWidthClass} max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl sm:p-7`}
       >
         {children}
       </div>
