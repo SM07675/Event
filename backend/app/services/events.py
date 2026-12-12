@@ -5,7 +5,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import datetime, timezone
 
-from sqlalchemy import Select, select, update
+from sqlalchemy import Select, delete, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -51,6 +51,14 @@ def update_event(database: Database, event_id: int, request: EventCreateRequest)
         if event is None:
             raise EventNotFoundError
         return EventResponse.model_validate(event)
+
+
+def delete_event(database: Database, event_id: int) -> None:
+    """Delete the event atomically or raise if its ID does not exist."""
+    statement = delete(Event).where(Event.id == event_id).returning(Event.id)
+    with database.session() as session:
+        if session.scalars(statement).one_or_none() is None:
+            raise EventNotFoundError
 
 
 def _upcoming_events_statement() -> Select[tuple[Event]]:
