@@ -1,11 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { fetchUpcomingEvents } from '../services/eventsApi.js';
 import { getStoredToken } from '../services/sessionStorage.js';
-import { formatTicketPrice } from '../utils/bookingValidation.js';
-import { formatUtcDateTime } from '../utils/dateFormatting.js';
 import AdminAddSeatsDialog from './AdminAddSeatsDialog.jsx';
 import AdminDeleteEventDialog from './AdminDeleteEventDialog.jsx';
 import AdminEventFormDialog from './AdminEventFormDialog.jsx';
+import AdminEventTableRow from './AdminEventTableRow.jsx';
 import Alert from './ui/Alert.jsx';
 import CardSkeletonGrid from './ui/CardSkeletonGrid.jsx';
 
@@ -57,56 +56,92 @@ export default function AdminDashboard({ user, onUnauthorized }) {
     };
   }, [loadEvents]);
 
-  const handleOpenCreate = () => {
+  const handleOpenCreate = useCallback(() => {
     setStatusMessage('');
     setFormDialogState({ open: true, event: null });
-  };
+  }, []);
 
-  const handleOpenEdit = (event) => {
+  const handleOpenEdit = useCallback((event) => {
     setStatusMessage('');
     setFormDialogState({ open: true, event });
-  };
+  }, []);
 
-  const handleCloseForm = () => {
+  const handleOpenAddSeats = useCallback((event) => {
+    setStatusMessage('');
+    setAddSeatsTarget(event);
+  }, []);
+
+  const handleOpenDelete = useCallback((event) => {
+    setStatusMessage('');
+    setDeleteTarget(event);
+  }, []);
+
+  const handleCloseForm = useCallback(() => {
     setFormDialogState({ open: false, event: null });
-  };
+  }, []);
 
-  const handleEventSaved = async (savedEvent, action) => {
-    await loadEvents({ silent: true });
-    if (!mountedRef.current) {
-      return;
-    }
-    setFormDialogState({ open: false, event: null });
-    setStatusMessage(
-      action === 'created'
-        ? `Event ${savedEvent.event_code} created successfully.`
-        : `Event ${savedEvent.event_code} updated successfully.`,
-    );
-  };
-
-  const handleEventDeleted = async (deletedEvent) => {
-    await loadEvents({ silent: true });
-    if (!mountedRef.current) {
-      return;
-    }
+  const handleCloseDelete = useCallback(() => {
     setDeleteTarget(null);
-    setStatusMessage(`Event ${deletedEvent.event_code} deleted successfully.`);
-  };
+  }, []);
 
-  const handleSeatsAdded = async (updatedEvent, addedCount) => {
-    await loadEvents({ silent: true });
-    if (!mountedRef.current) {
-      return;
-    }
+  const handleCloseAddSeats = useCallback(() => {
     setAddSeatsTarget(null);
-    const seatWord = addedCount === 1 ? 'seat' : 'seats';
-    setStatusMessage(
-      `Added ${addedCount} ${seatWord} to ${updatedEvent.event_code} (${updatedEvent.available_seats} now available).`,
-    );
-  };
+  }, []);
 
-  const totalSeats = events.reduce((sum, item) => sum + (Number(item.available_seats) || 0), 0);
-  const soldOutCount = events.filter((item) => item.available_seats === 0).length;
+  const handleEventSaved = useCallback(
+    async (savedEvent, action) => {
+      await loadEvents({ silent: true });
+      if (!mountedRef.current) {
+        return;
+      }
+      setFormDialogState({ open: false, event: null });
+      setStatusMessage(
+        action === 'created'
+          ? `Event ${savedEvent.event_code} created successfully.`
+          : `Event ${savedEvent.event_code} updated successfully.`,
+      );
+    },
+    [loadEvents],
+  );
+
+  const handleEventDeleted = useCallback(
+    async (deletedEvent) => {
+      await loadEvents({ silent: true });
+      if (!mountedRef.current) {
+        return;
+      }
+      setDeleteTarget(null);
+      setStatusMessage(`Event ${deletedEvent.event_code} deleted successfully.`);
+    },
+    [loadEvents],
+  );
+
+  const handleSeatsAdded = useCallback(
+    async (updatedEvent, addedCount) => {
+      await loadEvents({ silent: true });
+      if (!mountedRef.current) {
+        return;
+      }
+      setAddSeatsTarget(null);
+      const seatWord = addedCount === 1 ? 'seat' : 'seats';
+      setStatusMessage(
+        `Added ${addedCount} ${seatWord} to ${updatedEvent.event_code} (${updatedEvent.available_seats} now available).`,
+      );
+    },
+    [loadEvents],
+  );
+
+  const { totalSeats, soldOutCount } = useMemo(() => {
+    let seats = 0;
+    let soldOut = 0;
+    for (const item of events) {
+      seats += Number(item.available_seats) || 0;
+      if (item.available_seats === 0) {
+        soldOut += 1;
+      }
+    }
+    return { totalSeats: seats, soldOutCount: soldOut };
+  }, [events]);
 
   return (
     <div className="space-y-6">
@@ -149,7 +184,18 @@ export default function AdminDashboard({ user, onUnauthorized }) {
       </section>
 
       {statusMessage && <Alert variant="success">{statusMessage}</Alert>}
-      {errorMessage && <Alert variant="error">{errorMessage}</Alert>}
+      {errorMessage && (
+        <Alert variant="error" className="flex flex-wrap items-center justify-between gap-3">
+          <span>{errorMessage}</span>
+          <button
+            type="button"
+            onClick={() => loadEvents()}
+            className="rounded-lg border border-rose-300 bg-white px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
+          >
+            Retry
+          </button>
+        </Alert>
+      )}
 
       {isLoading ? (
         <div className="space-y-4">
@@ -162,21 +208,23 @@ export default function AdminDashboard({ user, onUnauthorized }) {
           <CardSkeletonGrid />
         </div>
       ) : events.length === 0 ? (
-        <section className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center shadow-sm">
-          <h3 className="text-lg font-semibold text-slate-900">No events scheduled yet.</h3>
-          <p className="mt-1.5 text-sm text-slate-600">
-            Create your first event to start managing tickets and seat capacity.
-          </p>
-          <div className="mt-5">
-            <button
-              type="button"
-              onClick={handleOpenCreate}
-              className="inline-flex rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-            >
-              Create your first event
-            </button>
-          </div>
-        </section>
+        !errorMessage && (
+          <section className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center shadow-sm">
+            <h3 className="text-lg font-semibold text-slate-900">No events scheduled yet.</h3>
+            <p className="mt-1.5 text-sm text-slate-600">
+              Create your first event to start managing tickets and seat capacity.
+            </p>
+            <div className="mt-5">
+              <button
+                type="button"
+                onClick={handleOpenCreate}
+                className="inline-flex rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+              >
+                Create your first event
+              </button>
+            </div>
+          </section>
+        )
       ) : (
         <section className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm">
           <div className="overflow-x-auto">
@@ -204,77 +252,15 @@ export default function AdminDashboard({ user, onUnauthorized }) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 bg-white">
-                {events.map((eventItem) => {
-                  const { dateLabel, timeLabel } = formatUtcDateTime(eventItem.date_time);
-                  const isSoldOut = eventItem.available_seats === 0;
-                  return (
-                    <tr key={eventItem.id} className="transition-colors hover:bg-slate-50/70">
-                      <td className="px-5 py-4 align-middle">
-                        <div className="font-semibold text-slate-900">{eventItem.name}</div>
-                        <div className="mt-0.5 text-xs font-mono text-slate-500">{eventItem.event_code}</div>
-                      </td>
-                      <td className="px-5 py-4 align-middle">
-                        <div className="text-slate-800">{eventItem.venue}</div>
-                        <div className="mt-0.5 text-xs text-slate-500">{eventItem.category}</div>
-                      </td>
-                      <td className="whitespace-nowrap px-5 py-4 align-middle text-slate-700">
-                        <div>{dateLabel}</div>
-                        <div className="text-xs text-slate-500">{timeLabel}</div>
-                      </td>
-                      <td className="whitespace-nowrap px-5 py-4 align-middle font-semibold text-slate-900">
-                        {formatTicketPrice(eventItem.ticket_price)}
-                      </td>
-                      <td className="whitespace-nowrap px-5 py-4 align-middle">
-                        <div className="flex items-center gap-2">
-                          <span className="font-semibold text-slate-900">{eventItem.available_seats}</span>
-                          {isSoldOut ? (
-                            <span className="rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-semibold text-rose-700">
-                              Sold Out
-                            </span>
-                          ) : (
-                            <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
-                              Available
-                            </span>
-                          )}
-                        </div>
-                      </td>
-                      <td className="whitespace-nowrap px-5 py-4 align-middle text-right">
-                        <div className="inline-flex flex-wrap items-center justify-end gap-2">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setStatusMessage('');
-                              setAddSeatsTarget(eventItem);
-                            }}
-                            aria-label={`Add seats to ${eventItem.name}`}
-                            className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
-                          >
-                            Add seats
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleOpenEdit(eventItem)}
-                            aria-label={`Edit ${eventItem.name}`}
-                            className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-                          >
-                            Edit
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setStatusMessage('');
-                              setDeleteTarget(eventItem);
-                            }}
-                            aria-label={`Delete ${eventItem.name}`}
-                            className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
-                          >
-                            Delete
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
+                {events.map((eventItem) => (
+                  <AdminEventTableRow
+                    key={eventItem.id}
+                    eventItem={eventItem}
+                    onAddSeats={handleOpenAddSeats}
+                    onEdit={handleOpenEdit}
+                    onDelete={handleOpenDelete}
+                  />
+                ))}
               </tbody>
             </table>
           </div>
@@ -293,7 +279,7 @@ export default function AdminDashboard({ user, onUnauthorized }) {
       {deleteTarget && (
         <AdminDeleteEventDialog
           event={deleteTarget}
-          onClose={() => setDeleteTarget(null)}
+          onClose={handleCloseDelete}
           onDeleted={handleEventDeleted}
           onUnauthorized={onUnauthorized}
         />
@@ -302,7 +288,7 @@ export default function AdminDashboard({ user, onUnauthorized }) {
       {addSeatsTarget && (
         <AdminAddSeatsDialog
           event={addSeatsTarget}
-          onClose={() => setAddSeatsTarget(null)}
+          onClose={handleCloseAddSeats}
           onSeatsAdded={handleSeatsAdded}
           onUnauthorized={onUnauthorized}
         />

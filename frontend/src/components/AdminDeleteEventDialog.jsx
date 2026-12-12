@@ -1,4 +1,5 @@
-import { useId, useRef, useState } from 'react';
+import { useId, useRef } from 'react';
+import { useDialogAction } from '../hooks/useDialogAction.js';
 import { deleteEvent } from '../services/eventsApi.js';
 import { getStoredToken } from '../services/sessionStorage.js';
 import Alert from './ui/Alert.jsx';
@@ -7,34 +8,17 @@ import ModalDialog from './ui/ModalDialog.jsx';
 export default function AdminDeleteEventDialog({ event, onClose, onDeleted, onUnauthorized }) {
   const titleId = useId();
   const cancelButtonRef = useRef(null);
-  const submittingRef = useRef(false);
 
-  const [errorMessage, setErrorMessage] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { errorMessage, isSubmitting, runAction } = useDialogAction({
+    defaultErrorMessage: 'Unable to delete this event. Please try again.',
+    onUnauthorized,
+  });
 
-  const handleConfirm = async () => {
-    if (submittingRef.current) {
-      return;
-    }
-
-    submittingRef.current = true;
-    setIsSubmitting(true);
-    setErrorMessage('');
-
-    try {
+  const handleConfirm = () =>
+    runAction(async () => {
       await deleteEvent(getStoredToken(), event.id);
       await onDeleted(event);
-    } catch (apiError) {
-      if (apiError?.status === 401) {
-        onUnauthorized?.();
-        return;
-      }
-      setErrorMessage(apiError?.message || 'Unable to delete this event. Please try again.');
-    } finally {
-      submittingRef.current = false;
-      setIsSubmitting(false);
-    }
-  };
+    });
 
   return (
     <ModalDialog titleId={titleId} isBusy={isSubmitting} initialFocusRef={cancelButtonRef} onClose={onClose}>

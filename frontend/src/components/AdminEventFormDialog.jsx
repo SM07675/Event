@@ -1,4 +1,5 @@
 import { useId, useRef, useState } from 'react';
+import { useDialogAction } from '../hooks/useDialogAction.js';
 import { createEvent, updateEvent } from '../services/eventsApi.js';
 import { getStoredToken } from '../services/sessionStorage.js';
 import { toDateTimeLocalInput, validateEventForm } from '../utils/adminEventValidation.js';
@@ -35,12 +36,13 @@ export default function AdminEventFormDialog({ event, onClose, onSaved, onUnauth
   const titleId = useId();
   const baseId = useId();
   const codeInputRef = useRef(null);
-  const submittingRef = useRef(false);
 
   const [values, setValues] = useState(() => buildInitialValues(event));
   const [fieldErrors, setFieldErrors] = useState({});
-  const [errorMessage, setErrorMessage] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { errorMessage, setErrorMessage, clearError, isSubmitting, runAction } = useDialogAction({
+    defaultErrorMessage: `Unable to ${isEditMode ? 'update' : 'create'} the event. Please try again.`,
+    onUnauthorized,
+  });
 
   const handleFieldChange = (field) => (changeEvent) => {
     const nextValue = changeEvent.target.value;
@@ -49,15 +51,12 @@ export default function AdminEventFormDialog({ event, onClose, onSaved, onUnauth
       setFieldErrors((prev) => ({ ...prev, [field]: '' }));
     }
     if (errorMessage) {
-      setErrorMessage('');
+      clearError();
     }
   };
 
   const handleSubmit = async (submitEvent) => {
     submitEvent.preventDefault();
-    if (submittingRef.current) {
-      return;
-    }
 
     const validation = validateEventForm(values);
     if (!validation.payload) {
@@ -66,29 +65,14 @@ export default function AdminEventFormDialog({ event, onClose, onSaved, onUnauth
       return;
     }
 
-    submittingRef.current = true;
-    setIsSubmitting(true);
     setFieldErrors({});
-    setErrorMessage('');
-
-    try {
+    await runAction(async () => {
       const token = getStoredToken();
       const saved = isEditMode
         ? await updateEvent(token, event.id, validation.payload)
         : await createEvent(token, validation.payload);
       await onSaved(saved, isEditMode ? 'updated' : 'created');
-    } catch (apiError) {
-      if (apiError?.status === 401) {
-        onUnauthorized?.();
-        return;
-      }
-      setErrorMessage(
-        apiError?.message || `Unable to ${isEditMode ? 'update' : 'create'} the event. Please try again.`,
-      );
-    } finally {
-      submittingRef.current = false;
-      setIsSubmitting(false);
-    }
+    });
   };
 
   const fieldId = (name) => `${baseId}-${name}`;
