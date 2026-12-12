@@ -1,10 +1,13 @@
 """Event persistence and upcoming event queries."""
 
 import sqlite3
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import datetime, timezone
 
 from sqlalchemy import Select, select, update
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
 
 from app.database import Database
 from app.models import Event
@@ -19,33 +22,35 @@ class EventNotFoundError(Exception):
     """No event exists with the requested ID."""
 
 
-def create_event(database: Database, request: EventCreateRequest) -> EventResponse:
-    """Insert and return a validated snapshot only after the transaction commits."""
+@contextmanager
+def _event_write_session(database: Database) -> Iterator[Session]:
+    """Translate unique-code failures after the write transaction rolls back."""
     try:
         with database.session() as session:
-            event = Event(**request.model_dump())
-            session.add(event)
-            session.flush()
-            return EventResponse.model_validate(event)
+            yield session
     except IntegrityError as exc:
         if getattr(exc.orig, "sqlite_errorcode", None) == sqlite3.SQLITE_CONSTRAINT_UNIQUE:
             raise DuplicateEventCodeError from exc
         raise
+
+
+def create_event(database: Database, request: EventCreateRequest) -> EventResponse:
+    """Insert and return a validated snapshot only after the transaction commits."""
+    with _event_write_session(database) as session:
+        event = Event(**request.model_dump())
+        session.add(event)
+        session.flush()
+        return EventResponse.model_validate(event)
 
 
 def update_event(database: Database, event_id: int, request: EventCreateRequest) -> EventResponse:
     """Replace writable event fields in a single transactional update."""
     statement = update(Event).where(Event.id == event_id).values(**request.model_dump()).returning(Event)
-    try:
-        with database.session() as session:
-            event = session.scalars(statement).one_or_none()
-            if event is None:
-                raise EventNotFoundError
-            return EventResponse.model_validate(event)
-    except IntegrityError as exc:
-        if getattr(exc.orig, "sqlite_errorcode", None) == sqlite3.SQLITE_CONSTRAINT_UNIQUE:
-            raise DuplicateEventCodeError from exc
-        raise
+    with _event_write_session(database) as session:
+        event = session.scalars(statement).one_or_none()
+        if event is None:
+            raise EventNotFoundError
+        return EventResponse.model_validate(event)
 
 
 def _upcoming_events_statement() -> Select[tuple[Event]]:
