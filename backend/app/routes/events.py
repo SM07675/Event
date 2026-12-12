@@ -19,6 +19,7 @@ from app.services.events import (
 
 
 router = APIRouter(prefix="/api/events", tags=["Events"])
+EventId = Annotated[int, Path(ge=1, le=2**63 - 1)]
 
 
 @router.post(
@@ -36,7 +37,7 @@ def create(payload: EventCreateRequest, database: Annotated[Database, Depends(ge
 
 @router.delete("/{event_id}", status_code=status.HTTP_204_NO_CONTENT, dependencies=[Depends(require_admin)])
 def remove(
-    event_id: Annotated[int, Path(ge=1, le=2**63 - 1)],
+    event_id: EventId,
     database: Annotated[Database, Depends(get_database)],
 ) -> Response:
     try:
@@ -59,7 +60,7 @@ def search(filters: Annotated[EventSearchFilters, Query()],
 
 @router.put("/{event_id}", response_model=EventResponse, dependencies=[Depends(require_admin)])
 def replace(
-    event_id: Annotated[int, Path(ge=1, le=2**63 - 1)],
+    event_id: EventId,
     payload: EventCreateRequest,
     database: Annotated[Database, Depends(get_database)],
 ) -> EventResponse:
