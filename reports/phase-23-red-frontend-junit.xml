@@ -1,0 +1,767 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="90" failures="3" errors="0" time="29.9814209">
+    <testsuite name="tests/integration/adminDashboard.test.jsx" timestamp="2026-12-12T05:46:42.489Z" hostname="Sarvesh" tests="7" failures="0" errors="0" skipped="0" time="3.39939">
+        <testcase classname="tests/integration/adminDashboard.test.jsx" name="Phase 21 RED: Admin Dashboard event and seat management &gt; renders admin dashboard and existing events for authenticated admins, blocking regular and unauthenticated users" time="1.0007102">
+        </testcase>
+        <testcase classname="tests/integration/adminDashboard.test.jsx" name="Phase 21 RED: Admin Dashboard event and seat management &gt; validates mandatory fields, ticket price, and seat count before calling POST /api/events" time="0.7101734">
+        </testcase>
+        <testcase classname="tests/integration/adminDashboard.test.jsx" name="Phase 21 RED: Admin Dashboard event and seat management &gt; creates an event via POST /api/events, refreshes data, and handles 409 duplicate event code" time="0.5201002">
+        </testcase>
+        <testcase classname="tests/integration/adminDashboard.test.jsx" name="Phase 21 RED: Admin Dashboard event and seat management &gt; opens prepopulated edit form, updates via PUT /api/events/:id, and handles 409 duplicate code" time="0.3568277">
+        </testcase>
+        <testcase classname="tests/integration/adminDashboard.test.jsx" name="Phase 21 RED: Admin Dashboard event and seat management &gt; opens delete confirmation dialog, closes cleanly on cancel/Escape, deletes via DELETE, and handles errors" time="0.3171055">
+        </testcase>
+        <testcase classname="tests/integration/adminDashboard.test.jsx" name="Phase 21 RED: Admin Dashboard event and seat management &gt; adds seats to sold-out and available events via POST /api/events/:id/add-seats and rejects invalid quantities" time="0.2479541">
+        </testcase>
+        <testcase classname="tests/integration/adminDashboard.test.jsx" name="Phase 21 RED: Admin Dashboard event and seat management &gt; handles loading, empty state, duplicate submission prevention, network errors, and 401 session expiration" time="0.2430596">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/integration/auth.test.jsx" timestamp="2026-12-12T05:46:42.528Z" hostname="Sarvesh" tests="19" failures="0" errors="0" skipped="0" time="3.5580722">
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; renders the login form with accessible email, password, submit, and register navigation" time="0.8277089">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; renders the registration form with accessible email, password, submit, and login navigation" time="0.1284365">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; validates required email and password fields on login and registration without calling the API" time="0.2103486">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; rejects invalid email addresses on registration and login without calling the API" time="0.2609946">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; enforces backend password length bounds (12-128 on registration, 1-128 on login)" time="0.3402523">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; registers a user through POST /api/auth/register and never exposes the password" time="0.1041961">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; displays duplicate email conflicts returned by POST /api/auth/register" time="0.1053689">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; logs in through POST /api/auth/login, stores JWT session safely, and redirects to events" time="0.1099658">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; handles 401 invalid credentials without storing a session or exposing the password" time="0.0932109">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; restores a valid JWT session via GET /api/auth/me and clears expired tokens" time="0.1144232">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; redirects already-authenticated users away from /login and /register" time="0.1397496">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; distinguishes regular user and administrator roles from the verified backend response" time="0.2395975">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; enforces protected route access for unauthenticated, regular user, and admin visitors" time="0.2711594">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; clears the JWT session and redirects to /login on logout" time="0.1716045">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; shows loading state and disables submission while an auth request is in flight" time="0.0819485">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; prevents duplicate API requests when a form is submitted repeatedly while pending" time="0.0656029">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; handles network failures, 500 server errors, and backend 422 validation responses safely" time="0.1795623">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; associates accessible labels, aria-invalid, and error descriptions on invalid inputs" time="0.0475909">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; toggles password visibility without clearing the entered password" time="0.0628535">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/integration/eventsDashboard.test.jsx" timestamp="2026-12-12T05:46:42.533Z" hostname="Sarvesh" tests="16" failures="0" errors="0" skipped="0" time="3.901967">
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; renders the event dashboard and fetches upcoming events with the bearer JWT" time="0.951875">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; displays event name, code, venue, category, date, time, ticket price, and seats in reusable event cards" time="0.1922802">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; searches events by name using GET /api/events/search" time="0.3973124">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; filters events by venue and category" time="0.2688401">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; filters events by start and end date range" time="0.2189841">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; filters events by minimum and maximum ticket prices" time="0.1986766">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; applies all search and range filters together in a single API query" time="0.2562596">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; clears all filters and reloads the full upcoming event list" time="0.2967911">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; rejects reversed date ranges, reversed price ranges, and negative prices without calling search" time="0.3453714">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; displays sold-out upcoming events distinctly with zero available seats" time="0.0400585">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; displays loading indicators while initial events or search results are fetching" time="0.0604487">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; displays an informative empty state when no events match search filters" time="0.1439447">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; handles backend API errors and network failures safely without crashing" time="0.1177753">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; clears the session and redirects to /login when the events API returns 401" time="0.0612309">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; renders accessible labels for all search and filter controls" time="0.1008477">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; supports navigation between the events dashboard, bookings/admin routes, and logout" time="0.2478443">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/integration/fullWorkflowIntegration.test.jsx" timestamp="2026-12-12T05:46:42.537Z" hostname="Sarvesh" tests="2" failures="0" errors="0" skipped="0" time="2.8614466">
+        <testcase classname="tests/integration/fullWorkflowIntegration.test.jsx" name="Phase 22 RED: full frontend SPA workflows, XSS safety, and session resilience &gt; completes register -&gt; login -&gt; filter -&gt; book -&gt; cancel -&gt; logout while safely escaping XSS event names" time="2.112983">
+        </testcase>
+        <testcase classname="tests/integration/fullWorkflowIntegration.test.jsx" name="Phase 22 RED: full frontend SPA workflows, XSS safety, and session resilience &gt; completes admin CRUD + add-seats workflow, handles network recovery, and redirects on 401 expiry" time="0.7456513">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/integration/myBookings.test.jsx" timestamp="2026-12-12T05:46:42.538Z" hostname="Sarvesh" tests="10" failures="0" errors="0" skipped="0" time="2.3884332">
+        <testcase classname="tests/integration/myBookings.test.jsx" name="Phase 20 RED: My Bookings history and cancellation interface &gt; renders My Bookings page and fetches GET /api/bookings/me with bearer JWT" time="0.7072331">
+        </testcase>
+        <testcase classname="tests/integration/myBookings.test.jsx" name="Phase 20 RED: My Bookings history and cancellation interface &gt; displays multiple bookings with event, price, timestamp, booking ID, and statuses" time="0.2213341">
+        </testcase>
+        <testcase classname="tests/integration/myBookings.test.jsx" name="Phase 20 RED: My Bookings history and cancellation interface &gt; displays an empty state when the user has no bookings" time="0.0449569">
+        </testcase>
+        <testcase classname="tests/integration/myBookings.test.jsx" name="Phase 20 RED: My Bookings history and cancellation interface &gt; enables Cancel Booking only for confirmed upcoming bookings, disabling started or cancelled ones" time="0.1590982">
+        </testcase>
+        <testcase classname="tests/integration/myBookings.test.jsx" name="Phase 20 RED: My Bookings history and cancellation interface &gt; opens an accessible cancellation confirmation dialog and closes cleanly without cancelling" time="0.2495324">
+        </testcase>
+        <testcase classname="tests/integration/myBookings.test.jsx" name="Phase 20 RED: My Bookings history and cancellation interface &gt; cancels a booking via POST /api/bookings/:id/cancel, preserves price/details, and updates status" time="0.2197508">
+        </testcase>
+        <testcase classname="tests/integration/myBookings.test.jsx" name="Phase 20 RED: My Bookings history and cancellation interface &gt; refreshes event availability from GET /api/events after cancellation when returning to Events" time="0.2746051">
+        </testcase>
+        <testcase classname="tests/integration/myBookings.test.jsx" name="Phase 20 RED: My Bookings history and cancellation interface &gt; shows loading states and prevents duplicate cancellation submissions while pending" time="0.2175513">
+        </testcase>
+        <testcase classname="tests/integration/myBookings.test.jsx" name="Phase 20 RED: My Bookings history and cancellation interface &gt; clears the JWT session and redirects to /login on 401 from bookings endpoints" time="0.0454624">
+        </testcase>
+        <testcase classname="tests/integration/myBookings.test.jsx" name="Phase 20 RED: My Bookings history and cancellation interface &gt; handles network failures and 409/404/500 cancellation errors cleanly without corrupting state" time="0.2432928">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/integration/ticketBooking.test.jsx" timestamp="2026-12-12T05:46:42.540Z" hostname="Sarvesh" tests="11" failures="0" errors="0" skipped="0" time="3.0498016">
+        <testcase classname="tests/integration/ticketBooking.test.jsx" name="Phase 19 RED: ticket booking dialog and reservation flows &gt; displays an enabled Book Ticket button on available upcoming events" time="0.7927618">
+        </testcase>
+        <testcase classname="tests/integration/ticketBooking.test.jsx" name="Phase 19 RED: ticket booking dialog and reservation flows &gt; opens an accessible booking dialog defaulting to quantity 1 and showing unit/total price" time="0.2382527">
+        </testcase>
+        <testcase classname="tests/integration/ticketBooking.test.jsx" name="Phase 19 RED: ticket booking dialog and reservation flows &gt; increases and decreases ticket quantity and updates the calculated total price" time="0.3360052">
+        </testcase>
+        <testcase classname="tests/integration/ticketBooking.test.jsx" name="Phase 19 RED: ticket booking dialog and reservation flows &gt; prevents zero, negative, fractional, and above-available-seat quantities without calling the API" time="0.4580931">
+        </testcase>
+        <testcase classname="tests/integration/ticketBooking.test.jsx" name="Phase 19 RED: ticket booking dialog and reservation flows &gt; submits POST /api/events/:id/book, displays confirmation, and updates available seats" time="0.2345449">
+        </testcase>
+        <testcase classname="tests/integration/ticketBooking.test.jsx" name="Phase 19 RED: ticket booking dialog and reservation flows &gt; disables booking for sold-out events and events that have already started" time="0.102764">
+        </testcase>
+        <testcase classname="tests/integration/ticketBooking.test.jsx" name="Phase 19 RED: ticket booking dialog and reservation flows &gt; handles 409 insufficient seats or concurrent booking conflicts without changing seat counts erroneously" time="0.1655386">
+        </testcase>
+        <testcase classname="tests/integration/ticketBooking.test.jsx" name="Phase 19 RED: ticket booking dialog and reservation flows &gt; clears session and redirects to /login when booking returns 401" time="0.1511687">
+        </testcase>
+        <testcase classname="tests/integration/ticketBooking.test.jsx" name="Phase 19 RED: ticket booking dialog and reservation flows &gt; shows loading state and prevents duplicate booking submissions while pending" time="0.2086332">
+        </testcase>
+        <testcase classname="tests/integration/ticketBooking.test.jsx" name="Phase 19 RED: ticket booking dialog and reservation flows &gt; closes the booking dialog via Cancel or Escape without making a booking" time="0.1636521">
+        </testcase>
+        <testcase classname="tests/integration/ticketBooking.test.jsx" name="Phase 19 RED: ticket booking dialog and reservation flows &gt; handles network failures and 500 backend errors inside the booking dialog" time="0.1948169">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/adminDashboardRegressions.test.jsx" timestamp="2026-12-12T05:46:42.543Z" hostname="Sarvesh" tests="4" failures="0" errors="0" skipped="0" time="2.3287893">
+        <testcase classname="tests/unit/adminDashboardRegressions.test.jsx" name="Phase 21 REFACTOR: Admin Dashboard validation, focus, and edge-case regressions &gt; validates UTC date-time conversions, invalid dates, and seat addition bounds" time="0.018702">
+        </testcase>
+        <testcase classname="tests/unit/adminDashboardRegressions.test.jsx" name="Phase 21 REFACTOR: Admin Dashboard validation, focus, and edge-case regressions &gt; displays retry UI on initial load failure without false empty state and recovers on Retry" time="0.7539978">
+        </testcase>
+        <testcase classname="tests/unit/adminDashboardRegressions.test.jsx" name="Phase 21 REFACTOR: Admin Dashboard validation, focus, and edge-case regressions &gt; focuses dialog inputs, clears validation errors on edit, closes cleanly, and adds a single seat" time="0.9698123">
+        </testcase>
+        <testcase classname="tests/unit/adminDashboardRegressions.test.jsx" name="Phase 21 REFACTOR: Admin Dashboard validation, focus, and edge-case regressions &gt; prevents duplicate submissions and redirects on 401 across edit, delete, and add-seats actions" time="0.5828115">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/App.test.jsx" timestamp="2026-12-12T05:46:42.544Z" hostname="Sarvesh" tests="2" failures="0" errors="0" skipped="0" time="0.6708512">
+        <testcase classname="tests/unit/App.test.jsx" name="existing application shell &gt; renders the EventHub heading with its accessible role" time="0.6394973">
+        </testcase>
+        <testcase classname="tests/unit/App.test.jsx" name="existing application shell &gt; starts with a clean DOM and renders the application shell subtitle" time="0.0277341">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/authComponents.test.jsx" timestamp="2026-12-12T05:46:42.545Z" hostname="Sarvesh" tests="5" failures="0" errors="0" skipped="0" time="1.8849234">
+        <testcase classname="tests/unit/authComponents.test.jsx" name="Phase 17 REFACTOR: navigation, accessibility, and session regressions &gt; switches between /login and /register via form links and clears field errors on input" time="0.9660781">
+        </testcase>
+        <testcase classname="tests/unit/authComponents.test.jsx" name="Phase 17 REFACTOR: navigation, accessibility, and session regressions &gt; navigates between authenticated routes via Navbar links, aria-current, and browser popstate" time="0.5396969">
+        </testcase>
+        <testcase classname="tests/unit/authComponents.test.jsx" name="Phase 17 REFACTOR: navigation, accessibility, and session regressions &gt; returns regular users from unauthorized /admin view back to /events via the action link" time="0.1811231">
+        </testcase>
+        <testcase classname="tests/unit/authComponents.test.jsx" name="Phase 17 REFACTOR: navigation, accessibility, and session regressions &gt; fails closed when /api/auth/me returns an unrecognized role or storage throws" time="0.0772522">
+        </testcase>
+        <testcase classname="tests/unit/authComponents.test.jsx" name="Phase 17 REFACTOR: navigation, accessibility, and session regressions &gt; handles non-JSON or detail-less API error responses safely" time="0.1172119">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/eventsDashboardRegressions.test.jsx" timestamp="2026-12-12T05:46:42.546Z" hostname="Sarvesh" tests="5" failures="0" errors="0" skipped="0" time="1.5736809">
+        <testcase classname="tests/unit/eventsDashboardRegressions.test.jsx" name="Phase 18 REFACTOR: dashboard edge cases and race-condition regressions &gt; ignores stale overlapping search responses and AbortErrors so latest results win" time="1.056983">
+        </testcase>
+        <testcase classname="tests/unit/eventsDashboardRegressions.test.jsx" name="Phase 18 REFACTOR: dashboard edge cases and race-condition regressions &gt; clears the session and redirects to /login when search returns 401" time="0.2528371">
+        </testcase>
+        <testcase classname="tests/unit/eventsDashboardRegressions.test.jsx" name="Phase 18 REFACTOR: dashboard edge cases and race-condition regressions &gt; validates negative max price and shows empty initial state cleanly" time="0.2372363">
+        </testcase>
+        <testcase classname="tests/unit/eventsDashboardRegressions.test.jsx" name="Phase 18 REFACTOR: dashboard edge cases and race-condition regressions &gt; formats singular seat counts and falls back safely on unusual date or price strings" time="0.0173495">
+        </testcase>
+        <testcase classname="tests/unit/eventsDashboardRegressions.test.jsx" name="Phase 18 REFACTOR: dashboard edge cases and race-condition regressions &gt; builds /api/events/search without a trailing question mark when filters are empty" time="0.0060055">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/myBookingsRegressions.test.jsx" timestamp="2026-12-12T05:46:42.548Z" hostname="Sarvesh" tests="3" failures="0" errors="0" skipped="0" time="1.3942449">
+        <testcase classname="tests/unit/myBookingsRegressions.test.jsx" name="Phase 20 REFACTOR: My Bookings focus, error, and edge-case regressions &gt; displays API errors when fetching bookings fails and supports Browse Events on empty state" time="0.8198923">
+        </testcase>
+        <testcase classname="tests/unit/myBookingsRegressions.test.jsx" name="Phase 20 REFACTOR: My Bookings focus, error, and edge-case regressions &gt; focuses Keep booking on open, closes on backdrop click restoring focus, and redirects on 401 cancel" time="0.3090467">
+        </testcase>
+        <testcase classname="tests/unit/myBookingsRegressions.test.jsx" name="Phase 20 REFACTOR: My Bookings focus, error, and edge-case regressions &gt; uses singular seat wording on 1-ticket cancellation and handles unusual timestamp strings" time="0.2615531">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/ticketBookingRegressions.test.jsx" timestamp="2026-12-12T05:46:42.549Z" hostname="Sarvesh" tests="3" failures="0" errors="0" skipped="0" time="1.7090685">
+        <testcase classname="tests/unit/ticketBookingRegressions.test.jsx" name="Phase 19 REFACTOR: booking focus management, conflict sync, and edge cases &gt; focuses the quantity input on open, restores focus on close, and closes via backdrop click" time="0.8130225">
+        </testcase>
+        <testcase classname="tests/unit/ticketBookingRegressions.test.jsx" name="Phase 19 REFACTOR: booking focus management, conflict sync, and edge cases &gt; rejects empty quantity, clears error on stepper adjust, and guards synchronous double-submit" time="0.4606711">
+        </testcase>
+        <testcase classname="tests/unit/ticketBookingRegressions.test.jsx" name="Phase 19 REFACTOR: booking focus management, conflict sync, and edge cases &gt; syncs updated seat availability after a 409 conflict and handles 404 errors safely" time="0.4324791">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/uiAccessibilityRed.test.jsx" timestamp="2026-12-12T05:46:42.550Z" hostname="Sarvesh" tests="3" failures="3" errors="0" skipped="0" time="1.2607521">
+        <testcase classname="tests/unit/uiAccessibilityRed.test.jsx" name="Phase 23 RED: Accessibility, touch-target, and contrast unit contracts &gt; renders an accessible Skip to main content link pointing to #main-content" time="1.0312823">
+            <failure message="Unable to find an accessible element with the role &quot;link&quot; and name `/skip to main content/i`
+
+Here are the accessible roles:
+
+  banner:
+
+  Name &quot;&quot;:
+  [36m&lt;header[39m
+    [33mclass[39m=[32m&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;[39m
+  [36m/&gt;[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name &quot;EventHub&quot;:
+  [36m&lt;h1[39m
+    [33mclass[39m=[32m&quot;text-xl font-bold tracking-tight text-slate-900&quot;[39m
+  [36m/&gt;[39m
+
+  Name &quot;Sign in to EventHub&quot;:
+  [36m&lt;h2[39m
+    [33mclass[39m=[32m&quot;mt-3 text-2xl font-bold tracking-tight text-slate-900&quot;[39m
+  [36m/&gt;[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name &quot;&quot;:
+  [36m&lt;p[39m
+    [33mclass[39m=[32m&quot;text-xs text-slate-500&quot;[39m
+  [36m/&gt;[39m
+
+  Name &quot;&quot;:
+  [36m&lt;p[39m
+    [33mclass[39m=[32m&quot;mt-1.5 text-sm text-slate-600&quot;[39m
+  [36m/&gt;[39m
+
+  --------------------------------------------------
+  navigation:
+
+  Name &quot;Primary navigation&quot;:
+  [36m&lt;nav[39m
+    [33maria-label[39m=[32m&quot;Primary navigation&quot;[39m
+    [33mclass[39m=[32m&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;[39m
+  [36m/&gt;[39m
+
+  --------------------------------------------------
+  main:
+
+  Name &quot;&quot;:
+  [36m&lt;main[39m
+    [33mclass[39m=[32m&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;[39m
+  [36m/&gt;[39m
+
+  --------------------------------------------------
+  textbox:
+
+  Name &quot;Email address&quot;:
+  [36m&lt;input[39m
+    [33mautocomplete[39m=[32m&quot;email&quot;[39m
+    [33mclass[39m=[32m&quot;block w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:outline-none focus:ring-2  border-slate-300 focus:border-indigo-500 focus:ring-indigo-200&quot;[39m
+    [33mid[39m=[32m&quot;_r_0_&quot;[39m
+    [33mname[39m=[32m&quot;email&quot;[39m
+    [33mplaceholder[39m=[32m&quot;you@example.com&quot;[39m
+    [33mtype[39m=[32m&quot;email&quot;[39m
+    [33mvalue[39m=[32m&quot;&quot;[39m
+  [36m/&gt;[39m
+
+  --------------------------------------------------
+  button:
+
+  Name &quot;Show password&quot;:
+  [36m&lt;button[39m
+    [33maria-label[39m=[32m&quot;Show password&quot;[39m
+    [33maria-pressed[39m=[32m&quot;false&quot;[39m
+    [33mclass[39m=[32m&quot;absolute inset-y-1.5 right-1.5 rounded-lg px-2.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;[39m
+    [33mtype[39m=[32m&quot;button&quot;[39m
+  [36m/&gt;[39m
+
+  Name &quot;Sign in&quot;:
+  [36m&lt;button[39m
+    [33maria-busy[39m=[32m&quot;false&quot;[39m
+    [33mclass[39m=[32m&quot;flex w-full items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60&quot;[39m
+    [33mtype[39m=[32m&quot;submit&quot;[39m
+  [36m/&gt;[39m
+
+  --------------------------------------------------
+  link:
+
+  Name &quot;Create account&quot;:
+  [36m&lt;a[39m
+    [33mclass[39m=[32m&quot;rounded font-semibold text-indigo-600 transition hover:text-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;[39m
+    [33mhref[39m=[32m&quot;/register&quot;[39m
+  [36m/&gt;[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m&lt;body&gt;[39m
+  [36m&lt;div&gt;[39m
+    [36m&lt;div[39m
+      [33mclass[39m=[32m&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;[39m
+    [36m&gt;[39m
+      [36m&lt;header[39m
+        [33mclass[39m=[32m&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;div[39m
+          [33mclass[39m=[32m&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;flex items-center gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;[39m
+            [36m&gt;[39m
+              [0mEH[0m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;div&gt;[39m
+              [36m&lt;h1[39m
+                [33mclass[39m=[32m&quot;text-xl font-bold tracking-tight text-slate-900&quot;[39m
+              [36m&gt;[39m
+                [0mEventHub[0m
+              [36m&lt;/h1&gt;[39m
+              [36m&lt;p[39m
+                [33mclass[39m=[32m&quot;text-xs text-slate-500&quot;[39m
+              [36m&gt;[39m
+                [0mLive event ticketing &amp; seat management[0m
+              [36m&lt;/p&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+          [36m&lt;nav[39m
+            [33maria-label[39m=[32m&quot;Primary navigation&quot;[39m
+            [33mclass[39m=[32m&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;span[39m
+              [33mclass[39m=[32m&quot;rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600&quot;[39m
+            [36m&gt;[39m
+              [0mAccount Portal[0m
+            [36m&lt;/span&gt;[39m
+          [36m&lt;/nav&gt;[39m
+        [36m&lt;/div&gt;[39m
+      [36m&lt;/header&gt;[39m
+      [36m&lt;main[39m
+        [33mclass[39m=[32m&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;section[39m
+          [33mclass[39m=[32m&quot;mx-auto w-full max-w-md&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xl shadow-slate-200/50 transition-shadow sm:p-8&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;mb-6&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;span[39m
+                [33mclass[39m=[32m&quot;inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700&quot;[39m
+              [36m&gt;[39m
+                [0mWelcome Back[0m
+              [36m&lt;/span&gt;[39m
+              [36m&lt;h2[39m
+                [33mclass[39m=[32m&quot;mt-3 text-2xl font-bold tracking-tight text-slate-900&quot;[39m
+              [36m&gt;[39m
+                [0mSign in to EventHub[0m
+              [36m&lt;/h2&gt;[39m
+              [36m&lt;p[39m
+                [33mclass[39m=[32m&quot;mt-1.5 text-sm text-slate-600&quot;[39m
+              [36m&gt;[39m
+                [0mSign in with your EventHub credentials to browse events and manage tickets.[0m
+              [36m&lt;/p&gt;[39m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;form[39m
+              [33mclass[39m=[32m&quot;space-y-5&quot;[39m
+              [33mnovalidate[39m=[32m&quot;&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;div&gt;[39m
+                [36m&lt;label[39m
+                  [33mclass[39m=[32m&quot;block text-sm font-medium text-slate-700&quot;[39m
+                  [33mfor[39m=[32m&quot;_r_0_&quot;[39m
+                [36m&gt;[39m
+                  [0mEmail address[0m
+                [36m&lt;/label&gt;[39m
+                [36m&lt;div[39m
+                  [33mclass[39m=[32m&quot;mt-1.5&quot;[39m
+                [36m&gt;[39m
+                  [36m&lt;input[39m
+                    [33mautocomplete[39m=[32m&quot;email&quot;[39m
+                    [33mclass[39m=[32m&quot;block w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:outline-none focus:ring-2  border-slate-300 focus:border-indigo-500 focus:ring-indigo-200&quot;[39m
+                    [33mid[39m=[32m&quot;_r_0_&quot;[39m
+                    [33mname[39m=[32m&quot;email&quot;[39m
+                    [33mplaceholder[39m=[32m&quot;you@example.com&quot;[39m
+                    [33mtype[39m=[32m&quot;email&quot;[39m
+                    [33mvalue[39m=[32m&quot;&quot;[39m
+                  [36m/&gt;[39m
+                [36m&lt;/div&gt;[39m
+              [36m&lt;/div&gt;[39m
+              [36m&lt;div&gt;[39m
+                [36m&lt;label[39m
+                  [33mclass[39m=[32m&quot;block text-sm font-medium text-slate-700&quot;[39m
+                  [33mfor[39m=[32m&quot;_r_1_&quot;[39m
+                [36m&gt;[39m
+                  [0mPassword[0m
+                [36m&lt;/label&gt;[39m
+                [36m&lt;div[39m
+                  [33mclass[39m=[32m&quot;mt-1.5&quot;[39m
+                [36m&gt;[39m
+                  [36m&lt;div[39m
+                    [33mclass[39m=[32m&quot;relative&quot;[39m
+                  [36m&gt;[39m
+                    [36m&lt;input[39m
+                      [33mautocomplete[39m=[32m&quot;current-password&quot;[39m
+                      [33mclass[39m=[32m&quot;block w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:outline-none focus:ring-2 pr-20 border-slate-300 focus:border-indigo-500 focus:ring-indigo-200&quot;[39m
+                      [33mid[39m=[32m&quot;_r_1_&quot;[39m
+                      [33mname[39m=[32m&quot;password&quot;[39m
+                      [33mplaceholder[39m=[32m&quot;Enter your password&quot;[39m
+                      [33mtype[39m=[32m&quot;password&quot;[39m
+                      [33mvalue[39m=[32m&quot;&quot;[39m
+                    [36m/&gt;[39m
+                    [36m&lt;button[39m
+                      [33maria-label[39m=[32m&quot;Show password&quot;[39m
+                      [33maria-pressed[39m=[32m&quot;false&quot;[39m
+                      [33mclass[39m=[32m&quot;absolute inset-y-1.5 right-1.5 rounded-lg px-2.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;[39m
+                      [33mtype[39m=[32m&quot;button&quot;[39m
+                    [36m&gt;[39m
+                      [0mShow[0m
+                    [36m&lt;/button&gt;[39m
+                  [36m&lt;/div&gt;[39m
+                [36m&lt;/div&gt;[39m
+              [36m&lt;/div&gt;[39m
+              [36m&lt;button[39m
+                [33maria-busy[39m=[32m&quot;false&quot;[39m
+                [33mclass[39m=[32m&quot;flex w-full items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60&quot;[39m
+                [33mtype[39m=[32m&quot;submit&quot;[39m
+              [36m&gt;[39m
+                [0mSign in[0m
+              [36m&lt;/button&gt;[39m
+            [36m&lt;/form&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;mt-6 border-t border-slate-100 pt-5 text-center text-sm text-slate-600&quot;[39m
+            [36m&gt;[39m
+              [0mNew to EventHub?[0m
+              [0m [0m
+              [36m&lt;a[39m
+                [33mclass[39m=[32m&quot;rounded font-semibold text-indigo-600 transition hover:text-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;[39m
+                [33mhref[39m=[32m&quot;/register&quot;[39m
+              [36m&gt;[39m
+                [0mCreate account[0m
+              [36m&lt;/a&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+        [36m&lt;/section&gt;[39m
+      [36m&lt;/main&gt;[39m
+    [36m&lt;/div&gt;[39m
+  [36m&lt;/div&gt;[39m
+[36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Unable to find an accessible element with the role &quot;link&quot; and name `/skip to main content/i`
+
+Here are the accessible roles:
+
+  banner:
+
+  Name &quot;&quot;:
+  &lt;header
+    class=&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;
+  /&gt;
+
+  --------------------------------------------------
+  heading:
+
+  Name &quot;EventHub&quot;:
+  &lt;h1
+    class=&quot;text-xl font-bold tracking-tight text-slate-900&quot;
+  /&gt;
+
+  Name &quot;Sign in to EventHub&quot;:
+  &lt;h2
+    class=&quot;mt-3 text-2xl font-bold tracking-tight text-slate-900&quot;
+  /&gt;
+
+  --------------------------------------------------
+  paragraph:
+
+  Name &quot;&quot;:
+  &lt;p
+    class=&quot;text-xs text-slate-500&quot;
+  /&gt;
+
+  Name &quot;&quot;:
+  &lt;p
+    class=&quot;mt-1.5 text-sm text-slate-600&quot;
+  /&gt;
+
+  --------------------------------------------------
+  navigation:
+
+  Name &quot;Primary navigation&quot;:
+  &lt;nav
+    aria-label=&quot;Primary navigation&quot;
+    class=&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;
+  /&gt;
+
+  --------------------------------------------------
+  main:
+
+  Name &quot;&quot;:
+  &lt;main
+    class=&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;
+  /&gt;
+
+  --------------------------------------------------
+  textbox:
+
+  Name &quot;Email address&quot;:
+  &lt;input
+    autocomplete=&quot;email&quot;
+    class=&quot;block w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:outline-none focus:ring-2  border-slate-300 focus:border-indigo-500 focus:ring-indigo-200&quot;
+    id=&quot;_r_0_&quot;
+    name=&quot;email&quot;
+    placeholder=&quot;you@example.com&quot;
+    type=&quot;email&quot;
+    value=&quot;&quot;
+  /&gt;
+
+  --------------------------------------------------
+  button:
+
+  Name &quot;Show password&quot;:
+  &lt;button
+    aria-label=&quot;Show password&quot;
+    aria-pressed=&quot;false&quot;
+    class=&quot;absolute inset-y-1.5 right-1.5 rounded-lg px-2.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;
+    type=&quot;button&quot;
+  /&gt;
+
+  Name &quot;Sign in&quot;:
+  &lt;button
+    aria-busy=&quot;false&quot;
+    class=&quot;flex w-full items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60&quot;
+    type=&quot;submit&quot;
+  /&gt;
+
+  --------------------------------------------------
+  link:
+
+  Name &quot;Create account&quot;:
+  &lt;a
+    class=&quot;rounded font-semibold text-indigo-600 transition hover:text-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;
+    href=&quot;/register&quot;
+  /&gt;
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;min-h-screen bg-gradient-to-b from-slate-50 via-white to-indigo-50/40 text-slate-900&quot;
+    &gt;
+      &lt;header
+        class=&quot;sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur&quot;
+      &gt;
+        &lt;div
+          class=&quot;mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6&quot;
+        &gt;
+          &lt;div
+            class=&quot;flex items-center gap-3&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm&quot;
+            &gt;
+              EH
+            &lt;/div&gt;
+            &lt;div&gt;
+              &lt;h1
+                class=&quot;text-xl font-bold tracking-tight text-slate-900&quot;
+              &gt;
+                EventHub
+              &lt;/h1&gt;
+              &lt;p
+                class=&quot;text-xs text-slate-500&quot;
+              &gt;
+                Live event ticketing &amp; seat management
+              &lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;nav
+            aria-label=&quot;Primary navigation&quot;
+            class=&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;
+          &gt;
+            &lt;span
+              class=&quot;rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600&quot;
+            &gt;
+              Account Portal
+            &lt;/span&gt;
+          &lt;/nav&gt;
+        &lt;/div&gt;
+      &lt;/header&gt;
+      &lt;main
+        class=&quot;mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14&quot;
+      &gt;
+        &lt;section
+          class=&quot;mx-auto w-full max-w-md&quot;
+        &gt;
+          &lt;div
+            class=&quot;rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xl shadow-slate-200/50 transition-shadow sm:p-8&quot;
+          &gt;
+            &lt;div
+              class=&quot;mb-6&quot;
+            &gt;
+              &lt;span
+                class=&quot;inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700&quot;
+              &gt;
+                Welcome Back
+              &lt;/span&gt;
+              &lt;h2
+                class=&quot;mt-3 text-2xl font-bold tracking-tight text-slate-900&quot;
+              &gt;
+                Sign in to EventHub
+              &lt;/h2&gt;
+              &lt;p
+                class=&quot;mt-1.5 text-sm text-slate-600&quot;
+              &gt;
+                Sign in with your EventHub credentials to browse events and manage tickets.
+              &lt;/p&gt;
+            &lt;/div&gt;
+            &lt;form
+              class=&quot;space-y-5&quot;
+              novalidate=&quot;&quot;
+            &gt;
+              &lt;div&gt;
+                &lt;label
+                  class=&quot;block text-sm font-medium text-slate-700&quot;
+                  for=&quot;_r_0_&quot;
+                &gt;
+                  Email address
+                &lt;/label&gt;
+                &lt;div
+                  class=&quot;mt-1.5&quot;
+                &gt;
+                  &lt;input
+                    autocomplete=&quot;email&quot;
+                    class=&quot;block w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:outline-none focus:ring-2  border-slate-300 focus:border-indigo-500 focus:ring-indigo-200&quot;
+                    id=&quot;_r_0_&quot;
+                    name=&quot;email&quot;
+                    placeholder=&quot;you@example.com&quot;
+                    type=&quot;email&quot;
+                    value=&quot;&quot;
+                  /&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+              &lt;div&gt;
+                &lt;label
+                  class=&quot;block text-sm font-medium text-slate-700&quot;
+                  for=&quot;_r_1_&quot;
+                &gt;
+                  Password
+                &lt;/label&gt;
+                &lt;div
+                  class=&quot;mt-1.5&quot;
+                &gt;
+                  &lt;div
+                    class=&quot;relative&quot;
+                  &gt;
+                    &lt;input
+                      autocomplete=&quot;current-password&quot;
+                      class=&quot;block w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:outline-none focus:ring-2 pr-20 border-slate-300 focus:border-indigo-500 focus:ring-indigo-200&quot;
+                      id=&quot;_r_1_&quot;
+                      name=&quot;password&quot;
+                      placeholder=&quot;Enter your password&quot;
+                      type=&quot;password&quot;
+                      value=&quot;&quot;
+                    /&gt;
+                    &lt;button
+                      aria-label=&quot;Show password&quot;
+                      aria-pressed=&quot;false&quot;
+                      class=&quot;absolute inset-y-1.5 right-1.5 rounded-lg px-2.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;
+                      type=&quot;button&quot;
+                    &gt;
+                      Show
+                    &lt;/button&gt;
+                  &lt;/div&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+              &lt;button
+                aria-busy=&quot;false&quot;
+                class=&quot;flex w-full items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60&quot;
+                type=&quot;submit&quot;
+              &gt;
+                Sign in
+              &lt;/button&gt;
+            &lt;/form&gt;
+            &lt;div
+              class=&quot;mt-6 border-t border-slate-100 pt-5 text-center text-sm text-slate-600&quot;
+            &gt;
+              New to EventHub?
+               
+              &lt;a
+                class=&quot;rounded font-semibold text-indigo-600 transition hover:text-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500&quot;
+                href=&quot;/register&quot;
+              &gt;
+                Create account
+              &lt;/a&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/section&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/unit/uiAccessibilityRed.test.jsx:17:29
+            </failure>
+        </testcase>
+        <testcase classname="tests/unit/uiAccessibilityRed.test.jsx" name="Phase 23 RED: Accessibility, touch-target, and contrast unit contracts &gt; traps Tab and Shift+Tab focus strictly inside ModalDialog" time="0.0879913">
+            <failure message="[2mexpect([22m[31melement[39m[2m).toHaveFocus()[22m
+
+Expected element with focus:
+  [32m&lt;button
+  type=&quot;button&quot;
+&gt;
+  First action
+&lt;/button&gt;[39m
+Received element with focus:
+  [31m&lt;button
+  type=&quot;button&quot;
+&gt;
+  Last action
+&lt;/button&gt;[39m" type="Error">
+Error: expect(element).toHaveFocus()
+
+Expected element with focus:
+  &lt;button
+  type=&quot;button&quot;
+&gt;
+  First action
+&lt;/button&gt;
+Received element with focus:
+  &lt;button
+  type=&quot;button&quot;
+&gt;
+  Last action
+&lt;/button&gt;
+ ❯ tests/unit/uiAccessibilityRed.test.jsx:43:19
+            </failure>
+        </testcase>
+        <testcase classname="tests/unit/uiAccessibilityRed.test.jsx" name="Phase 23 RED: Accessibility, touch-target, and contrast unit contracts &gt; uses &gt;=44px touch sizing on QuantitySelector and accessible high-contrast labels on EventCard and BookingCard" time="0.1382516">
+            <failure message="[2mexpect([22m[31melement[39m[2m).toHaveClass([22m[32m[32m&quot;h-11 w-11&quot;[32m[39m[2m)[22m
+
+Expected the element to have class:
+[32m  h-11 w-11[39m
+Received:
+[31m  flex h-10 w-10 items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-50[39m" type="Error">
+Error: expect(element).toHaveClass(&quot;h-11 w-11&quot;)
+
+Expected the element to have class:
+  h-11 w-11
+Received:
+  flex h-10 w-10 items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-50
+ ❯ tests/unit/uiAccessibilityRed.test.jsx:94:69
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

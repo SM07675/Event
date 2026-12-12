@@ -1,0 +1,284 @@
+<testsuites id="" name="" tests="6" failures="3" skipped="0" errors="0" time="30.978868000000002">
+<testsuite name="eventhub.e2e.spec.js" timestamp="2026-12-12T05:49:11.221Z" hostname="" tests="1" failures="0" skipped="0" time="5.225" errors="0">
+<testcase name="Phase 22 E2E: real-browser EventHub with live FastAPI + isolated SQLite › admin creates/adds seats/deletes and user registers, searches, books, cancels, and sees persistence across reload" classname="eventhub.e2e.spec.js" time="5.225">
+</testcase>
+</testsuite>
+<testsuite name="uiAccessibilityAndResponsive.spec.js" timestamp="2026-12-12T05:49:11.221Z" hostname="" tests="5" failures="3" skipped="0" time="6.875" errors="0">
+<testcase name="Phase 23 RED: UI/UX, Responsive Design, Accessibility &amp; Visual Audit › captures viewport screenshots across public, attendee, and admin flows" classname="uiAccessibilityAndResponsive.spec.js" time="1.974">
+</testcase>
+<testcase name="Phase 23 RED: UI/UX, Responsive Design, Accessibility &amp; Visual Audit › passes WCAG 2.1 AA axe-core audits across all pages and provides a skip link" classname="uiAccessibilityAndResponsive.spec.js" time="2.362">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results\uiAccessibilityAndResponsi-18131-es-and-provides-a-skip-link\error-context.md]]
+]]>
+</system-out>
+<failure message="[" type="expect.toEqual">
+<![CDATA[  uiAccessibilityAndResponsive.spec.js:150:3 › Phase 23 RED: UI/UX, Responsive Design, Accessibility & Visual Audit › passes WCAG 2.1 AA axe-core audits across all pages and provides a skip link 
+
+    Error: [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ],
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#90a1b9",
+                  "bgColor": "#ffffff",
+                  "contrastRatio": 2.63,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md\">",
+                    "target": [
+                      "article:nth-child(1)"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<p class=\"text-xs font-medium uppercase tracking-wide text-slate-400\">Ticket Price</p>",
+            "target": [
+              "article:nth-child(1) > .mt-5.space-y-4.border-t > .flex-wrap.gap-3.justify-between > div:nth-child(1) > .text-slate-400.uppercase.tracking-wide"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#90a1b9",
+                  "bgColor": "#ffffff",
+                  "contrastRatio": 2.63,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<article class=\"group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md\">",
+                    "target": [
+                      "article:nth-child(2)"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<p class=\"text-xs font-medium uppercase tracking-wide text-slate-400\">Ticket Price</p>",
+            "target": [
+              "article:nth-child(2) > .mt-5.space-y-4.border-t > .flex-wrap.gap-3.justify-between > div:nth-child(1) > .text-slate-400.uppercase.tracking-wide"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 93
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    +     "help": "Elements must meet minimum color contrast ratio thresholds",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": Object {
+    +               "bgColor": "#ffffff",
+    +               "contrastRatio": 2.63,
+    +               "expectedContrastRatio": "4.5:1",
+    +               "fgColor": "#90a1b9",
+    +               "fontSize": "9.0pt (12px)",
+    +               "fontWeight": "normal",
+    +               "messageKey": null,
+    +             },
+    +             "id": "color-contrast",
+    +             "impact": "serious",
+    +             "message": "Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +             "relatedNodes": Array [
+    +               Object {
+    +                 "html": "<article class=\"group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md\">",
+    +                 "target": Array [
+    +                   "article:nth-child(1)",
+    +                 ],
+    +               },
+    +             ],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +         "html": "<p class=\"text-xs font-medium uppercase tracking-wide text-slate-400\">Ticket Price</p>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           "article:nth-child(1) > .mt-5.space-y-4.border-t > .flex-wrap.gap-3.justify-between > div:nth-child(1) > .text-slate-400.uppercase.tracking-wide",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": Object {
+    +               "bgColor": "#ffffff",
+    +               "contrastRatio": 2.63,
+    +               "expectedContrastRatio": "4.5:1",
+    +               "fgColor": "#90a1b9",
+    +               "fontSize": "9.0pt (12px)",
+    +               "fontWeight": "normal",
+    +               "messageKey": null,
+    +             },
+    +             "id": "color-contrast",
+    +             "impact": "serious",
+    +             "message": "Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +             "relatedNodes": Array [
+    +               Object {
+    +                 "html": "<article class=\"group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md\">",
+    +                 "target": Array [
+    +                   "article:nth-child(2)",
+    +                 ],
+    +               },
+    +             ],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.63 (foreground color: #90a1b9, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +         "html": "<p class=\"text-xs font-medium uppercase tracking-wide text-slate-400\">Ticket Price</p>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           "article:nth-child(2) > .mt-5.space-y-4.border-t > .flex-wrap.gap-3.justify-between > div:nth-child(1) > .text-slate-400.uppercase.tracking-wide",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.color",
+    +       "wcag2aa",
+    +       "wcag143",
+    +       "TTv5",
+    +       "TT13.c",
+    +       "EN-301-549",
+    +       "EN-9.1.4.3",
+    +       "ACT",
+    +       "RGAAv4",
+    +       "RGAA-3.2.1",
+    +     ],
+    +   },
+    + ]
+
+      159 |
+      160 |     const eventsAxe = await new AxeBuilder({ page }).analyze();
+    > 161 |     expect(eventsAxe.violations, JSON.stringify(eventsAxe.violations, null, 2)).toEqual([]);
+          |                                                                                 ^
+      162 |
+      163 |     await page.locator('article', { hasText: 'Symphony Glass Gala' }).first().getByRole('button', { name: /book ticket/i }).click();
+      164 |     await expect(page.getByRole('dialog')).toBeVisible();
+        at D:\EventHub-fresh\frontend\e2e\uiAccessibilityAndResponsive.spec.js:161:81
+
+    Error Context: ..\coverage\playwright-results\uiAccessibilityAndResponsi-18131-es-and-provides-a-skip-link\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="Phase 23 RED: UI/UX, Responsive Design, Accessibility &amp; Visual Audit › traps Tab and Shift+Tab keyboard focus inside open modal dialogs" classname="uiAccessibilityAndResponsive.spec.js" time="1.251">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results\uiAccessibilityAndResponsi-6b355-s-inside-open-modal-dialogs\error-context.md]]
+]]>
+</system-out>
+<failure message="Tab step 4 escaped modal dialog" type="expect.toBe">
+<![CDATA[  uiAccessibilityAndResponsive.spec.js:185:3 › Phase 23 RED: UI/UX, Responsive Design, Accessibility & Visual Audit › traps Tab and Shift+Tab keyboard focus inside open modal dialogs 
+
+    Error: Tab step 4 escaped modal dialog
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      197 |         return Boolean(dlg && dlg.contains(document.activeElement));
+      198 |       });
+    > 199 |       expect(inside, `Tab step ${i + 1} escaped modal dialog`).toBe(true);
+          |                                                                ^
+      200 |     }
+      201 |
+      202 |     await page.keyboard.press('Shift+Tab');
+        at D:\EventHub-fresh\frontend\e2e\uiAccessibilityAndResponsive.spec.js:199:64
+
+    Error Context: ..\coverage\playwright-results\uiAccessibilityAndResponsi-6b355-s-inside-open-modal-dialogs\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="Phase 23 RED: UI/UX, Responsive Design, Accessibility &amp; Visual Audit › avoids horizontal overflow and provides &gt;=44px mobile touch targets across viewports" classname="uiAccessibilityAndResponsive.spec.js" time="0.887">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results\uiAccessibilityAndResponsi-1431d-ch-targets-across-viewports\error-context.md]]
+]]>
+</system-out>
+<failure message="Mobile admin events table still requires horizontal scrolling" type="expect.toBe">
+<![CDATA[  uiAccessibilityAndResponsive.spec.js:210:3 › Phase 23 RED: UI/UX, Responsive Design, Accessibility & Visual Audit › avoids horizontal overflow and provides >=44px mobile touch targets across viewports 
+
+    Error: Mobile admin events table still requires horizontal scrolling
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      230 |       return table.parentElement.scrollWidth > table.parentElement.clientWidth + 1;
+      231 |     });
+    > 232 |     expect(tableScrollOverflow, 'Mobile admin events table still requires horizontal scrolling').toBe(false);
+          |                                                                                                  ^
+      233 |
+      234 |     // Touch-friendly 44x44 controls inside BookingDialog
+      235 |     await page.getByRole('link', { name: /^events$/i }).click();
+        at D:\EventHub-fresh\frontend\e2e\uiAccessibilityAndResponsive.spec.js:232:98
+
+    Error Context: ..\coverage\playwright-results\uiAccessibilityAndResponsi-1431d-ch-targets-across-viewports\error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="Phase 23 RED: UI/UX, Responsive Design, Accessibility &amp; Visual Audit › honors prefers-reduced-motion media query with near-zero transition duration" classname="uiAccessibilityAndResponsive.spec.js" time="0.401">
+</testcase>
+</testsuite>
+</testsuites>
