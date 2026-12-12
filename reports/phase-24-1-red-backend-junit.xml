@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="eventhub-backend" errors="0" failures="3" skipped="0" tests="3" time="3.152" timestamp="2026-12-12T11:59:55.899490+05:30" hostname="Sarvesh"><testcase classname="tests.unit.test_admin_provisioning_phase24_1" name="test_local_command_prompts_for_email_when_omitted_and_preserves_existing_data" time="0.178"><failure message="SystemExit: 2">C:\Users\sarve\AppData\Local\Programs\Python\Python314\Lib\argparse.py:2044: in _parse_known_args2
+    namespace, args = self._parse_known_args(args, namespace, intermixed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\sarve\AppData\Local\Programs\Python\Python314\Lib\argparse.py:2341: in _parse_known_args
+    raise ArgumentError(None, _('the following arguments are required: %s') %
+E   argparse.ArgumentError: the following arguments are required: email
+
+During handling of the above exception, another exception occurred:
+tests\unit\test_admin_provisioning_phase24_1.py:60: in test_local_command_prompts_for_email_when_omitted_and_preserves_existing_data
+    assert create_admin.main([]) == 0
+           ^^^^^^^^^^^^^^^^^^^^^
+app\create_admin.py:30: in main
+    args, extras = parser.parse_known_args(argv)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\sarve\AppData\Local\Programs\Python\Python314\Lib\argparse.py:2015: in parse_known_args
+    return self._parse_known_args2(args, namespace, intermixed=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\sarve\AppData\Local\Programs\Python\Python314\Lib\argparse.py:2046: in _parse_known_args2
+    self.error(str(err))
+C:\Users\sarve\AppData\Local\Programs\Python\Python314\Lib\argparse.py:2782: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+C:\Users\sarve\AppData\Local\Programs\Python\Python314\Lib\argparse.py:2769: in exit
+    _sys.exit(status)
+E   SystemExit: 2</failure></testcase><testcase classname="tests.unit.test_admin_provisioning_phase24_1" name="test_local_command_loads_database_url_from_dotenv_when_env_unset" time="0.007"><failure message="AttributeError: &lt;module 'app.create_admin' from 'D:\\EventHub-fresh\\backend\\app\\create_admin.py'&gt; has no attribute 'DOTENV_PATH'">tests\unit\test_admin_provisioning_phase24_1.py:96: in test_local_command_loads_database_url_from_dotenv_when_env_unset
+    monkeypatch.setattr(create_admin, "DOTENV_PATH", dotenv_file)
+E   AttributeError: &lt;module 'app.create_admin' from 'D:\\EventHub-fresh\\backend\\app\\create_admin.py'&gt; has no attribute 'DOTENV_PATH'</failure></testcase><testcase classname="tests.unit.test_admin_provisioning_phase24_1" name="test_provisioned_admin_and_existing_regular_user_enforce_end_to_end_rbac" time="0.986"><failure message="SystemExit: 2">C:\Users\sarve\AppData\Local\Programs\Python\Python314\Lib\argparse.py:2044: in _parse_known_args2
+    namespace, args = self._parse_known_args(args, namespace, intermixed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\sarve\AppData\Local\Programs\Python\Python314\Lib\argparse.py:2341: in _parse_known_args
+    raise ArgumentError(None, _('the following arguments are required: %s') %
+E   argparse.ArgumentError: the following arguments are required: email
+
+During handling of the above exception, another exception occurred:
+tests\unit\test_admin_provisioning_phase24_1.py:124: in test_provisioned_admin_and_existing_regular_user_enforce_end_to_end_rbac
+    assert create_admin.main([]) == 0
+           ^^^^^^^^^^^^^^^^^^^^^
+app\create_admin.py:30: in main
+    args, extras = parser.parse_known_args(argv)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\sarve\AppData\Local\Programs\Python\Python314\Lib\argparse.py:2015: in parse_known_args
+    return self._parse_known_args2(args, namespace, intermixed=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\sarve\AppData\Local\Programs\Python\Python314\Lib\argparse.py:2046: in _parse_known_args2
+    self.error(str(err))
+C:\Users\sarve\AppData\Local\Programs\Python\Python314\Lib\argparse.py:2782: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+C:\Users\sarve\AppData\Local\Programs\Python\Python314\Lib\argparse.py:2769: in exit
+    _sys.exit(status)
+E   SystemExit: 2</failure></testcase></testsuite></testsuites>
