@@ -8,9 +8,9 @@ describe('existing application shell', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'EventHub' })).toBeInTheDocument();
   });
 
-  it('starts with a clean DOM and renders the setup message', () => {
+  it('starts with a clean DOM and renders the application shell subtitle', () => {
     expect(screen.queryByRole('heading', { name: 'EventHub' })).not.toBeInTheDocument();
     renderApp();
-    expect(screen.getByText('Project setup in progress.')).toBeInTheDocument();
+    expect(screen.getByText('Live event ticketing & seat management')).toBeInTheDocument();
   });
 });
