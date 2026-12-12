@@ -1,0 +1,38 @@
+<testsuites id="" name="" tests="1" failures="1" skipped="0" errors="0" time="15.604346">
+<testsuite name="eventhub.e2e.spec.js" timestamp="2026-12-12T05:32:29.340Z" hostname="" tests="1" failures="1" skipped="0" time="10.913" errors="0">
+<testcase name="Phase 22 RED: real-browser EventHub E2E with live FastAPI + isolated SQLite › admin creates/updates/adds seats and user registers, searches, books, cancels, and sees persistence across reload" classname="eventhub.e2e.spec.js" time="10.913">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\eventhub.e2e-Phase-22-RED--d7d4d-s-persistence-across-reload\error-context.md]]
+]]>
+</system-out>
+<failure message="expect(page).toHaveURL(expected) failed" type="expect.toHaveURL">
+<![CDATA[  eventhub.e2e.spec.js:4:3 › Phase 22 RED: real-browser EventHub E2E with live FastAPI + isolated SQLite › admin creates/updates/adds seats and user registers, searches, books, cancels, and sees persistence across reload 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/events/
+    Received string:  "http://127.0.0.1:5174/login"
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 10000ms
+        23 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:5174/login"
+
+
+      11 |     await page.getByRole('button', { name: /^sign in$/i }).click();
+      12 |
+    > 13 |     await expect(page).toHaveURL(/\/events/);
+         |                        ^
+      14 |     await page.getByRole('link', { name: /^admin$/i }).click();
+      15 |     await expect(page).toHaveURL(/\/admin/);
+      16 |
+        at D:\EventHub-fresh\frontend\e2e\eventhub.e2e.spec.js:13:24
+
+    Error Context: ..\test-results\eventhub.e2e-Phase-22-RED--d7d4d-s-persistence-across-reload\error-context.md
+]]>
+</failure>
+</testcase>
+</testsuite>
+</testsuites>
