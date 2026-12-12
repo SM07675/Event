@@ -380,12 +380,14 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 ```
 
-Database tables (`users`, `events`, `bookings`) are created automatically via SQLAlchemy `Base.metadata.create_all(...)` on FastAPI startup and inside `app.create_admin`. Provision the initial administrator interactively from the trusted local terminal:
+Database tables (`users`, `events`, `bookings`) are created automatically via SQLAlchemy `Base.metadata.create_all(...)` on FastAPI startup and inside `app.create_admin`. Provision an administrator securely from the trusted local terminal inside `backend/` (loads `DATABASE_URL` from `backend/.env` when present without overriding explicit environment variables, prompts for email if omitted, hashes passwords with Argon2id, prevents duplicate emails, and preserves all existing users, events, and bookings):
 
 ```powershell
-# Set DATABASE_URL if using a custom location (defaults to sqlite:///./data/eventhub.db)
-.\.venv\Scripts\python.exe -m app.create_admin admin@example.com
+Set-Location -LiteralPath 'D:\EventHub-fresh\backend'
+.\.venv\Scripts\python.exe -m app.create_admin
 ```
+
+*(You can optionally pass the admin email directly as `.\.venv\Scripts\python.exe -m app.create_admin admin@example.com`; passwords are always requested interactively with echo disabled via `getpass` and must be `12–128` characters.)*
 
 Start the FastAPI backend server (passing `--env-file .env` loads `JWT_SECRET_KEY` and `DATABASE_URL`):
 
@@ -407,7 +409,15 @@ npm run dev
 
 *(Note: If you also want to regenerate/consume a committed lockfile cleanly, `npm ci` works whenever `package-lock.json` is present.)*
 
-Open <http://127.0.0.1:5173> in your browser. Regular attendees can register via `/register`; admins log in at `/login` using the account created by `app.create_admin`.
+Open <http://127.0.0.1:5173> in your browser. Regular attendees can register via `/register` and land on `/events` after signing in (`Events` and `My Bookings` tabs only); administrators provisioned via `app.create_admin` sign in at `/login` and are automatically redirected to `/admin` (Admin Console), with navbar access to `/events`, `/bookings`, and `/admin`.
+
+### 4. Quick Launch Both Servers on Windows
+
+Once `backend\.env`, `backend\.venv`, and `frontend\node_modules` are configured, you can start both the FastAPI backend (`127.0.0.1:8000`) and Vite frontend (`127.0.0.1:5173`) in separate terminal windows by double-clicking [`start-eventhub.bat`](start-eventhub.bat) or running:
+
+```powershell
+.\start-eventhub.bat
+```
 
 ---
 
@@ -439,14 +449,14 @@ Set-Location -LiteralPath 'D:\EventHub-fresh\frontend'
 
 ## Final Test Results & Coverage
 
-Measured in Phase 24 against commit `c3298c8` (see full breakdown in [Final Consolidated Test Report](reports/final-test-report.md)):
+Measured in Phase 24.1 on the current codebase (see Phase 24 consolidated report in [`final-test-report.md`](reports/final-test-report.md) and Phase 24.1 verification in [`phase-24-1-admin-setup.md`](reports/phase-24-1-admin-setup.md)):
 
 | Suite | Executed | Passed | Failed | Skipped | Coverage / Audit Result |
 | --- | --- | --- | --- | --- | --- |
-| **Backend (Pytest)** | 390 | 390 | 0 | 0 | **100%** statements (`580/580`), **100%** branches (`74/74`) |
-| **Frontend (Vitest + RTL)** | 91 (13 files) | 91 | 0 | 0 | **99.24%** statements (`788/794`), **92.81%** branches (`581/626`), **99.45%** functions (`183/184`), **99.22%** lines (`773/779`) |
+| **Backend (Pytest)** | 393 | 393 | 0 | 0 | **100%** statements (`585/585`), **100%** branches (`74/74`) |
+| **Frontend (Vitest + RTL)** | 94 (14 files) | 94 | 0 | 0 | **99.24%** statements (`789/795`), **92.83%** branches (`583/628`), **99.45%** functions (`184/185`), **99.23%** lines (`774/780`) |
 | **E2E, Axe-core & Responsive (Playwright)** | 6 (2 specs) | 6 | 0 | 0 | **0** WCAG 2.1 AA axe violations, **0** viewport horizontal overflows |
-| **Combined Total** | **487** | **487** | **0** | **0** | **Production build**: `62` modules built in `1.33s` (`286.87 kB` JS / `84.06 kB` gzip; `39.40 kB` CSS / `7.24 kB` gzip) |
+| **Combined Total** | **493** | **493** | **0** | **0** | **Production build**: `62` modules built in `1.37s` (`286.92 kB` JS / `84.08 kB` gzip; `39.40 kB` CSS / `7.24 kB` gzip) |
 
 Machine-readable artifacts archived in [`reports/`](reports/):
 - [reports/final-test-report.md](reports/final-test-report.md)
@@ -529,6 +539,7 @@ Every backend and frontend feature followed strict **Red -> Green -> Refactor**:
 | **22** | System integration, security, concurrency & Playwright E2E | `079cead` | `af6b748` | `ea8f966` | [`phase-22-red.md`](reports/phase-22-red.md) / [`green`](reports/phase-22-green.md) / [`refactor`](reports/phase-22-refactor.md) |
 | **23** | UI/UX, WCAG a11y & responsive polish | `1daa3be` | `ca9d78e` | `c3298c8` | [`phase-23-red.md`](reports/phase-23-red.md) / [`green`](reports/phase-23-green.md) / [`refactor`](reports/phase-23-refactor.md) |
 | **24** | Final docs, screenshots, reports & audit | — | — | *(Phase 24 commit pending)* | [`final-test-report.md`](reports/final-test-report.md), [`phase-24-compliance-checklist.md`](reports/phase-24-compliance-checklist.md), [`phase-24-documentation.md`](reports/phase-24-documentation.md) |
+| **24.1** | Secure admin setup CLI (`app.create_admin`) & admin post-login `/admin` redirect | *(RED JUnit)* | *(GREEN JUnit)* | *(Phase 24.1 commit pending)* | [`phase-24-1-admin-setup.md`](reports/phase-24-1-admin-setup.md) |
 
 ---
 

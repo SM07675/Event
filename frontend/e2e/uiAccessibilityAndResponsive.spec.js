@@ -27,18 +27,16 @@ async function maybeScreenshot(page, fileName) {
   await page.screenshot({ path: path.join(SCREENSHOT_DIR, fileName), fullPage: true });
 }
 
-async function loginAs(page, email, password) {
+async function loginAs(page, email, password, expectedUrl = /\/events/) {
   await page.goto('/login');
   await page.getByLabel(/email address/i).fill(email);
   await page.getByLabel(/^password$/i).fill(password);
   await page.getByRole('button', { name: /^sign in$/i }).click();
-  await expect(page).toHaveURL(/\/events/);
+  await expect(page).toHaveURL(expectedUrl);
 }
 
 async function seedEventsForUiAudit(page) {
-  await loginAs(page, 'e2e-admin@example.com', 'E2EAdminPassword!2026');
-  await page.getByRole('link', { name: /^admin$/i }).click();
-  await expect(page).toHaveURL(/\/admin/);
+  await loginAs(page, 'e2e-admin@example.com', 'E2EAdminPassword!2026', /\/admin/);
   await expect(page.getByText(/loading events/i)).toHaveCount(0);
 
   const alreadySeeded = await page.getByText('UI-AUDIT-1').count();
@@ -128,8 +126,7 @@ test.describe('Phase 23 RED: UI/UX, Responsive Design, Accessibility & Visual Au
     await page.keyboard.press('Escape');
 
     await page.getByRole('button', { name: /log out/i }).click();
-    await loginAs(page, 'e2e-admin@example.com', 'E2EAdminPassword!2026');
-    await page.getByRole('link', { name: /^admin$/i }).click();
+    await loginAs(page, 'e2e-admin@example.com', 'E2EAdminPassword!2026', /\/admin/);
     await expect(page.getByText('Symphony Glass Gala')).toBeVisible();
 
     await maybeScreenshot(page, 'admin-desktop.png');
@@ -172,8 +169,7 @@ test.describe('Phase 23 RED: UI/UX, Responsive Design, Accessibility & Visual Au
     expect(bookingsAxe.violations, JSON.stringify(bookingsAxe.violations, null, 2)).toEqual([]);
 
     await page.getByRole('button', { name: /log out/i }).click();
-    await loginAs(page, 'e2e-admin@example.com', 'E2EAdminPassword!2026');
-    await page.getByRole('link', { name: /^admin$/i }).click();
+    await loginAs(page, 'e2e-admin@example.com', 'E2EAdminPassword!2026', /\/admin/);
     await expect(page.getByText('Symphony Glass Gala')).toBeVisible();
     const adminAxe = await new AxeBuilder({ page }).analyze();
     expect(adminAxe.violations, JSON.stringify(adminAxe.violations, null, 2)).toEqual([]);
@@ -208,8 +204,7 @@ test.describe('Phase 23 RED: UI/UX, Responsive Design, Accessibility & Visual Au
   });
 
   test('avoids horizontal overflow and provides >=44px mobile touch targets across viewports', async ({ page }) => {
-    await loginAs(page, 'e2e-admin@example.com', 'E2EAdminPassword!2026');
-    await page.getByRole('link', { name: /^admin$/i }).click();
+    await loginAs(page, 'e2e-admin@example.com', 'E2EAdminPassword!2026', /\/admin/);
     await expect(page.getByText('Symphony Glass Gala')).toBeVisible();
 
     for (const vp of VIEWPORTS) {
