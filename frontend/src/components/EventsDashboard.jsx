@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { fetchUpcomingEvents, searchEvents } from '../services/eventsApi.js';
 import { getStoredToken } from '../services/sessionStorage.js';
 import { INITIAL_EVENT_FILTERS, validateEventFilters } from '../utils/eventFilters.js';
+import BookingDialog from './BookingDialog.jsx';
 import EventCard from './EventCard.jsx';
 import EventFilterBar from './EventFilterBar.jsx';
 import Alert from './ui/Alert.jsx';
@@ -34,6 +35,8 @@ export default function EventsDashboard({ onUnauthorized }) {
   const [isSearching, setIsSearching] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [hasSearched, setHasSearched] = useState(false);
+  const [selectedEvent, setSelectedEvent] = useState(null);
+  const [bookingConfirmation, setBookingConfirmation] = useState('');
 
   const mountedRef = useRef(true);
   const requestIdRef = useRef(0);
@@ -120,6 +123,44 @@ export default function EventsDashboard({ onUnauthorized }) {
     executeQuery((token) => fetchUpcomingEvents(token));
   }, [executeQuery]);
 
+  const handleOpenBooking = useCallback((event) => {
+    setBookingConfirmation('');
+    setSelectedEvent(event);
+  }, []);
+
+  const handleCloseBooking = useCallback(() => {
+    setSelectedEvent(null);
+  }, []);
+
+  const handleBooked = useCallback((booking, bookedEvent) => {
+    setEvents((prev) =>
+      prev.map((item) =>
+        item.id === bookedEvent.id
+          ? { ...item, available_seats: Math.max(0, item.available_seats - booking.tickets) }
+          : item,
+      ),
+    );
+    const ticketUnit = booking.tickets === 1 ? 'ticket' : 'tickets';
+    const totalFormatted = `$${Number(booking.total_price).toFixed(2)}`;
+    setBookingConfirmation(
+      `Booking #${booking.id} confirmed for ${bookedEvent.name} (${booking.tickets} ${ticketUnit}, total ${totalFormatted}).`,
+    );
+    setSelectedEvent(null);
+  }, []);
+
+  const handleBookingConflict = useCallback(() => {
+    const token = getStoredToken();
+    fetchUpcomingEvents(token)
+      .then((data) => {
+        if (mountedRef.current && Array.isArray(data)) {
+          setEvents(data);
+        }
+      })
+      .catch(() => {
+        // Preserve the dialog's conflict error message if background refresh fails.
+      });
+  }, []);
+
   const busy = isLoading || isSearching;
 
   return (
@@ -146,6 +187,7 @@ export default function EventsDashboard({ onUnauthorized }) {
         />
       </section>
 
+      {bookingConfirmation && <Alert variant="success">{bookingConfirmation}</Alert>}
       {errorMessage && <Alert variant="error">{errorMessage}</Alert>}
 
       {busy ? (
@@ -172,9 +214,19 @@ export default function EventsDashboard({ onUnauthorized }) {
       ) : (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {events.map((event) => (
-            <EventCard key={event.id} event={event} />
+            <EventCard key={event.id} event={event} onBook={handleOpenBooking} />
           ))}
         </div>
+      )}
+
+      {selectedEvent && (
+        <BookingDialog
+          event={selectedEvent}
+          onClose={handleCloseBooking}
+          onBooked={handleBooked}
+          onConflict={handleBookingConflict}
+          onUnauthorized={onUnauthorized}
+        />
       )}
     </div>
   );

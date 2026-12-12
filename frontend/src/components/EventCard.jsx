@@ -23,8 +23,15 @@ function formatTicketPrice(price) {
   return `$${numeric.toFixed(2)}`;
 }
 
-const EventCard = memo(function EventCard({ event }) {
+function hasEventStarted(isoString) {
+  const parsed = Date.parse(isoString);
+  return !Number.isNaN(parsed) && parsed <= Date.now();
+}
+
+const EventCard = memo(function EventCard({ event, onBook }) {
   const isSoldOut = event.available_seats === 0;
+  const isStarted = hasEventStarted(event.date_time);
+  const isUnavailable = isSoldOut || isStarted;
   const { dateLabel, timeLabel } = formatEventDate(event.date_time);
   const seatUnit = event.available_seats === 1 ? 'seat' : 'seats';
 
@@ -62,31 +69,51 @@ const EventCard = memo(function EventCard({ event }) {
         </dl>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
-        <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-slate-400">Ticket Price</p>
-          <p className="text-lg font-bold text-slate-900">{formatTicketPrice(event.ticket_price)}</p>
+      <div className="mt-5 space-y-4 border-t border-slate-100 pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="text-xs font-medium uppercase tracking-wide text-slate-400">Ticket Price</p>
+            <p className="text-lg font-bold text-slate-900">{formatTicketPrice(event.ticket_price)}</p>
+          </div>
+
+          <div className="text-right">
+            {isSoldOut ? (
+              <div className="flex flex-col items-end gap-1">
+                <span className="inline-flex items-center rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-semibold text-rose-800">
+                  Sold out
+                </span>
+                <span className="text-xs font-medium text-slate-500">0 seats available</span>
+              </div>
+            ) : isStarted ? (
+              <div className="flex flex-col items-end gap-1">
+                <span className="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
+                  Started
+                </span>
+                <span className="text-xs font-medium text-slate-500">
+                  {event.available_seats} {seatUnit} available
+                </span>
+              </div>
+            ) : (
+              <div className="flex flex-col items-end gap-1">
+                <span className="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+                  Available
+                </span>
+                <span className="text-xs font-medium text-slate-600">
+                  {event.available_seats} {seatUnit} available
+                </span>
+              </div>
+            )}
+          </div>
         </div>
 
-        <div className="text-right">
-          {isSoldOut ? (
-            <div className="flex flex-col items-end gap-1">
-              <span className="inline-flex items-center rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-semibold text-rose-800">
-                Sold out
-              </span>
-              <span className="text-xs font-medium text-slate-500">0 seats available</span>
-            </div>
-          ) : (
-            <div className="flex flex-col items-end gap-1">
-              <span className="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
-                Available
-              </span>
-              <span className="text-xs font-medium text-slate-600">
-                {event.available_seats} {seatUnit} available
-              </span>
-            </div>
-          )}
-        </div>
+        <button
+          type="button"
+          disabled={isUnavailable}
+          onClick={() => onBook?.(event)}
+          className="w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 disabled:shadow-none"
+        >
+          Book ticket
+        </button>
       </div>
     </article>
   );
