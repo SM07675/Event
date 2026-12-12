@@ -58,3 +58,34 @@ export function searchEvents(token, filters, { signal } = {}) {
     signal,
   });
 }
+
+export function createEvent(token, payload) {
+  return apiRequest('/api/events', {
+    method: 'POST',
+    body: payload,
+    token,
+  });
+}
+
+export function updateEvent(token, eventId, payload) {
+  return apiRequest(`/api/events/${eventId}`, {
+    method: 'PUT',
+    body: payload,
+    token,
+  });
+}
+
+export function deleteEvent(token, eventId) {
+  return apiRequest(`/api/events/${eventId}`, {
+    method: 'DELETE',
+    token,
+  });
+}
+
+export function addEventSeats(token, eventId, seats) {
+  return apiRequest(`/api/events/${eventId}/add-seats`, {
+    method: 'POST',
+    body: { seats },
+    token,
+  });
+}

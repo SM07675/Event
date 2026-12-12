@@ -1,3 +1,4 @@
+import AdminDashboard from './AdminDashboard.jsx';
 import EventsDashboard from './EventsDashboard.jsx';
 import MyBookingsPage from './MyBookingsPage.jsx';
 import Alert from './ui/Alert.jsx';
@@ -11,7 +12,7 @@ export function BookingsWorkspace({ onNavigate, onUnauthorized }) {
   return <MyBookingsPage onNavigate={onNavigate} onUnauthorized={onUnauthorized} />;
 }
 
-export function AdminWorkspace({ user, onNavigate }) {
+export function AdminWorkspace({ user, onNavigate, onUnauthorized }) {
   if (user.role !== 'admin') {
     return (
       <section className="mx-auto max-w-xl rounded-2xl border border-rose-200 bg-white p-6 shadow-sm sm:p-8">
@@ -31,22 +32,5 @@ export function AdminWorkspace({ user, onNavigate }) {
     );
   }
 
-  return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5">
-        <div>
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Admin Console</h2>
-          <p className="mt-1 text-sm text-slate-600">
-            Manage events, pricing, schedules, and seat capacity for {user.email}.
-          </p>
-        </div>
-        <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">
-          Administrator
-        </span>
-      </div>
-      <p className="mt-5 text-sm text-slate-600">
-        Event creation, updates, deletion, and seat management controls will appear here.
-      </p>
-    </section>
-  );
+  return <AdminDashboard user={user} onUnauthorized={onUnauthorized} />;
 }

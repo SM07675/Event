@@ -145,7 +145,7 @@ export default function App() {
     }
 
     if (currentPath === '/admin') {
-      return <AdminWorkspace user={user} onNavigate={navigate} />;
+      return <AdminWorkspace user={user} onNavigate={navigate} onUnauthorized={handleLogout} />;
     }
 
     return <EventsWorkspace onUnauthorized={handleLogout} />;
