@@ -21,6 +21,15 @@ export function validateTicketQuantity(rawValue, availableSeats) {
   return { error: '', quantity };
 }
 
+export function formatTicketPrice(price, { includeSymbol = true } = {}) {
+  const numeric = Number(price);
+  if (Number.isNaN(numeric)) {
+    return includeSymbol ? `$${price}` : String(price);
+  }
+  const formatted = numeric.toFixed(2);
+  return includeSymbol ? `$${formatted}` : formatted;
+}
+
 export function formatEstimatedTotal(unitPrice, rawValue) {
   const trimmed = String(rawValue ?? '').trim();
   const unitCents = Math.round(Number(unitPrice) * 100);

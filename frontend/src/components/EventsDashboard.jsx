@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { fetchUpcomingEvents, searchEvents } from '../services/eventsApi.js';
 import { getStoredToken } from '../services/sessionStorage.js';
+import { formatTicketPrice } from '../utils/bookingValidation.js';
 import { INITIAL_EVENT_FILTERS, validateEventFilters } from '../utils/eventFilters.js';
 import BookingDialog from './BookingDialog.jsx';
 import EventCard from './EventCard.jsx';
@@ -35,8 +36,10 @@ export default function EventsDashboard({ onUnauthorized }) {
   const [isSearching, setIsSearching] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [hasSearched, setHasSearched] = useState(false);
-  const [selectedEvent, setSelectedEvent] = useState(null);
+  const [selectedEventId, setSelectedEventId] = useState(null);
   const [bookingConfirmation, setBookingConfirmation] = useState('');
+
+  const selectedEvent = events.find((item) => item.id === selectedEventId) ?? null;
 
   const mountedRef = useRef(true);
   const requestIdRef = useRef(0);
@@ -125,11 +128,11 @@ export default function EventsDashboard({ onUnauthorized }) {
 
   const handleOpenBooking = useCallback((event) => {
     setBookingConfirmation('');
-    setSelectedEvent(event);
+    setSelectedEventId(event.id);
   }, []);
 
   const handleCloseBooking = useCallback(() => {
-    setSelectedEvent(null);
+    setSelectedEventId(null);
   }, []);
 
   const handleBooked = useCallback((booking, bookedEvent) => {
@@ -141,11 +144,11 @@ export default function EventsDashboard({ onUnauthorized }) {
       ),
     );
     const ticketUnit = booking.tickets === 1 ? 'ticket' : 'tickets';
-    const totalFormatted = `$${Number(booking.total_price).toFixed(2)}`;
+    const totalFormatted = formatTicketPrice(booking.total_price);
     setBookingConfirmation(
       `Booking #${booking.id} confirmed for ${bookedEvent.name} (${booking.tickets} ${ticketUnit}, total ${totalFormatted}).`,
     );
-    setSelectedEvent(null);
+    setSelectedEventId(null);
   }, []);
 
   const handleBookingConflict = useCallback(() => {

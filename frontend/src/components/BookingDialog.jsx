@@ -1,9 +1,9 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { bookEventTickets } from '../services/bookingsApi.js';
 import { getStoredToken } from '../services/sessionStorage.js';
-import { formatEstimatedTotal, validateTicketQuantity } from '../utils/bookingValidation.js';
+import { formatEstimatedTotal, formatTicketPrice, validateTicketQuantity } from '../utils/bookingValidation.js';
 import Alert from './ui/Alert.jsx';
-import FormField, { inputClassName } from './ui/FormField.jsx';
+import QuantitySelector from './ui/QuantitySelector.jsx';
 
 export default function BookingDialog({ event, onClose, onBooked, onConflict, onUnauthorized }) {
   const titleId = useId();
@@ -14,26 +14,46 @@ export default function BookingDialog({ event, onClose, onBooked, onConflict, on
   const [errorMessage, setErrorMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const submittingRef = useRef(false);
+  const quantityInputRef = useRef(null);
 
   useEffect(() => {
+    const previousFocus = document.activeElement;
+    quantityInputRef.current?.focus();
+
     const handleKeyDown = (keyEvent) => {
       if (keyEvent.key === 'Escape' && !submittingRef.current) {
         onClose();
       }
     };
     document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      if (previousFocus && typeof previousFocus.focus === 'function' && previousFocus.isConnected) {
+        previousFocus.focus();
+      }
+    };
   }, [onClose]);
 
-  const parsedNumeric = /^\d+$/.test(quantityInput.trim()) ? Number.parseInt(quantityInput.trim(), 10) : 1;
-  const unitPriceFormatted = Number(event.ticket_price).toFixed(2);
+  const parsedNumeric = /^\d+$/.test(quantityInput.trim()) ? Number.parseInt(quantityInput.trim(), 10) : 0;
+  const unitPriceFormatted = formatTicketPrice(event.ticket_price, { includeSymbol: false });
   const estimatedTotal = formatEstimatedTotal(event.ticket_price, quantityInput);
 
-  const adjustQuantity = (delta) => {
-    const next = Math.min(event.available_seats, Math.max(1, parsedNumeric + delta));
-    setQuantityInput(String(next));
+  const handleQuantityChange = (nextValue) => {
+    setQuantityInput(nextValue);
     if (errorMessage) {
       setErrorMessage('');
+    }
+  };
+
+  const adjustQuantity = (delta) => {
+    const maxAllowed = Math.max(1, event.available_seats);
+    const next = Math.min(maxAllowed, Math.max(1, parsedNumeric + delta));
+    handleQuantityChange(String(next));
+  };
+
+  const handleBackdropClick = (clickEvent) => {
+    if (clickEvent.target === clickEvent.currentTarget && !submittingRef.current) {
+      onClose();
     }
   };
 
@@ -72,7 +92,10 @@ export default function BookingDialog({ event, onClose, onBooked, onConflict, on
   };
 
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+    <div
+      onClick={handleBackdropClick}
+      className="fixed inset-0 z-40 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm transition-opacity"
+    >
       <div
         role="dialog"
         aria-modal="true"
@@ -109,43 +132,19 @@ export default function BookingDialog({ event, onClose, onBooked, onConflict, on
         )}
 
         <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-5">
-          <FormField label="Ticket quantity" htmlFor={quantityId}>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => adjustQuantity(-1)}
-                disabled={isSubmitting || parsedNumeric <= 1}
-                aria-label="Decrease count"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                -
-              </button>
-              <input
-                id={quantityId}
-                name="tickets"
-                type="number"
-                value={quantityInput}
-                onChange={(e) => {
-                  setQuantityInput(e.target.value);
-                  if (errorMessage) {
-                    setErrorMessage('');
-                  }
-                }}
-                aria-invalid={errorMessage ? 'true' : undefined}
-                aria-describedby={errorMessage ? quantityErrorId : undefined}
-                className={`${inputClassName(Boolean(errorMessage))} text-center font-semibold`}
-              />
-              <button
-                type="button"
-                onClick={() => adjustQuantity(1)}
-                disabled={isSubmitting || parsedNumeric >= event.available_seats}
-                aria-label="Increase count"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                +
-              </button>
-            </div>
-          </FormField>
+          <QuantitySelector
+            id={quantityId}
+            label="Ticket quantity"
+            value={quantityInput}
+            numericValue={parsedNumeric}
+            max={event.available_seats}
+            disabled={isSubmitting}
+            hasError={Boolean(errorMessage)}
+            errorId={quantityErrorId}
+            inputRef={quantityInputRef}
+            onChange={handleQuantityChange}
+            onAdjust={adjustQuantity}
+          />
 
           <div className="rounded-xl border border-slate-200/90 bg-slate-50 p-4">
             <div className="flex items-center justify-between text-sm text-slate-600">
