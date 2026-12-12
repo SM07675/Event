@@ -155,7 +155,7 @@ describe('Phase 20 RED: My Bookings history and cancellation interface', () => {
     const first = within(cards[0]);
     expect(first.getByRole('heading', { name: /Midnight Jazz Gala/i })).toBeInTheDocument();
     expect(first.getByText(/City Arena/)).toBeInTheDocument();
-    expect(first.getByText(/May.*2027/)).toBeInTheDocument();
+    expect(first.getByText(/May 15, 2027/)).toBeInTheDocument();
     expect(first.getByText(/19:30/)).toBeInTheDocument();
     expect(first.getByText(/#101/)).toBeInTheDocument();
     expect(first.getByText(/2 tickets/i)).toBeInTheDocument();

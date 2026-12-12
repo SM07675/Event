@@ -141,7 +141,7 @@ export default function App() {
     }
 
     if (currentPath === '/bookings') {
-      return <BookingsWorkspace />;
+      return <BookingsWorkspace onNavigate={navigate} onUnauthorized={handleLogout} />;
     }
 
     if (currentPath === '/admin') {
