@@ -89,6 +89,29 @@ class EventResponse(EventFields):
     id: int
 
 
+class BookingRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    tickets: int = Field(strict=True, ge=1, le=2**63 - 1)
+
+
+class BookingResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    user_id: int
+    event_id: int
+    tickets: int
+    total_price: Decimal
+    booked_at: datetime
+    status: Literal["confirmed", "cancelled"]
+
+    @field_validator("booked_at")
+    @classmethod
+    def restore_utc(cls, value: datetime) -> datetime:
+        return value.replace(tzinfo=timezone.utc)
+
+
 class EventSearchFilters(BaseModel):
     """Optional filters for upcoming events, with inclusive range bounds."""
 
