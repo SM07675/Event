@@ -1,0 +1,6 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="9.21369">
+<testsuite name="eventhub.e2e.spec.js" timestamp="2026-12-12T05:42:29.811Z" hostname="" tests="1" failures="0" skipped="0" time="4.167" errors="0">
+<testcase name="Phase 22 E2E: real-browser EventHub with live FastAPI + isolated SQLite › admin creates/adds seats/deletes and user registers, searches, books, cancels, and sees persistence across reload" classname="eventhub.e2e.spec.js" time="4.167">
+</testcase>
+</testsuite>
+</testsuites>

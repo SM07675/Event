@@ -1,4 +1,5 @@
-import { useId, useRef, useState } from 'react';
+import { useId, useRef } from 'react';
+import { useDialogAction } from '../hooks/useDialogAction.js';
 import { cancelBooking } from '../services/bookingsApi.js';
 import { getStoredToken } from '../services/sessionStorage.js';
 import { formatTicketPrice } from '../utils/bookingValidation.js';
@@ -7,34 +8,18 @@ import ModalDialog from './ui/ModalDialog.jsx';
 
 export default function CancelBookingDialog({ booking, onClose, onCancelled, onUnauthorized }) {
   const titleId = useId();
-  const [errorMessage, setErrorMessage] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const submittingRef = useRef(false);
   const keepButtonRef = useRef(null);
 
-  const handleConfirm = async () => {
-    if (submittingRef.current) {
-      return;
-    }
+  const { errorMessage, isSubmitting, runAction } = useDialogAction({
+    defaultErrorMessage: 'Unable to cancel this booking. Please try again.',
+    onUnauthorized,
+  });
 
-    submittingRef.current = true;
-    setIsSubmitting(true);
-    setErrorMessage('');
-
-    try {
+  const handleConfirm = () =>
+    runAction(async () => {
       const updated = await cancelBooking(getStoredToken(), booking.id);
       onCancelled(updated);
-    } catch (apiError) {
-      if (apiError?.status === 401) {
-        onUnauthorized?.();
-        return;
-      }
-      setErrorMessage(apiError?.message || 'Unable to cancel this booking. Please try again.');
-    } finally {
-      submittingRef.current = false;
-      setIsSubmitting(false);
-    }
-  };
+    });
 
   const ticketUnit = booking.tickets === 1 ? 'ticket' : 'tickets';
 

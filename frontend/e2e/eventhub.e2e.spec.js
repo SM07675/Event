@@ -1,10 +1,19 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('Phase 22 RED: real-browser EventHub E2E with live FastAPI + isolated SQLite', () => {
-  test('admin creates/updates/adds seats and user registers, searches, books, cancels, and sees persistence across reload', async ({
+async function fillEventForm(dialog, { code, name, venue, category, dateTime, price, seats }) {
+  await dialog.getByLabel(/event code/i).fill(code);
+  await dialog.getByLabel(/event name/i).fill(name);
+  await dialog.getByLabel(/venue/i).fill(venue);
+  await dialog.getByLabel(/category/i).fill(category);
+  await dialog.getByLabel(/date and time/i).fill(dateTime);
+  await dialog.getByLabel(/ticket price/i).fill(price);
+  await dialog.getByLabel(/available seats/i).fill(seats);
+}
+
+test.describe('Phase 22 E2E: real-browser EventHub with live FastAPI + isolated SQLite', () => {
+  test('admin creates/adds seats/deletes and user registers, searches, books, cancels, and sees persistence across reload', async ({
     page,
   }) => {
-    // 1. Admin logs in against live FastAPI backend
     await page.goto('/login');
     await page.getByLabel(/email address/i).fill('e2e-admin@example.com');
     await page.getByLabel(/^password$/i).fill('E2EAdminPassword!2026');
@@ -14,34 +23,34 @@ test.describe('Phase 22 RED: real-browser EventHub E2E with live FastAPI + isola
     await page.getByRole('link', { name: /^admin$/i }).click();
     await expect(page).toHaveURL(/\/admin/);
 
-    // 2. Admin creates two events: one for booking/cancellation, one unbooked to delete
     await page.getByRole('button', { name: /create event/i }).click();
-    let dialog = page.getByRole('dialog');
-    await dialog.getByLabel(/event code/i).fill('LIVE-E2E-1');
-    await dialog.getByLabel(/event name/i).fill('Live E2E Concert');
-    await dialog.getByLabel(/venue/i).fill('Symphony Hall');
-    await dialog.getByLabel(/category/i).fill('Music');
-    await dialog.getByLabel(/date and time/i).fill('2027-11-20T19:30');
-    await dialog.getByLabel(/ticket price/i).fill('45.00');
-    await dialog.getByLabel(/available seats/i).fill('10');
-    await dialog.getByRole('button', { name: /save event/i }).click();
+    await fillEventForm(page.getByRole('dialog'), {
+      code: 'LIVE-E2E-1',
+      name: 'Live E2E Concert',
+      venue: 'Symphony Hall',
+      category: 'Music',
+      dateTime: '2027-11-20T19:30',
+      price: '45.00',
+      seats: '10',
+    });
+    await page.getByRole('dialog').getByRole('button', { name: /save event/i }).click();
     await expect(page.getByText('Live E2E Concert')).toBeVisible();
 
     await page.getByRole('button', { name: /create event/i }).click();
-    dialog = page.getByRole('dialog');
-    await dialog.getByLabel(/event code/i).fill('LIVE-E2E-DEL');
-    await dialog.getByLabel(/event name/i).fill('Removable Workshop');
-    await dialog.getByLabel(/venue/i).fill('Studio 2');
-    await dialog.getByLabel(/category/i).fill('Workshop');
-    await dialog.getByLabel(/date and time/i).fill('2027-12-01T14:00');
-    await dialog.getByLabel(/ticket price/i).fill('20.00');
-    await dialog.getByLabel(/available seats/i).fill('5');
-    await dialog.getByRole('button', { name: /save event/i }).click();
+    await fillEventForm(page.getByRole('dialog'), {
+      code: 'LIVE-E2E-DEL',
+      name: 'Removable Workshop',
+      venue: 'Studio 2',
+      category: 'Workshop',
+      dateTime: '2027-12-01T14:00',
+      price: '20.00',
+      seats: '5',
+    });
+    await page.getByRole('dialog').getByRole('button', { name: /save event/i }).click();
     await expect(page.getByText('Removable Workshop')).toBeVisible();
 
-    // Admin adds 5 seats to Live E2E Concert (10 -> 15) and deletes Removable Workshop
     await page.getByRole('button', { name: /add seats to live e2e concert/i }).click();
-    dialog = page.getByRole('dialog');
+    let dialog = page.getByRole('dialog');
     await dialog.getByLabel(/additional seats/i).fill('5');
     await dialog.getByRole('button', { name: /add seats/i }).click();
     await expect(page.getByRole('status')).toContainText('Added 5 seats');
@@ -50,12 +59,10 @@ test.describe('Phase 22 RED: real-browser EventHub E2E with live FastAPI + isola
     await page.getByRole('dialog').getByRole('button', { name: /delete event/i }).click();
     await expect(page.getByText('Removable Workshop')).toHaveCount(0);
 
-    // Reload browser to prove real SQLite persistence
     await page.reload();
     await expect(page.getByText('Live E2E Concert')).toBeVisible();
     await page.getByRole('button', { name: /log out/i }).click();
 
-    // 3. Regular user registers, logs in, searches, books 3 tickets, reloads, then cancels
     await page.getByRole('link', { name: /create account/i }).click();
     await page.getByLabel(/email address/i).fill('e2e-buyer@example.com');
     await page.getByLabel(/^password$/i).fill('BuyerPassword!2026');
@@ -91,7 +98,6 @@ test.describe('Phase 22 RED: real-browser EventHub E2E with live FastAPI + isola
     await page.getByRole('link', { name: /^events$/i }).click();
     await expect(page.getByText(/15 seats available/i)).toBeVisible();
 
-    // 4. Admin logs back in and attempts deleting booked event -> expects clean 409 error dialog without crash
     await page.getByRole('button', { name: /log out/i }).click();
     await page.getByLabel(/email address/i).fill('e2e-admin@example.com');
     await page.getByLabel(/^password$/i).fill('E2EAdminPassword!2026');

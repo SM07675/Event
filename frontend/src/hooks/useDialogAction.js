@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 
-export function useDialogAction({ defaultErrorMessage, onUnauthorized }) {
+export function useDialogAction({ defaultErrorMessage, onUnauthorized, onError }) {
   const [errorMessage, setErrorMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const submittingRef = useRef(false);
@@ -27,6 +27,7 @@ export function useDialogAction({ defaultErrorMessage, onUnauthorized }) {
           onUnauthorized?.();
           return { ok: false, blocked: false, unauthorized: true };
         }
+        onError?.(apiError);
         setErrorMessage(apiError?.message || defaultErrorMessage);
         return { ok: false, blocked: false };
       } finally {
@@ -34,7 +35,7 @@ export function useDialogAction({ defaultErrorMessage, onUnauthorized }) {
         setIsSubmitting(false);
       }
     },
-    [defaultErrorMessage, onUnauthorized],
+    [defaultErrorMessage, onError, onUnauthorized],
   );
 
   return {
