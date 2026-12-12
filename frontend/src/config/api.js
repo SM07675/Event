@@ -35,7 +35,7 @@ function extractErrorMessage(payload, status) {
   return 'Request could not be completed. Please try again.';
 }
 
-export async function apiRequest(path, { method = 'GET', body, token } = {}) {
+export async function apiRequest(path, { method = 'GET', body, token, signal } = {}) {
   const headers = {};
   if (body !== undefined) {
     headers['Content-Type'] = 'application/json';
@@ -50,8 +50,12 @@ export async function apiRequest(path, { method = 'GET', body, token } = {}) {
       method,
       headers,
       body: body !== undefined ? JSON.stringify(body) : undefined,
+      ...(signal ? { signal } : {}),
     });
-  } catch {
+  } catch (error) {
+    if (error?.name === 'AbortError') {
+      throw error;
+    }
     throw new ApiError('Unable to connect to the server. Please try again.');
   }
 

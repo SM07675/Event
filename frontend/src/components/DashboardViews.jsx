@@ -1,25 +1,9 @@
+import EventsDashboard from './EventsDashboard.jsx';
 import Alert from './ui/Alert.jsx';
 import AppLink from './ui/AppLink.jsx';
 
-export function EventsWorkspace() {
-  return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5">
-        <div>
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Upcoming Events</h2>
-          <p className="mt-1 text-sm text-slate-600">
-            Browse upcoming live events and reserve available seats.
-          </p>
-        </div>
-        <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-          Authenticated Session
-        </span>
-      </div>
-      <p className="mt-5 text-sm text-slate-600">
-        Event browsing, search filters, and ticket booking controls are ready to connect in the next phase.
-      </p>
-    </section>
-  );
+export function EventsWorkspace({ onUnauthorized }) {
+  return <EventsDashboard onUnauthorized={onUnauthorized} />;
 }
 
 export function BookingsWorkspace() {

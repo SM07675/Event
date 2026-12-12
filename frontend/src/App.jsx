@@ -109,12 +109,12 @@ export default function App() {
     navigate('/events');
   };
 
-  const handleLogout = () => {
+  const handleLogout = useCallback(() => {
     clearStoredToken();
     setUser(null);
     setAuthStatus('unauthenticated');
     navigate('/login');
-  };
+  }, [navigate]);
 
   const renderContent = () => {
     if (authStatus === 'checking') {
@@ -148,7 +148,7 @@ export default function App() {
       return <AdminWorkspace user={user} onNavigate={navigate} />;
     }
 
-    return <EventsWorkspace />;
+    return <EventsWorkspace onUnauthorized={handleLogout} />;
   };
 
   return (
