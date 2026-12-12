@@ -1,10 +1,10 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { fetchUpcomingEvents, searchEvents } from '../services/eventsApi.js';
 import { getStoredToken } from '../services/sessionStorage.js';
 import { INITIAL_EVENT_FILTERS, validateEventFilters } from '../utils/eventFilters.js';
 import EventCard from './EventCard.jsx';
+import EventFilterBar from './EventFilterBar.jsx';
 import Alert from './ui/Alert.jsx';
-import FormField, { inputClassName } from './ui/FormField.jsx';
 
 function EventSkeletonGrid() {
   return (
@@ -28,7 +28,6 @@ function EventSkeletonGrid() {
 }
 
 export default function EventsDashboard({ onUnauthorized }) {
-  const baseId = useId();
   const [filters, setFilters] = useState(INITIAL_EVENT_FILTERS);
   const [events, setEvents] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -36,122 +35,90 @@ export default function EventsDashboard({ onUnauthorized }) {
   const [errorMessage, setErrorMessage] = useState('');
   const [hasSearched, setHasSearched] = useState(false);
 
+  const mountedRef = useRef(true);
   const requestIdRef = useRef(0);
   const abortControllerRef = useRef(null);
+  const filtersRef = useRef(filters);
+  filtersRef.current = filters;
 
-  const loadAllEvents = async () => {
-    const requestId = ++requestIdRef.current;
-    abortControllerRef.current?.abort();
-    abortControllerRef.current = null;
-
-    setIsLoading(true);
-    setErrorMessage('');
-    const token = getStoredToken();
-
-    try {
-      const data = await fetchUpcomingEvents(token);
-      if (requestId === requestIdRef.current) {
-        setEvents(Array.isArray(data) ? data : []);
+  const executeQuery = useCallback(
+    async (runFetch, { searching = false, fallbackError = 'Unable to load upcoming events.', signal = null } = {}) => {
+      const requestId = ++requestIdRef.current;
+      setErrorMessage('');
+      if (searching) {
+        setIsSearching(true);
+      } else {
+        setIsLoading(true);
       }
-    } catch (error) {
-      if (error?.name === 'AbortError' || requestId !== requestIdRef.current) {
-        return;
-      }
-      if (error?.status === 401) {
-        onUnauthorized?.();
-        return;
-      }
-      setErrorMessage(error?.message || 'Unable to load upcoming events.');
-    } finally {
-      if (requestId === requestIdRef.current) {
-        setIsLoading(false);
-        setIsSearching(false);
-      }
-    }
-  };
 
-  useEffect(() => {
-    let active = true;
-    const requestId = ++requestIdRef.current;
-    const token = getStoredToken();
-
-    setIsLoading(true);
-    setErrorMessage('');
-
-    fetchUpcomingEvents(token)
-      .then((data) => {
-        if (active && requestId === requestIdRef.current) {
+      try {
+        const data = await runFetch(getStoredToken());
+        if (mountedRef.current && requestId === requestIdRef.current) {
           setEvents(Array.isArray(data) ? data : []);
-          setIsLoading(false);
         }
-      })
-      .catch((error) => {
-        if (!active || requestId !== requestIdRef.current) {
+      } catch (error) {
+        if (!mountedRef.current || error?.name === 'AbortError' || requestId !== requestIdRef.current) {
           return;
         }
         if (error?.status === 401) {
           onUnauthorized?.();
           return;
         }
-        setErrorMessage(error?.message || 'Unable to load upcoming events.');
-        setIsLoading(false);
-      });
+        setErrorMessage(error?.message || fallbackError);
+      } finally {
+        if (mountedRef.current && requestId === requestIdRef.current && !signal?.aborted) {
+          setIsLoading(false);
+          setIsSearching(false);
+        }
+      }
+    },
+    [onUnauthorized],
+  );
+
+  useEffect(() => {
+    mountedRef.current = true;
+    executeQuery((token) => fetchUpcomingEvents(token));
 
     return () => {
-      active = false;
+      mountedRef.current = false;
       abortControllerRef.current?.abort();
     };
-  }, [onUnauthorized]);
+  }, [executeQuery]);
 
-  const updateFilter = (field) => (event) => {
-    const { value } = event.target;
+  const handleFilterChange = useCallback((field, value) => {
     setFilters((prev) => ({ ...prev, [field]: value }));
-  };
+  }, []);
 
-  const handleSearch = async (event) => {
-    event.preventDefault();
-    const validationError = validateEventFilters(filters);
-    if (validationError) {
-      setErrorMessage(validationError);
-      return;
-    }
+  const handleSearch = useCallback(
+    (event) => {
+      event.preventDefault();
+      const activeFilters = filtersRef.current;
+      const validationError = validateEventFilters(activeFilters);
+      if (validationError) {
+        setErrorMessage(validationError);
+        return;
+      }
 
-    const requestId = ++requestIdRef.current;
+      abortControllerRef.current?.abort();
+      const controller = new AbortController();
+      abortControllerRef.current = controller;
+      setHasSearched(true);
+
+      executeQuery(
+        (token) => searchEvents(token, activeFilters, { signal: controller.signal }),
+        { searching: true, fallbackError: 'Unable to search events.', signal: controller.signal },
+      );
+    },
+    [executeQuery],
+  );
+
+  const handleClearFilters = useCallback(() => {
     abortControllerRef.current?.abort();
-    const controller = new AbortController();
-    abortControllerRef.current = controller;
-
-    setIsSearching(true);
-    setErrorMessage('');
-    setHasSearched(true);
-
-    try {
-      const data = await searchEvents(getStoredToken(), filters, { signal: controller.signal });
-      if (requestId === requestIdRef.current) {
-        setEvents(Array.isArray(data) ? data : []);
-      }
-    } catch (error) {
-      if (error?.name === 'AbortError' || requestId !== requestIdRef.current) {
-        return;
-      }
-      if (error?.status === 401) {
-        onUnauthorized?.();
-        return;
-      }
-      setErrorMessage(error?.message || 'Unable to search events.');
-    } finally {
-      if (requestId === requestIdRef.current) {
-        setIsSearching(false);
-      }
-    }
-  };
-
-  const handleClearFilters = () => {
+    abortControllerRef.current = null;
     setFilters(INITIAL_EVENT_FILTERS);
     setHasSearched(false);
-    setErrorMessage('');
-    loadAllEvents();
-  };
+    executeQuery((token) => fetchUpcomingEvents(token));
+  }, [executeQuery]);
 
   const busy = isLoading || isSearching;
 
@@ -170,119 +137,13 @@ export default function EventsDashboard({ onUnauthorized }) {
           </span>
         </div>
 
-        <form onSubmit={handleSearch} noValidate className="mt-6 space-y-5">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <FormField label="Event name" htmlFor={`${baseId}-name`}>
-              <input
-                id={`${baseId}-name`}
-                name="name"
-                type="text"
-                value={filters.name}
-                onChange={updateFilter('name')}
-                placeholder="Search by event name"
-                className={inputClassName(false)}
-              />
-            </FormField>
-
-            <FormField label="Venue" htmlFor={`${baseId}-venue`}>
-              <input
-                id={`${baseId}-venue`}
-                name="venue"
-                type="text"
-                value={filters.venue}
-                onChange={updateFilter('venue')}
-                placeholder="e.g. City Arena"
-                className={inputClassName(false)}
-              />
-            </FormField>
-
-            <FormField label="Category" htmlFor={`${baseId}-category`}>
-              <input
-                id={`${baseId}-category`}
-                name="category"
-                type="text"
-                value={filters.category}
-                onChange={updateFilter('category')}
-                placeholder="e.g. Music, Technology"
-                className={inputClassName(false)}
-              />
-            </FormField>
-
-            <div className="grid grid-cols-2 gap-3">
-              <FormField label="Min price" htmlFor={`${baseId}-min-price`}>
-                <input
-                  id={`${baseId}-min-price`}
-                  name="min_price"
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  value={filters.minPrice}
-                  onChange={updateFilter('minPrice')}
-                  placeholder="0.00"
-                  className={inputClassName(false)}
-                />
-              </FormField>
-
-              <FormField label="Max price" htmlFor={`${baseId}-max-price`}>
-                <input
-                  id={`${baseId}-max-price`}
-                  name="max_price"
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  value={filters.maxPrice}
-                  onChange={updateFilter('maxPrice')}
-                  placeholder="500.00"
-                  className={inputClassName(false)}
-                />
-              </FormField>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="grid w-full grid-cols-1 gap-4 sm:w-auto sm:grid-cols-2">
-              <FormField label="Start date" htmlFor={`${baseId}-start-date`}>
-                <input
-                  id={`${baseId}-start-date`}
-                  name="start_date"
-                  type="date"
-                  value={filters.startDate}
-                  onChange={updateFilter('startDate')}
-                  className={inputClassName(false)}
-                />
-              </FormField>
-
-              <FormField label="End date" htmlFor={`${baseId}-end-date`}>
-                <input
-                  id={`${baseId}-end-date`}
-                  name="end_date"
-                  type="date"
-                  value={filters.endDate}
-                  onChange={updateFilter('endDate')}
-                  className={inputClassName(false)}
-                />
-              </FormField>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={handleClearFilters}
-                className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-              >
-                Clear filters
-              </button>
-              <button
-                type="submit"
-                disabled={isSearching}
-                aria-busy={isSearching}
-                className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {isSearching ? 'Searching...' : 'Apply filters'}
-              </button>
-            </div>
-          </div>
-        </form>
+        <EventFilterBar
+          filters={filters}
+          isSearching={isSearching}
+          onFilterChange={handleFilterChange}
+          onSubmit={handleSearch}
+          onClear={handleClearFilters}
+        />
       </section>
 
       {errorMessage && <Alert variant="error">{errorMessage}</Alert>}
