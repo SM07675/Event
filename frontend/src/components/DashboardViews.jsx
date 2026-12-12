@@ -1,3 +1,6 @@
+import Alert from './ui/Alert.jsx';
+import AppLink from './ui/AppLink.jsx';
+
 export function EventsWorkspace() {
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
@@ -37,20 +40,17 @@ export function AdminWorkspace({ user, onNavigate }) {
   if (user.role !== 'admin') {
     return (
       <section className="mx-auto max-w-xl rounded-2xl border border-rose-200 bg-white p-6 shadow-sm sm:p-8">
-        <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800">
+        <Alert variant="error">
           Insufficient permissions. You are not authorized to access administrator controls.
-        </div>
+        </Alert>
         <div className="mt-5">
-          <a
+          <AppLink
             href="/events"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/events');
-            }}
-            className="inline-flex rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700"
+            onNavigate={onNavigate}
+            className="inline-flex rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
           >
             Return to events
-          </a>
+          </AppLink>
         </div>
       </section>
     );

@@ -7,12 +7,22 @@ import { clearStoredToken, getStoredToken, storeToken } from './services/session
 
 const AUTH_PATHS = new Set(['/login', '/register']);
 const PROTECTED_PATHS = new Set(['/events', '/bookings', '/admin']);
+const VALID_ROLES = new Set(['user', 'admin']);
 
 function normalizePath(pathname) {
   if (!pathname || pathname === '/') {
     return '/';
   }
   return pathname.replace(/\/+$/, '') || '/';
+}
+
+function isVerifiedUser(candidate) {
+  return Boolean(
+    candidate &&
+      typeof candidate.id === 'number' &&
+      typeof candidate.email === 'string' &&
+      VALID_ROLES.has(candidate.role),
+  );
 }
 
 export default function App() {
@@ -46,10 +56,14 @@ export default function App() {
     let cancelled = false;
     fetchCurrentUser(token)
       .then((verifiedUser) => {
-        if (!cancelled) {
-          setUser(verifiedUser);
-          setAuthStatus('authenticated');
+        if (cancelled) {
+          return;
         }
+        if (!isVerifiedUser(verifiedUser)) {
+          throw new Error('Invalid user identity');
+        }
+        setUser(verifiedUser);
+        setAuthStatus('authenticated');
       })
       .catch(() => {
         if (!cancelled) {
@@ -86,6 +100,9 @@ export default function App() {
 
   const handleLogin = async ({ email, password }) => {
     const session = await loginUser({ email, password });
+    if (!session?.access_token || !isVerifiedUser(session)) {
+      throw new Error('Authentication response was incomplete. Please try again.');
+    }
     storeToken(session.access_token);
     setUser({ id: session.id, email: session.email, role: session.role });
     setAuthStatus('authenticated');
@@ -102,7 +119,10 @@ export default function App() {
   const renderContent = () => {
     if (authStatus === 'checking') {
       return (
-        <div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+        <div
+          role="status"
+          className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm"
+        >
           <p className="text-sm font-medium text-slate-600">Verifying your session...</p>
         </div>
       );
