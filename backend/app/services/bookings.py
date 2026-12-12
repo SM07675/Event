@@ -8,7 +8,7 @@ from sqlalchemy import select, update
 from app.database import Database
 from app.event_constraints import TICKET_PRICE_PRECISION, TICKET_PRICE_SCALE
 from app.models import Booking, Event
-from app.schemas import BookingHistoryItem, BookingRequest, BookingResponse, EventResponse
+from app.schemas import BookingHistoryItem, BookingRequest, BookingResponse
 from app.services.events import EventNotFoundError
 
 
@@ -64,9 +64,15 @@ def list_user_bookings(database: Database, user_id: int) -> list[BookingHistoryI
     )
     with database.session() as session:
         return [
-            BookingHistoryItem(
-                **BookingResponse.model_validate(booking).model_dump(),
-                event=EventResponse.model_validate(event),
-            )
+            BookingHistoryItem.model_validate({
+                "id": booking.id,
+                "user_id": booking.user_id,
+                "event_id": booking.event_id,
+                "tickets": booking.tickets,
+                "total_price": booking.total_price,
+                "booked_at": booking.booked_at,
+                "status": booking.status,
+                "event": event,
+            })
             for booking, event in session.execute(statement)
         ]
