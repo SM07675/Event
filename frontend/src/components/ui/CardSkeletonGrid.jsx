@@ -4,7 +4,7 @@ export default function CardSkeletonGrid({ count = 3 }) {
       {Array.from({ length: count }, (_, index) => (
         <div
           key={index}
-          className="eh-glass-card h-60 animate-pulse rounded-2xl border border-white/80 p-5 shadow-sm ring-1 ring-slate-200/70"
+          className="surface h-60 animate-pulse p-5"
         >
           <div className="flex items-center justify-between">
             <div className="h-5 w-20 rounded-full bg-slate-200/80" />

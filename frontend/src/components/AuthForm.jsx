@@ -6,9 +6,8 @@ import FormField, { inputClassName } from './ui/FormField.jsx';
 
 const MODE_COPY = {
   login: {
-    badge: 'Welcome Back',
     heading: 'Sign in to EventHub',
-    subtitle: 'Sign in with your EventHub credentials to browse events and manage tickets.',
+    subtitle: 'Find events, book seats and manage your tickets.',
     submitLabel: 'Sign in',
     loadingLabel: 'Signing in...',
     autoComplete: 'current-password',
@@ -18,9 +17,8 @@ const MODE_COPY = {
     switchPath: '/register',
   },
   register: {
-    badge: 'New Attendee Account',
     heading: 'Create account',
-    subtitle: 'Register to discover upcoming events, reserve seats, and manage your bookings.',
+    subtitle: 'Create an attendee account to start booking tickets.',
     submitLabel: 'Create account',
     loadingLabel: 'Creating account...',
     autoComplete: 'new-password',
@@ -90,14 +88,14 @@ export default function AuthForm({ mode, onSubmit, onNavigate }) {
   };
 
   return (
-    <section className="mx-auto w-full max-w-md">
-      <div className="eh-glass-panel rounded-3xl border border-white/80 p-6 shadow-xl shadow-slate-900/5 ring-1 ring-slate-200/75 transition-shadow sm:p-8">
-        <div className="mb-6">
-          <span className="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
-            {copy.badge}
-          </span>
-          <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900">{copy.heading}</h2>
-          <p className="mt-1.5 text-sm text-slate-600">{copy.subtitle}</p>
+    <section className="auth-layout">
+      <div className="festival">
+        <p>Find your next<br /><span>live experience.</span></p>
+      </div>
+      <div className="mx-auto w-full max-w-sm">
+        <div className="mb-8">
+          <h2 className="text-3xl font-bold tracking-tight text-slate-900">{copy.heading}</h2>
+          <p className="mt-2 text-sm text-slate-600">{copy.subtitle}</p>
         </div>
 
         {apiError && (
@@ -150,7 +148,7 @@ export default function AuthForm({ mode, onSubmit, onNavigate }) {
                   clearFieldError('password');
                 }}
                 aria-invalid={fieldErrors.password ? 'true' : undefined}
-                aria-describedby={fieldErrors.password ? passwordErrorId : undefined}
+                aria-describedby={fieldErrors.password ? passwordErrorId : isRegister ? `${passwordId}-hint` : undefined}
                 placeholder={copy.passwordPlaceholder}
                 className={inputClassName(Boolean(fieldErrors.password), 'pr-20')}
               />

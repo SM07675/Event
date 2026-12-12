@@ -10,6 +10,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.database import Database
+from app.event_constraints import MAX_AVAILABLE_SEATS
 from app.models import Event
 from app.schemas import AddSeatsRequest, EventCreateRequest, EventResponse, EventSearchFilters
 
@@ -20,6 +21,10 @@ class DuplicateEventCodeError(Exception):
 
 class EventNotFoundError(Exception):
     """No event exists with the requested ID."""
+
+
+class SeatLimitError(Exception):
+    """Adding the requested seats would exceed SQLite integer capacity."""
 
 
 class EventHasBookingsError(Exception):
@@ -61,13 +66,15 @@ def add_event_seats(database: Database, event_id: int, request: AddSeatsRequest)
     """Atomically increase an event's available seats in a single transactional update."""
     statement = (
         update(Event)
-        .where(Event.id == event_id)
+        .where(Event.id == event_id, Event.available_seats <= MAX_AVAILABLE_SEATS - request.seats)
         .values(available_seats=Event.available_seats + request.seats)
         .returning(Event)
     )
     with database.session() as session:
         event = session.scalars(statement).one_or_none()
         if event is None:
+            if session.get(Event, event_id) is not None:
+                raise SeatLimitError
             raise EventNotFoundError
         return EventResponse.model_validate(event)
 
@@ -88,7 +95,7 @@ def delete_event(database: Database, event_id: int) -> None:
 def _upcoming_events_statement() -> Select[tuple[Event]]:
     # SQLite stores UTC without an offset. Compare against the same representation.
     cutoff = datetime.now(timezone.utc).replace(tzinfo=None)
-    return select(Event).where(Event.date_time > cutoff)
+    return select(Event).where(Event.date_time > cutoff).order_by(Event.date_time, Event.id)
 
 
 def _event_responses(database: Database, statement: Select[tuple[Event]]) -> list[EventResponse]:

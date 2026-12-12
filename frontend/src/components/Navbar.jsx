@@ -19,21 +19,22 @@ export default function Navbar({ user, currentPath, onNavigate, onLogout }) {
     : [];
 
   return (
-    <header className="sticky top-0 z-20 border-b border-slate-200/75 bg-white/80 backdrop-blur-xl shadow-xs">
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4 sm:px-6">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-700 text-sm font-bold text-white shadow-sm shadow-indigo-500/20">
-            EH
-          </div>
-          <div>
-            <h1 className="text-xl font-bold tracking-tight text-slate-900">EventHub</h1>
-            <p className="text-xs text-slate-600">Live event ticketing &amp; seat management</p>
-          </div>
+    <header className="border-b border-slate-200 bg-white">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-8">
+        <div className="flex items-center gap-2.5">
+          <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36">
+            <rect width="36" height="36" rx="11" fill="#194cdb"/>
+            <g transform="rotate(-14 18 18)">
+              <path fill="white" d="M6 10h24v5a3 3 0 0 0 0 6v5H6v-5a3 3 0 0 0 0-6z"/>
+              <path stroke="#194cdb" strokeWidth="2" strokeDasharray="3 2" d="M22 10v16"/>
+            </g>
+          </svg>
+          <h1 className="text-2xl font-bold tracking-[-.055em]">EventHub</h1>
+          <p className="sr-only">Live event ticketing &amp; seat management</p>
         </div>
-
-        <nav aria-label="Primary navigation" className="flex flex-wrap items-center gap-2 sm:gap-3">
-          {user ? (
-            <>
+        {user && (
+          <>
+            <nav aria-label="Primary navigation" className="order-last flex w-full gap-1 sm:order-none sm:w-auto">
               {visibleItems.map((item) => (
                 <AppLink
                   key={item.href}
@@ -45,11 +46,12 @@ export default function Navbar({ user, currentPath, onNavigate, onLogout }) {
                   {item.label}
                 </AppLink>
               ))}
-              <div className="hidden h-5 w-px bg-slate-200 sm:block" aria-hidden="true" />
-              <div className="flex items-center gap-2 rounded-full border border-slate-200/90 bg-white/80 px-3 py-1 text-xs shadow-2xs">
-                <span className="max-w-44 truncate font-medium text-slate-700 sm:max-w-none">{user.email}</span>
+            </nav>
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="hidden items-center gap-2 text-sm lg:flex">
+                <span title={user.email} className="max-w-60 truncate font-medium text-slate-700">{user.email}</span>
                 <span
-                  className={`rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide ${
+                  className={`rounded-full px-2 text-xs py-0.5 font-semibold uppercase tracking-wide ${
                     user.role === 'admin'
                       ? 'bg-amber-100 text-amber-900'
                       : 'bg-indigo-100 text-indigo-800'
@@ -65,13 +67,9 @@ export default function Navbar({ user, currentPath, onNavigate, onLogout }) {
               >
                 Log out
               </button>
-            </>
-          ) : (
-            <span className="rounded-full border border-slate-200/90 bg-white/80 px-3 py-1 text-xs font-medium text-slate-700 shadow-2xs">
-              Account Portal
-            </span>
-          )}
-        </nav>
+            </div>
+          </>
+        )}
       </div>
     </header>
   );

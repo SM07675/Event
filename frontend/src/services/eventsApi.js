@@ -34,7 +34,7 @@ export function buildSearchQuery(filters) {
     params.set('start_date', `${filters.startDate}T00:00:00Z`);
   }
   if (filters.endDate) {
-    params.set('end_date', `${filters.endDate}T23:59:59Z`);
+    params.set('end_date', `${filters.endDate}T23:59:59.999999Z`);
   }
 
   for (const [field, paramName] of [

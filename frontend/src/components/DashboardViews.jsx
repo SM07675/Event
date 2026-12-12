@@ -32,5 +32,5 @@ export function AdminWorkspace({ user, onNavigate, onUnauthorized }) {
     );
   }
 
-  return <AdminDashboard user={user} onUnauthorized={onUnauthorized} />;
+  return <AdminDashboard onUnauthorized={onUnauthorized} />;
 }

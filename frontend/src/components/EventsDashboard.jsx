@@ -151,7 +151,7 @@ export default function EventsDashboard({ onUnauthorized }) {
     <div className="space-y-6">
       <PageHeaderCard
         title="Upcoming Events"
-        subtitle="Browse upcoming live events, filter by location or price, and check seat availability."
+        subtitle="Find tickets by date, venue or price. All times are in UTC."
         action={
           <span className="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
             {events.length} {events.length === 1 ? 'event' : 'events'}
