@@ -215,3 +215,12 @@ def test_cors_headers_allow_local_frontend_origin_for_preflight_and_api_response
     )
     assert e2e_preflight.status_code in (200, 204), e2e_preflight.text
     assert e2e_preflight.headers.get("access-control-allow-origin") == "http://localhost:5173"
+
+    untrusted = api_client.options(
+        "/api/events",
+        headers={
+            "Origin": "https://untrusted.example",
+            "Access-Control-Request-Method": "GET",
+        },
+    )
+    assert untrusted.headers.get("access-control-allow-origin") is None

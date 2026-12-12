@@ -1,4 +1,5 @@
-import { useId, useRef, useState } from 'react';
+import { useCallback, useId, useRef, useState } from 'react';
+import { useDialogAction } from '../hooks/useDialogAction.js';
 import { bookEventTickets } from '../services/bookingsApi.js';
 import { getStoredToken } from '../services/sessionStorage.js';
 import { formatEstimatedTotal, formatTicketPrice, validateTicketQuantity } from '../utils/bookingValidation.js';
@@ -12,10 +13,22 @@ export default function BookingDialog({ event, onClose, onBooked, onConflict, on
   const quantityErrorId = useId();
 
   const [quantityInput, setQuantityInput] = useState('1');
-  const [errorMessage, setErrorMessage] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const submittingRef = useRef(false);
   const quantityInputRef = useRef(null);
+
+  const handleApiError = useCallback(
+    (apiError) => {
+      if (apiError?.status === 409) {
+        onConflict?.();
+      }
+    },
+    [onConflict],
+  );
+
+  const { errorMessage, setErrorMessage, clearError, isSubmitting, runAction } = useDialogAction({
+    defaultErrorMessage: 'Unable to complete booking. Please try again.',
+    onUnauthorized,
+    onError: handleApiError,
+  });
 
   const parsedNumeric = /^\d+$/.test(quantityInput.trim()) ? Number.parseInt(quantityInput.trim(), 10) : 0;
   const unitPriceFormatted = formatTicketPrice(event.ticket_price, { includeSymbol: false });
@@ -24,7 +37,7 @@ export default function BookingDialog({ event, onClose, onBooked, onConflict, on
   const handleQuantityChange = (nextValue) => {
     setQuantityInput(nextValue);
     if (errorMessage) {
-      setErrorMessage('');
+      clearError();
     }
   };
 
@@ -36,9 +49,6 @@ export default function BookingDialog({ event, onClose, onBooked, onConflict, on
 
   const handleSubmit = async (submitEvent) => {
     submitEvent.preventDefault();
-    if (submittingRef.current) {
-      return;
-    }
 
     const { error, quantity } = validateTicketQuantity(quantityInput, event.available_seats);
     if (error) {
@@ -46,26 +56,10 @@ export default function BookingDialog({ event, onClose, onBooked, onConflict, on
       return;
     }
 
-    submittingRef.current = true;
-    setIsSubmitting(true);
-    setErrorMessage('');
-
-    try {
+    await runAction(async () => {
       const booking = await bookEventTickets(getStoredToken(), event.id, quantity);
       onBooked(booking, event);
-    } catch (apiError) {
-      if (apiError?.status === 401) {
-        onUnauthorized?.();
-        return;
-      }
-      if (apiError?.status === 409) {
-        onConflict?.();
-      }
-      setErrorMessage(apiError?.message || 'Unable to complete booking. Please try again.');
-    } finally {
-      submittingRef.current = false;
-      setIsSubmitting(false);
-    }
+    });
   };
 
   return (
