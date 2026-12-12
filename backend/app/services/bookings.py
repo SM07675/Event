@@ -1,4 +1,4 @@
-"""Atomic seat allocation and confirmed booking persistence."""
+"""Atomic seat allocation and owner-scoped booking queries."""
 
 from datetime import datetime, timezone
 from decimal import Decimal, localcontext
@@ -8,7 +8,7 @@ from sqlalchemy import select, update
 from app.database import Database
 from app.event_constraints import TICKET_PRICE_PRECISION, TICKET_PRICE_SCALE
 from app.models import Booking, Event
-from app.schemas import BookingRequest, BookingResponse
+from app.schemas import BookingHistoryItem, BookingRequest, BookingResponse, EventResponse
 from app.services.events import EventNotFoundError
 
 
@@ -52,3 +52,21 @@ def book_tickets(database: Database, user_id: int, event_id: int, request: Booki
         session.add(booking)
         session.flush()
         return BookingResponse.model_validate(booking)
+
+
+def list_user_bookings(database: Database, user_id: int) -> list[BookingHistoryItem]:
+    """Read the owner's saved bookings and their event details in one query."""
+    statement = (
+        select(Booking, Event)
+        .join(Event, Booking.event_id == Event.id)
+        .where(Booking.user_id == user_id)
+        .order_by(Booking.booked_at.desc(), Booking.id.desc())
+    )
+    with database.session() as session:
+        return [
+            BookingHistoryItem(
+                **BookingResponse.model_validate(booking).model_dump(),
+                event=EventResponse.model_validate(event),
+            )
+            for booking, event in session.execute(statement)
+        ]

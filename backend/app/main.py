@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse
 from app.database import Database
 from app.models import Base
 from app.routes.auth import router as auth_router
+from app.routes.bookings import router as bookings_router
 from app.routes.events import router as events_router
 from app.services.tokens import JWTSettings
 
@@ -28,6 +29,7 @@ async def lifespan(application: FastAPI):
 app = FastAPI(title="EventHub API", version="0.1.0", lifespan=lifespan)
 app.include_router(auth_router)
 app.include_router(events_router)
+app.include_router(bookings_router)
 
 
 @app.exception_handler(RequestValidationError)
