@@ -3,7 +3,7 @@
 from datetime import datetime
 from decimal import Decimal
 
-from sqlalchemy import CheckConstraint, DateTime, Numeric, String
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Numeric, String
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 from app.event_constraints import TICKET_PRICE_PRECISION, TICKET_PRICE_SCALE
@@ -41,3 +41,21 @@ class Event(Base):
     date_time: Mapped[datetime] = mapped_column(DateTime)
     ticket_price: Mapped[Decimal] = mapped_column(Numeric(TICKET_PRICE_PRECISION, TICKET_PRICE_SCALE))
     available_seats: Mapped[int] = mapped_column()
+
+
+class Booking(Base):
+    __tablename__ = "bookings"
+    __table_args__ = (
+        CheckConstraint("tickets >= 1", name="booking_positive_tickets"),
+        CheckConstraint("status IN ('confirmed', 'cancelled')", name="booking_valid_status"),
+        {"sqlite_autoincrement": True},
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    event_id: Mapped[int] = mapped_column(ForeignKey("events.id"))
+    tickets: Mapped[int] = mapped_column()
+    # SQLite's numeric affinity would round large decimal totals through a float.
+    total_price: Mapped[str] = mapped_column(String)
+    booked_at: Mapped[datetime] = mapped_column(DateTime)
+    status: Mapped[str] = mapped_column(String)

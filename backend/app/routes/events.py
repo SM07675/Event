@@ -6,7 +6,8 @@ from fastapi import APIRouter, Depends, HTTPException, Path, Query, Response, st
 
 from app.database import Database
 from app.dependencies import get_current_user, get_database, require_admin
-from app.schemas import EventCreateRequest, EventResponse, EventSearchFilters
+from app.schemas import AuthenticatedUser, BookingRequest, BookingResponse, EventCreateRequest, EventResponse, EventSearchFilters
+from app.services.bookings import EventUnavailableError, book_tickets
 from app.services.events import (
     DuplicateEventCodeError,
     EventNotFoundError,
@@ -20,6 +21,21 @@ from app.services.events import (
 
 router = APIRouter(prefix="/api/events", tags=["Events"])
 EventId = Annotated[int, Path(ge=1, le=2**63 - 1)]
+
+
+@router.post("/{event_id}/book", status_code=status.HTTP_201_CREATED, response_model=BookingResponse)
+def book(
+    event_id: EventId,
+    payload: BookingRequest,
+    user: Annotated[AuthenticatedUser, Depends(get_current_user)],
+    database: Annotated[Database, Depends(get_database)],
+) -> BookingResponse:
+    try:
+        return book_tickets(database, user.id, event_id, payload)
+    except EventNotFoundError:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Event not found") from None
+    except EventUnavailableError:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Event started or insufficient seats") from None
 
 
 @router.post(
