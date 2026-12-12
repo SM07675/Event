@@ -7,27 +7,7 @@ import BookingDialog from './BookingDialog.jsx';
 import EventCard from './EventCard.jsx';
 import EventFilterBar from './EventFilterBar.jsx';
 import Alert from './ui/Alert.jsx';
-
-function EventSkeletonGrid() {
-  return (
-    <div aria-hidden="true" className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-      {[1, 2, 3].map((slot) => (
-        <div
-          key={slot}
-          className="h-56 animate-pulse rounded-2xl border border-slate-200 bg-white/80 p-5 shadow-sm"
-        >
-          <div className="h-5 w-24 rounded-full bg-slate-200" />
-          <div className="mt-4 h-6 w-3/4 rounded bg-slate-200" />
-          <div className="mt-5 space-y-2.5">
-            <div className="h-4 w-full rounded bg-slate-100" />
-            <div className="h-4 w-2/3 rounded bg-slate-100" />
-            <div className="h-4 w-1/2 rounded bg-slate-100" />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
+import CardSkeletonGrid from './ui/CardSkeletonGrid.jsx';
 
 export default function EventsDashboard({ onUnauthorized }) {
   const [filters, setFilters] = useState(INITIAL_EVENT_FILTERS);
@@ -201,7 +181,7 @@ export default function EventsDashboard({ onUnauthorized }) {
           >
             Loading events...
           </div>
-          <EventSkeletonGrid />
+          <CardSkeletonGrid />
         </div>
       ) : events.length === 0 ? (
         <section className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center shadow-sm">
