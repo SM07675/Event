@@ -8,6 +8,7 @@ import EventCard from './EventCard.jsx';
 import EventFilterBar from './EventFilterBar.jsx';
 import Alert from './ui/Alert.jsx';
 import CardSkeletonGrid from './ui/CardSkeletonGrid.jsx';
+import PageHeaderCard from './ui/PageHeaderCard.jsx';
 
 export default function EventsDashboard({ onUnauthorized }) {
   const [filters, setFilters] = useState(INITIAL_EVENT_FILTERS);
@@ -148,19 +149,15 @@ export default function EventsDashboard({ onUnauthorized }) {
 
   return (
     <div className="space-y-6">
-      <section className="eh-glass-panel rounded-3xl border border-white/80 p-6 shadow-sm ring-1 ring-slate-200/75 sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5">
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900">Upcoming Events</h2>
-            <p className="mt-1 text-sm text-slate-600">
-              Browse upcoming live events, filter by location or price, and check seat availability.
-            </p>
-          </div>
+      <PageHeaderCard
+        title="Upcoming Events"
+        subtitle="Browse upcoming live events, filter by location or price, and check seat availability."
+        action={
           <span className="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
             {events.length} {events.length === 1 ? 'event' : 'events'}
           </span>
-        </div>
-
+        }
+      >
         <EventFilterBar
           filters={filters}
           isSearching={isSearching}
@@ -168,7 +165,7 @@ export default function EventsDashboard({ onUnauthorized }) {
           onSubmit={handleSearch}
           onClear={handleClearFilters}
         />
-      </section>
+      </PageHeaderCard>
 
       {bookingConfirmation && <Alert variant="success">{bookingConfirmation}</Alert>}
       {errorMessage && <Alert variant="error">{errorMessage}</Alert>}

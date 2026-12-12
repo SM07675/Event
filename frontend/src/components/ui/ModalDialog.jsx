@@ -9,6 +9,31 @@ const FOCUSABLE_SELECTOR = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(', ');
 
+function trapModalTab(keyEvent, dialogElement) {
+  const focusables = Array.from(dialogElement.querySelectorAll(FOCUSABLE_SELECTOR)).filter(
+    (el) => !el.hasAttribute('disabled') && el.getAttribute('aria-hidden') !== 'true',
+  );
+  if (focusables.length === 0) {
+    keyEvent.preventDefault();
+    return;
+  }
+
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  const active = document.activeElement;
+
+  if (!dialogElement.contains(active)) {
+    keyEvent.preventDefault();
+    (keyEvent.shiftKey ? last : first).focus();
+  } else if (keyEvent.shiftKey && active === first) {
+    keyEvent.preventDefault();
+    last.focus();
+  } else if (!keyEvent.shiftKey && active === last) {
+    keyEvent.preventDefault();
+    first.focus();
+  }
+}
+
 export default function ModalDialog({
   titleId,
   isBusy = false,
@@ -30,32 +55,8 @@ export default function ModalDialog({
         onClose();
         return;
       }
-
-      if (keyEvent.key !== 'Tab' || !dialogRef.current) {
-        return;
-      }
-
-      const focusables = Array.from(dialogRef.current.querySelectorAll(FOCUSABLE_SELECTOR)).filter(
-        (el) => !el.hasAttribute('disabled') && el.getAttribute('aria-hidden') !== 'true',
-      );
-      if (focusables.length === 0) {
-        keyEvent.preventDefault();
-        return;
-      }
-
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-      const active = document.activeElement;
-
-      if (!dialogRef.current.contains(active)) {
-        keyEvent.preventDefault();
-        (keyEvent.shiftKey ? last : first).focus();
-      } else if (keyEvent.shiftKey && active === first) {
-        keyEvent.preventDefault();
-        last.focus();
-      } else if (!keyEvent.shiftKey && active === last) {
-        keyEvent.preventDefault();
-        first.focus();
+      if (keyEvent.key === 'Tab' && dialogRef.current) {
+        trapModalTab(keyEvent, dialogRef.current);
       }
     };
 
