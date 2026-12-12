@@ -1,3 +1,5 @@
+import { memo } from 'react';
+
 function formatEventDate(isoString) {
   const date = new Date(isoString);
   if (Number.isNaN(date.getTime())) {
@@ -21,9 +23,10 @@ function formatTicketPrice(price) {
   return `$${numeric.toFixed(2)}`;
 }
 
-export default function EventCard({ event }) {
+const EventCard = memo(function EventCard({ event }) {
   const isSoldOut = event.available_seats === 0;
   const { dateLabel, timeLabel } = formatEventDate(event.date_time);
+  const seatUnit = event.available_seats === 1 ? 'seat' : 'seats';
 
   return (
     <article className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md">
@@ -78,11 +81,15 @@ export default function EventCard({ event }) {
               <span className="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
                 Available
               </span>
-              <span className="text-xs font-medium text-slate-600">{event.available_seats} seats available</span>
+              <span className="text-xs font-medium text-slate-600">
+                {event.available_seats} {seatUnit} available
+              </span>
             </div>
           )}
         </div>
       </div>
     </article>
   );
-}
+});
+
+export default EventCard;

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="47" failures="0" errors="0" time="9.3741669">
+    <testsuite name="tests/integration/auth.test.jsx" timestamp="2026-12-12T04:44:11.095Z" hostname="Sarvesh" tests="19" failures="0" errors="0" skipped="0" time="3.2717845">
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; renders the login form with accessible email, password, submit, and register navigation" time="0.4482657">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; renders the registration form with accessible email, password, submit, and login navigation" time="0.1119992">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; validates required email and password fields on login and registration without calling the API" time="0.1681907">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; rejects invalid email addresses on registration and login without calling the API" time="0.1522967">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; enforces backend password length bounds (12-128 on registration, 1-128 on login)" time="0.2838466">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; registers a user through POST /api/auth/register and never exposes the password" time="0.0809013">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; displays duplicate email conflicts returned by POST /api/auth/register" time="0.1038262">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; logs in through POST /api/auth/login, stores JWT session safely, and redirects to events" time="0.0965689">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; handles 401 invalid credentials without storing a session or exposing the password" time="0.1059149">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; restores a valid JWT session via GET /api/auth/me and clears expired tokens" time="0.1419466">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; redirects already-authenticated users away from /login and /register" time="0.1918884">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; distinguishes regular user and administrator roles from the verified backend response" time="0.3157425">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; enforces protected route access for unauthenticated, regular user, and admin visitors" time="0.2938662">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; clears the JWT session and redirects to /login on logout" time="0.2271873">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; shows loading state and disables submission while an auth request is in flight" time="0.1032243">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; prevents duplicate API requests when a form is submitted repeatedly while pending" time="0.0870895">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; handles network failures, 500 server errors, and backend 422 validation responses safely" time="0.2234378">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; associates accessible labels, aria-invalid, and error descriptions on invalid inputs" time="0.0458856">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; toggles password visibility without clearing the entered password" time="0.0853994">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/integration/eventsDashboard.test.jsx" timestamp="2026-12-12T04:44:11.139Z" hostname="Sarvesh" tests="16" failures="0" errors="0" skipped="0" time="3.4132109">
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; renders the event dashboard and fetches upcoming events with the bearer JWT" time="0.5186483">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; displays event name, code, venue, category, date, time, ticket price, and seats in reusable event cards" time="0.1409745">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; searches events by name using GET /api/events/search" time="0.2637315">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; filters events by venue and category" time="0.2203217">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; filters events by start and end date range" time="0.2044695">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; filters events by minimum and maximum ticket prices" time="0.1707008">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; applies all search and range filters together in a single API query" time="0.2565869">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; clears all filters and reloads the full upcoming event list" time="0.3183557">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; rejects reversed date ranges, reversed price ranges, and negative prices without calling search" time="0.3792926">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; displays sold-out upcoming events distinctly with zero available seats" time="0.0660615">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; displays loading indicators while initial events or search results are fetching" time="0.0762697">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; displays an informative empty state when no events match search filters" time="0.1573702">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; handles backend API errors and network failures safely without crashing" time="0.1401786">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; clears the session and redirects to /login when the events API returns 401" time="0.0688319">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; renders accessible labels for all search and filter controls" time="0.1162317">
+        </testcase>
+        <testcase classname="tests/integration/eventsDashboard.test.jsx" name="Phase 18 RED: upcoming events dashboard, search, and filtering &gt; supports navigation between the events dashboard, bookings/admin routes, and logout" time="0.3112338">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/App.test.jsx" timestamp="2026-12-12T04:44:11.149Z" hostname="Sarvesh" tests="2" failures="0" errors="0" skipped="0" time="0.3805393">
+        <testcase classname="tests/unit/App.test.jsx" name="existing application shell &gt; renders the EventHub heading with its accessible role" time="0.3614422">
+        </testcase>
+        <testcase classname="tests/unit/App.test.jsx" name="existing application shell &gt; starts with a clean DOM and renders the application shell subtitle" time="0.0155662">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/authComponents.test.jsx" timestamp="2026-12-12T04:44:11.151Z" hostname="Sarvesh" tests="5" failures="0" errors="0" skipped="0" time="1.2208394">
+        <testcase classname="tests/unit/authComponents.test.jsx" name="Phase 17 REFACTOR: navigation, accessibility, and session regressions &gt; switches between /login and /register via form links and clears field errors on input" time="0.5882326">
+        </testcase>
+        <testcase classname="tests/unit/authComponents.test.jsx" name="Phase 17 REFACTOR: navigation, accessibility, and session regressions &gt; navigates between authenticated routes via Navbar links, aria-current, and browser popstate" time="0.3140894">
+        </testcase>
+        <testcase classname="tests/unit/authComponents.test.jsx" name="Phase 17 REFACTOR: navigation, accessibility, and session regressions &gt; returns regular users from unauthorized /admin view back to /events via the action link" time="0.1458813">
+        </testcase>
+        <testcase classname="tests/unit/authComponents.test.jsx" name="Phase 17 REFACTOR: navigation, accessibility, and session regressions &gt; fails closed when /api/auth/me returns an unrecognized role or storage throws" time="0.0618835">
+        </testcase>
+        <testcase classname="tests/unit/authComponents.test.jsx" name="Phase 17 REFACTOR: navigation, accessibility, and session regressions &gt; handles non-JSON or detail-less API error responses safely" time="0.107264">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/eventsDashboardRegressions.test.jsx" timestamp="2026-12-12T04:44:11.154Z" hostname="Sarvesh" tests="5" failures="0" errors="0" skipped="0" time="1.0877928">
+        <testcase classname="tests/unit/eventsDashboardRegressions.test.jsx" name="Phase 18 REFACTOR: dashboard edge cases and race-condition regressions &gt; ignores stale overlapping search responses and AbortErrors so latest results win" time="0.7054521">
+        </testcase>
+        <testcase classname="tests/unit/eventsDashboardRegressions.test.jsx" name="Phase 18 REFACTOR: dashboard edge cases and race-condition regressions &gt; clears the session and redirects to /login when search returns 401" time="0.1768712">
+        </testcase>
+        <testcase classname="tests/unit/eventsDashboardRegressions.test.jsx" name="Phase 18 REFACTOR: dashboard edge cases and race-condition regressions &gt; validates negative max price and shows empty initial state cleanly" time="0.1833099">
+        </testcase>
+        <testcase classname="tests/unit/eventsDashboardRegressions.test.jsx" name="Phase 18 REFACTOR: dashboard edge cases and race-condition regressions &gt; formats singular seat counts and falls back safely on unusual date or price strings" time="0.0122915">
+        </testcase>
+        <testcase classname="tests/unit/eventsDashboardRegressions.test.jsx" name="Phase 18 REFACTOR: dashboard edge cases and race-condition regressions &gt; builds /api/events/search without a trailing question mark when filters are empty" time="0.005857">
+        </testcase>
+    </testsuite>
+</testsuites>

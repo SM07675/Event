@@ -1,6 +1,7 @@
 import { apiRequest } from '../config/api.js';
 
 const inFlightEventLoads = new Map();
+const TEXT_FILTER_KEYS = ['name', 'venue', 'category'];
 
 export function fetchUpcomingEvents(token) {
   const existing = inFlightEventLoads.get(token);
@@ -22,26 +23,27 @@ export function fetchUpcomingEvents(token) {
 export function buildSearchQuery(filters) {
   const params = new URLSearchParams();
 
-  if (filters.name?.trim()) {
-    params.set('name', filters.name.trim());
+  for (const key of TEXT_FILTER_KEYS) {
+    const trimmed = filters[key]?.trim();
+    if (trimmed) {
+      params.set(key, trimmed);
+    }
   }
-  if (filters.venue?.trim()) {
-    params.set('venue', filters.venue.trim());
-  }
-  if (filters.category?.trim()) {
-    params.set('category', filters.category.trim());
-  }
+
   if (filters.startDate) {
     params.set('start_date', `${filters.startDate}T00:00:00Z`);
   }
   if (filters.endDate) {
     params.set('end_date', `${filters.endDate}T23:59:59Z`);
   }
-  if (filters.minPrice !== '' && filters.minPrice !== undefined) {
-    params.set('min_price', String(filters.minPrice).trim());
-  }
-  if (filters.maxPrice !== '' && filters.maxPrice !== undefined) {
-    params.set('max_price', String(filters.maxPrice).trim());
+
+  for (const [field, paramName] of [
+    ['minPrice', 'min_price'],
+    ['maxPrice', 'max_price'],
+  ]) {
+    if (filters[field] !== '' && filters[field] !== undefined) {
+      params.set(paramName, String(filters[field]).trim());
+    }
   }
 
   return params.toString();
