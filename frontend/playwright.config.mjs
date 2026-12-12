@@ -2,6 +2,7 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './e2e',
+  outputDir: './coverage/playwright-results',
   globalSetup: './e2e/globalSetup.mjs',
   timeout: 45_000,
   expect: {
@@ -11,7 +12,7 @@ export default defineConfig({
   workers: 1,
   reporter: [
     ['list'],
-    ['junit', { outputFile: 'coverage/phase-22-red-e2e-junit.xml' }],
+    ['junit', { outputFile: process.env.PLAYWRIGHT_JUNIT_OUTPUT || 'coverage/phase-22-e2e-junit.xml' }],
   ],
   use: {
     baseURL: 'http://127.0.0.1:5174',

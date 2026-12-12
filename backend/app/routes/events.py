@@ -18,6 +18,7 @@ from app.schemas import (
 from app.services.bookings import EventUnavailableError, book_tickets
 from app.services.events import (
     DuplicateEventCodeError,
+    EventHasBookingsError,
     EventNotFoundError,
     add_event_seats,
     create_event,
@@ -85,6 +86,11 @@ def remove(
         delete_event(database, event_id)
     except EventNotFoundError:
         raise _event_not_found() from None
+    except EventHasBookingsError:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Cannot delete event with existing bookings",
+        ) from None
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 

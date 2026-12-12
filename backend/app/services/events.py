@@ -22,6 +22,10 @@ class EventNotFoundError(Exception):
     """No event exists with the requested ID."""
 
 
+class EventHasBookingsError(Exception):
+    """The event has existing bookings and cannot be deleted."""
+
+
 @contextmanager
 def _event_write_session(database: Database) -> Iterator[Session]:
     """Translate unique-code failures after the write transaction rolls back."""
@@ -69,11 +73,16 @@ def add_event_seats(database: Database, event_id: int, request: AddSeatsRequest)
 
 
 def delete_event(database: Database, event_id: int) -> None:
-    """Delete the event atomically or raise if its ID does not exist."""
+    """Delete the event atomically or raise if it is missing or has bookings."""
     statement = delete(Event).where(Event.id == event_id).returning(Event.id)
-    with database.session() as session:
-        if session.scalars(statement).one_or_none() is None:
-            raise EventNotFoundError
+    try:
+        with database.session() as session:
+            if session.scalars(statement).one_or_none() is None:
+                raise EventNotFoundError
+    except IntegrityError as exc:
+        if getattr(exc.orig, "sqlite_errorcode", None) == sqlite3.SQLITE_CONSTRAINT_FOREIGNKEY:
+            raise EventHasBookingsError from exc
+        raise
 
 
 def _upcoming_events_statement() -> Select[tuple[Event]]:
