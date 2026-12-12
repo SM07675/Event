@@ -5,6 +5,7 @@ import BookingCard from './BookingCard.jsx';
 import CancelBookingDialog from './CancelBookingDialog.jsx';
 import Alert from './ui/Alert.jsx';
 import AppLink from './ui/AppLink.jsx';
+import CardSkeletonGrid from './ui/CardSkeletonGrid.jsx';
 
 export default function MyBookingsPage({ onNavigate, onUnauthorized }) {
   const [bookings, setBookings] = useState([]);
@@ -93,11 +94,14 @@ export default function MyBookingsPage({ onNavigate, onUnauthorized }) {
       {errorMessage && <Alert variant="error">{errorMessage}</Alert>}
 
       {isLoading ? (
-        <div
-          role="status"
-          className="rounded-xl border border-indigo-100 bg-indigo-50/70 px-4 py-3 text-sm font-medium text-indigo-800"
-        >
-          Loading bookings...
+        <div className="space-y-4">
+          <div
+            role="status"
+            className="rounded-xl border border-indigo-100 bg-indigo-50/70 px-4 py-3 text-sm font-medium text-indigo-800"
+          >
+            Loading bookings...
+          </div>
+          <CardSkeletonGrid />
         </div>
       ) : bookings.length === 0 ? (
         <section className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center shadow-sm">
