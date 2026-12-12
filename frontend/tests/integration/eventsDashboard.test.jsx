@@ -111,7 +111,7 @@ describe('Phase 18 RED: upcoming events dashboard, search, and filtering', () =>
     expect(firstCard.getByText(/JAZZ-2027/)).toBeInTheDocument();
     expect(firstCard.getByText(/City Arena/)).toBeInTheDocument();
     expect(firstCard.getByText(/Music/)).toBeInTheDocument();
-    expect(firstCard.getByText(/2027/)).toBeInTheDocument();
+    expect(firstCard.getByText(/May.*2027/)).toBeInTheDocument();
     expect(firstCard.getByText(/\d{1,2}:\d{2}/)).toBeInTheDocument();
     expect(firstCard.getByText(/125\.50/)).toBeInTheDocument();
     expect(firstCard.getByText(/40/)).toBeInTheDocument();
