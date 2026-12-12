@@ -1,0 +1,561 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="3" failures="2" errors="0" time="2.5148679">
+    <testsuite name="tests/integration/adminRoleRedirect.test.jsx" timestamp="2026-12-12T06:30:13.352Z" hostname="Sarvesh" tests="3" failures="2" errors="0" skipped="0" time="2.5148679">
+        <testcase classname="tests/integration/adminRoleRedirect.test.jsx" name="Phase 24.1 RED: role-based post-login redirection and authorization boundaries &gt; automatically redirects administrators to /admin immediately after login" time="1.3294598">
+            <failure message="expected &apos;/events&apos; to be &apos;/admin&apos; // Object.is equality
+
+Ignored nodes: comments, script, style
+[36m&lt;html&gt;[39m
+  [36m&lt;head /&gt;[39m
+  [36m&lt;body&gt;[39m
+    [36m&lt;div&gt;[39m
+      [36m&lt;div[39m
+        [33mclass[39m=[32m&quot;min-h-screen bg-[radial-gradient(ellipse_at_top_left,_rgba(99,102,241,0.12),_transparent_45%),radial-gradient(ellipse_at_bottom_right,_rgba(14,165,233,0.10),_transparent_50%),linear-gradient(to_bottom,#f8fafc,#ffffff)] text-slate-900&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;a[39m
+          [33mclass[39m=[32m&quot;sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-indigo-600 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-400&quot;[39m
+          [33mhref[39m=[32m&quot;#main-content&quot;[39m
+        [36m&gt;[39m
+          [0mSkip to main content[0m
+        [36m&lt;/a&gt;[39m
+        [36m&lt;header[39m
+          [33mclass[39m=[32m&quot;sticky top-0 z-20 border-b border-slate-200/75 bg-white/80 backdrop-blur-xl shadow-xs&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4 sm:px-6&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex items-center gap-3&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;div[39m
+                [33mclass[39m=[32m&quot;flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-700 text-sm font-bold text-white shadow-sm shadow-indigo-500/20&quot;[39m
+              [36m&gt;[39m
+                [0mEH[0m
+              [36m&lt;/div&gt;[39m
+              [36m&lt;div&gt;[39m
+                [36m&lt;h1[39m
+                  [33mclass[39m=[32m&quot;text-xl font-bold tracking-tight text-slate-900&quot;[39m
+                [36m&gt;[39m
+                  [0mEventHub[0m
+                [36m&lt;/h1&gt;[39m
+                [36m&lt;p[39m
+                  [33mclass[39m=[32m&quot;text-xs text-slate-600&quot;[39m
+                [36m&gt;[39m
+                  [0mLive event ticketing &amp; seat management[0m
+                [36m&lt;/p&gt;[39m
+              [36m&lt;/div&gt;[39m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;nav[39m
+              [33maria-label[39m=[32m&quot;Primary navigation&quot;[39m
+              [33mclass[39m=[32m&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;a[39m
+                [33maria-current[39m=[32m&quot;page&quot;[39m
+                [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;[39m
+                [33mhref[39m=[32m&quot;/events&quot;[39m
+              [36m&gt;[39m
+                [0mEvents[0m
+              [36m&lt;/a&gt;[39m
+              [36m&lt;a[39m
+                [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;[39m
+                [33mhref[39m=[32m&quot;/bookings&quot;[39m
+              [36m&gt;[39m
+                [0mMy Bookings[0m
+              [36m&lt;/a&gt;[39m
+              [36m&lt;a[39m
+                [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;[39m
+                [33mhref[39m=[32m&quot;/admin&quot;[39m
+              [36m&gt;[39m
+                [0mAdmin[0m
+              [36m&lt;/a&gt;[39m
+              [36m&lt;div[39m
+                [33maria-hidden[39m=[32m&quot;true&quot;[39m
+                [33mclass[39m=[32m&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;[39m
+              [36m/&gt;[39m
+              [36m&lt;div[39m
+                [33mclass[39m=[32m&quot;flex items-center gap-2 rounded-full border border-slate-200/90 bg-white/80 px-3 py-1 text-xs shadow-2xs&quot;[39m
+              [36m&gt;[39m
+                [36m&lt;span[39m
+                  [33mclass[39m=[32m&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;[39m
+                [36m&gt;[39m
+                  [0mroot.admin@example.com[0m
+                [36m&lt;/span&gt;[39m
+                [36m&lt;span[39m
+                  [33mclass[39m=[32m&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-amber-100 text-amber-900&quot;[39m
+                [36m&gt;[39m
+                  [0madmin[0m
+                [36m&lt;/span&gt;[39m
+              [36m&lt;/div&gt;[39m
+              [36m&lt;button[39m
+                [33mclass[39m=[32m&quot;min-h-10 rounded-lg border border-slate-300 bg-white/90 px-3.5 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:min-h-9&quot;[39m
+                [33mtype[39m=[32m&quot;button&quot;[39m
+              [36m&gt;[39m
+                [0mLog out[0m
+              [36m&lt;/button&gt;[39m
+            [36m&lt;/nav&gt;[39m
+          [36m&lt;/div&gt;[39m
+        [36m&lt;/header&gt;[39m
+        [36m&lt;main[39m
+          [33mclass[39m=[32m&quot;mx-auto max-w-6xl px-4 py-8 focus:outline-none sm:px-6 lg:py-12&quot;[39m
+          [33mid[39m=[32m&quot;main-content&quot;[39m
+          [33mtabindex[39m=[32m&quot;-1&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;space-y-6&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;section[39m
+              [33mclass[39m=[32m&quot;eh-glass-panel rounded-3xl border border-white/80 p-6 shadow-sm ring-1 ring-slate-200/75 sm:p-8&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;div[39m
+                [33mclass[39m=[32m&quot;flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5&quot;[39m
+              [36m&gt;[39m
+                [36m&lt;div&gt;[39m
+                  [36m&lt;div[39m
+                    [33mclass[39m=[32m&quot;flex flex-wrap items-center gap-2.5&quot;[39m
+                  [36m&gt;[39m
+                    [36m&lt;h2[39m
+                      [33mclass[39m=[32m&quot;text-2xl font-bold tracking-tight text-slate-900&quot;[39m
+                    [36m&gt;[39m
+                      [0mUpcoming Events[0m
+                    [36m&lt;/h2&gt;[39m
+                  [36m&lt;/div&gt;[39m
+                  [36m&lt;p[39m
+                    [33mclass[39m=[32m&quot;mt-1 text-sm text-slate-600&quot;[39m
+                  [36m&gt;[39m
+                    [0mBrowse upcoming live events, filter by location or price, and check seat availability.[0m
+                  [36m&lt;/p&gt;[39m
+                [36m&lt;/div&gt;[39m
+                [36m&lt;span[39m
+                  [33mclass[39m=[32m&quot;inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700&quot;[39m
+                [36m&gt;[39m
+                  [0m0[0m
+                  [0m [0m
+                  [0mevents[0m
+                [36m&lt;/span&gt;[39m
+              [36m&lt;/div&gt;[39m
+              [36m&lt;form[39m
+                [33maria-label[39m=[3..." type="AssertionError">
+AssertionError: expected &apos;/events&apos; to be &apos;/admin&apos; // Object.is equality
+
+Ignored nodes: comments, script, style
+&lt;html&gt;
+  &lt;head /&gt;
+  &lt;body&gt;
+    &lt;div&gt;
+      &lt;div
+        class=&quot;min-h-screen bg-[radial-gradient(ellipse_at_top_left,_rgba(99,102,241,0.12),_transparent_45%),radial-gradient(ellipse_at_bottom_right,_rgba(14,165,233,0.10),_transparent_50%),linear-gradient(to_bottom,#f8fafc,#ffffff)] text-slate-900&quot;
+      &gt;
+        &lt;a
+          class=&quot;sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-indigo-600 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-400&quot;
+          href=&quot;#main-content&quot;
+        &gt;
+          Skip to main content
+        &lt;/a&gt;
+        &lt;header
+          class=&quot;sticky top-0 z-20 border-b border-slate-200/75 bg-white/80 backdrop-blur-xl shadow-xs&quot;
+        &gt;
+          &lt;div
+            class=&quot;mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4 sm:px-6&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex items-center gap-3&quot;
+            &gt;
+              &lt;div
+                class=&quot;flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-700 text-sm font-bold text-white shadow-sm shadow-indigo-500/20&quot;
+              &gt;
+                EH
+              &lt;/div&gt;
+              &lt;div&gt;
+                &lt;h1
+                  class=&quot;text-xl font-bold tracking-tight text-slate-900&quot;
+                &gt;
+                  EventHub
+                &lt;/h1&gt;
+                &lt;p
+                  class=&quot;text-xs text-slate-600&quot;
+                &gt;
+                  Live event ticketing &amp; seat management
+                &lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;nav
+              aria-label=&quot;Primary navigation&quot;
+              class=&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;
+            &gt;
+              &lt;a
+                aria-current=&quot;page&quot;
+                class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;
+                href=&quot;/events&quot;
+              &gt;
+                Events
+              &lt;/a&gt;
+              &lt;a
+                class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;
+                href=&quot;/bookings&quot;
+              &gt;
+                My Bookings
+              &lt;/a&gt;
+              &lt;a
+                class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;
+                href=&quot;/admin&quot;
+              &gt;
+                Admin
+              &lt;/a&gt;
+              &lt;div
+                aria-hidden=&quot;true&quot;
+                class=&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;
+              /&gt;
+              &lt;div
+                class=&quot;flex items-center gap-2 rounded-full border border-slate-200/90 bg-white/80 px-3 py-1 text-xs shadow-2xs&quot;
+              &gt;
+                &lt;span
+                  class=&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;
+                &gt;
+                  root.admin@example.com
+                &lt;/span&gt;
+                &lt;span
+                  class=&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-amber-100 text-amber-900&quot;
+                &gt;
+                  admin
+                &lt;/span&gt;
+              &lt;/div&gt;
+              &lt;button
+                class=&quot;min-h-10 rounded-lg border border-slate-300 bg-white/90 px-3.5 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:min-h-9&quot;
+                type=&quot;button&quot;
+              &gt;
+                Log out
+              &lt;/button&gt;
+            &lt;/nav&gt;
+          &lt;/div&gt;
+        &lt;/header&gt;
+        &lt;main
+          class=&quot;mx-auto max-w-6xl px-4 py-8 focus:outline-none sm:px-6 lg:py-12&quot;
+          id=&quot;main-content&quot;
+          tabindex=&quot;-1&quot;
+        &gt;
+          &lt;div
+            class=&quot;space-y-6&quot;
+          &gt;
+            &lt;section
+              class=&quot;eh-glass-panel rounded-3xl border border-white/80 p-6 shadow-sm ring-1 ring-slate-200/75 sm:p-8&quot;
+            &gt;
+              &lt;div
+                class=&quot;flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5&quot;
+              &gt;
+                &lt;div&gt;
+                  &lt;div
+                    class=&quot;flex flex-wrap items-center gap-2.5&quot;
+                  &gt;
+                    &lt;h2
+                      class=&quot;text-2xl font-bold tracking-tight text-slate-900&quot;
+                    &gt;
+                      Upcoming Events
+                    &lt;/h2&gt;
+                  &lt;/div&gt;
+                  &lt;p
+                    class=&quot;mt-1 text-sm text-slate-600&quot;
+                  &gt;
+                    Browse upcoming live events, filter by location or price, and check seat availability.
+                  &lt;/p&gt;
+                &lt;/div&gt;
+                &lt;span
+                  class=&quot;inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700&quot;
+                &gt;
+                  0
+                   
+                  events
+                &lt;/span&gt;
+              &lt;/div&gt;
+              &lt;form
+                aria-label=...
+
+Expected: &quot;/admin&quot;
+Received: &quot;/events&quot;
+
+ ❯ tests/integration/adminRoleRedirect.test.jsx:51:40
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/adminRoleRedirect.test.jsx" name="Phase 24.1 RED: role-based post-login redirection and authorization boundaries &gt; redirects already-authenticated admins away from /, /login, and /register to /admin while still allowing explicit /events navigation" time="1.0261424">
+            <failure message="expected &apos;/events&apos; to be &apos;/admin&apos; // Object.is equality
+
+Ignored nodes: comments, script, style
+[36m&lt;html&gt;[39m
+  [36m&lt;head /&gt;[39m
+  [36m&lt;body&gt;[39m
+    [36m&lt;div&gt;[39m
+      [36m&lt;div[39m
+        [33mclass[39m=[32m&quot;min-h-screen bg-[radial-gradient(ellipse_at_top_left,_rgba(99,102,241,0.12),_transparent_45%),radial-gradient(ellipse_at_bottom_right,_rgba(14,165,233,0.10),_transparent_50%),linear-gradient(to_bottom,#f8fafc,#ffffff)] text-slate-900&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;a[39m
+          [33mclass[39m=[32m&quot;sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-indigo-600 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-400&quot;[39m
+          [33mhref[39m=[32m&quot;#main-content&quot;[39m
+        [36m&gt;[39m
+          [0mSkip to main content[0m
+        [36m&lt;/a&gt;[39m
+        [36m&lt;header[39m
+          [33mclass[39m=[32m&quot;sticky top-0 z-20 border-b border-slate-200/75 bg-white/80 backdrop-blur-xl shadow-xs&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4 sm:px-6&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div[39m
+              [33mclass[39m=[32m&quot;flex items-center gap-3&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;div[39m
+                [33mclass[39m=[32m&quot;flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-700 text-sm font-bold text-white shadow-sm shadow-indigo-500/20&quot;[39m
+              [36m&gt;[39m
+                [0mEH[0m
+              [36m&lt;/div&gt;[39m
+              [36m&lt;div&gt;[39m
+                [36m&lt;h1[39m
+                  [33mclass[39m=[32m&quot;text-xl font-bold tracking-tight text-slate-900&quot;[39m
+                [36m&gt;[39m
+                  [0mEventHub[0m
+                [36m&lt;/h1&gt;[39m
+                [36m&lt;p[39m
+                  [33mclass[39m=[32m&quot;text-xs text-slate-600&quot;[39m
+                [36m&gt;[39m
+                  [0mLive event ticketing &amp; seat management[0m
+                [36m&lt;/p&gt;[39m
+              [36m&lt;/div&gt;[39m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;nav[39m
+              [33maria-label[39m=[32m&quot;Primary navigation&quot;[39m
+              [33mclass[39m=[32m&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;a[39m
+                [33maria-current[39m=[32m&quot;page&quot;[39m
+                [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;[39m
+                [33mhref[39m=[32m&quot;/events&quot;[39m
+              [36m&gt;[39m
+                [0mEvents[0m
+              [36m&lt;/a&gt;[39m
+              [36m&lt;a[39m
+                [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;[39m
+                [33mhref[39m=[32m&quot;/bookings&quot;[39m
+              [36m&gt;[39m
+                [0mMy Bookings[0m
+              [36m&lt;/a&gt;[39m
+              [36m&lt;a[39m
+                [33mclass[39m=[32m&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;[39m
+                [33mhref[39m=[32m&quot;/admin&quot;[39m
+              [36m&gt;[39m
+                [0mAdmin[0m
+              [36m&lt;/a&gt;[39m
+              [36m&lt;div[39m
+                [33maria-hidden[39m=[32m&quot;true&quot;[39m
+                [33mclass[39m=[32m&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;[39m
+              [36m/&gt;[39m
+              [36m&lt;div[39m
+                [33mclass[39m=[32m&quot;flex items-center gap-2 rounded-full border border-slate-200/90 bg-white/80 px-3 py-1 text-xs shadow-2xs&quot;[39m
+              [36m&gt;[39m
+                [36m&lt;span[39m
+                  [33mclass[39m=[32m&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;[39m
+                [36m&gt;[39m
+                  [0mroot.admin@example.com[0m
+                [36m&lt;/span&gt;[39m
+                [36m&lt;span[39m
+                  [33mclass[39m=[32m&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-amber-100 text-amber-900&quot;[39m
+                [36m&gt;[39m
+                  [0madmin[0m
+                [36m&lt;/span&gt;[39m
+              [36m&lt;/div&gt;[39m
+              [36m&lt;button[39m
+                [33mclass[39m=[32m&quot;min-h-10 rounded-lg border border-slate-300 bg-white/90 px-3.5 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:min-h-9&quot;[39m
+                [33mtype[39m=[32m&quot;button&quot;[39m
+              [36m&gt;[39m
+                [0mLog out[0m
+              [36m&lt;/button&gt;[39m
+            [36m&lt;/nav&gt;[39m
+          [36m&lt;/div&gt;[39m
+        [36m&lt;/header&gt;[39m
+        [36m&lt;main[39m
+          [33mclass[39m=[32m&quot;mx-auto max-w-6xl px-4 py-8 focus:outline-none sm:px-6 lg:py-12&quot;[39m
+          [33mid[39m=[32m&quot;main-content&quot;[39m
+          [33mtabindex[39m=[32m&quot;-1&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;space-y-6&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;section[39m
+              [33mclass[39m=[32m&quot;eh-glass-panel rounded-3xl border border-white/80 p-6 shadow-sm ring-1 ring-slate-200/75 sm:p-8&quot;[39m
+            [36m&gt;[39m
+              [36m&lt;div[39m
+                [33mclass[39m=[32m&quot;flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5&quot;[39m
+              [36m&gt;[39m
+                [36m&lt;div&gt;[39m
+                  [36m&lt;div[39m
+                    [33mclass[39m=[32m&quot;flex flex-wrap items-center gap-2.5&quot;[39m
+                  [36m&gt;[39m
+                    [36m&lt;h2[39m
+                      [33mclass[39m=[32m&quot;text-2xl font-bold tracking-tight text-slate-900&quot;[39m
+                    [36m&gt;[39m
+                      [0mUpcoming Events[0m
+                    [36m&lt;/h2&gt;[39m
+                  [36m&lt;/div&gt;[39m
+                  [36m&lt;p[39m
+                    [33mclass[39m=[32m&quot;mt-1 text-sm text-slate-600&quot;[39m
+                  [36m&gt;[39m
+                    [0mBrowse upcoming live events, filter by location or price, and check seat availability.[0m
+                  [36m&lt;/p&gt;[39m
+                [36m&lt;/div&gt;[39m
+                [36m&lt;span[39m
+                  [33mclass[39m=[32m&quot;inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700&quot;[39m
+                [36m&gt;[39m
+                  [0m0[0m
+                  [0m [0m
+                  [0mevents[0m
+                [36m&lt;/span&gt;[39m
+              [36m&lt;/div&gt;[39m
+              [36m&lt;form[39m
+                [33maria-label[39m=[3..." type="AssertionError">
+AssertionError: expected &apos;/events&apos; to be &apos;/admin&apos; // Object.is equality
+
+Ignored nodes: comments, script, style
+&lt;html&gt;
+  &lt;head /&gt;
+  &lt;body&gt;
+    &lt;div&gt;
+      &lt;div
+        class=&quot;min-h-screen bg-[radial-gradient(ellipse_at_top_left,_rgba(99,102,241,0.12),_transparent_45%),radial-gradient(ellipse_at_bottom_right,_rgba(14,165,233,0.10),_transparent_50%),linear-gradient(to_bottom,#f8fafc,#ffffff)] text-slate-900&quot;
+      &gt;
+        &lt;a
+          class=&quot;sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-indigo-600 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-400&quot;
+          href=&quot;#main-content&quot;
+        &gt;
+          Skip to main content
+        &lt;/a&gt;
+        &lt;header
+          class=&quot;sticky top-0 z-20 border-b border-slate-200/75 bg-white/80 backdrop-blur-xl shadow-xs&quot;
+        &gt;
+          &lt;div
+            class=&quot;mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4 sm:px-6&quot;
+          &gt;
+            &lt;div
+              class=&quot;flex items-center gap-3&quot;
+            &gt;
+              &lt;div
+                class=&quot;flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-700 text-sm font-bold text-white shadow-sm shadow-indigo-500/20&quot;
+              &gt;
+                EH
+              &lt;/div&gt;
+              &lt;div&gt;
+                &lt;h1
+                  class=&quot;text-xl font-bold tracking-tight text-slate-900&quot;
+                &gt;
+                  EventHub
+                &lt;/h1&gt;
+                &lt;p
+                  class=&quot;text-xs text-slate-600&quot;
+                &gt;
+                  Live event ticketing &amp; seat management
+                &lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;nav
+              aria-label=&quot;Primary navigation&quot;
+              class=&quot;flex flex-wrap items-center gap-2 sm:gap-3&quot;
+            &gt;
+              &lt;a
+                aria-current=&quot;page&quot;
+                class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 bg-indigo-50 text-indigo-700&quot;
+                href=&quot;/events&quot;
+              &gt;
+                Events
+              &lt;/a&gt;
+              &lt;a
+                class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;
+                href=&quot;/bookings&quot;
+              &gt;
+                My Bookings
+              &lt;/a&gt;
+              &lt;a
+                class=&quot;rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 text-slate-600 hover:bg-slate-100 hover:text-slate-900&quot;
+                href=&quot;/admin&quot;
+              &gt;
+                Admin
+              &lt;/a&gt;
+              &lt;div
+                aria-hidden=&quot;true&quot;
+                class=&quot;hidden h-5 w-px bg-slate-200 sm:block&quot;
+              /&gt;
+              &lt;div
+                class=&quot;flex items-center gap-2 rounded-full border border-slate-200/90 bg-white/80 px-3 py-1 text-xs shadow-2xs&quot;
+              &gt;
+                &lt;span
+                  class=&quot;max-w-44 truncate font-medium text-slate-700 sm:max-w-none&quot;
+                &gt;
+                  root.admin@example.com
+                &lt;/span&gt;
+                &lt;span
+                  class=&quot;rounded-full px-2 py-0.5 font-semibold uppercase tracking-wide bg-amber-100 text-amber-900&quot;
+                &gt;
+                  admin
+                &lt;/span&gt;
+              &lt;/div&gt;
+              &lt;button
+                class=&quot;min-h-10 rounded-lg border border-slate-300 bg-white/90 px-3.5 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:min-h-9&quot;
+                type=&quot;button&quot;
+              &gt;
+                Log out
+              &lt;/button&gt;
+            &lt;/nav&gt;
+          &lt;/div&gt;
+        &lt;/header&gt;
+        &lt;main
+          class=&quot;mx-auto max-w-6xl px-4 py-8 focus:outline-none sm:px-6 lg:py-12&quot;
+          id=&quot;main-content&quot;
+          tabindex=&quot;-1&quot;
+        &gt;
+          &lt;div
+            class=&quot;space-y-6&quot;
+          &gt;
+            &lt;section
+              class=&quot;eh-glass-panel rounded-3xl border border-white/80 p-6 shadow-sm ring-1 ring-slate-200/75 sm:p-8&quot;
+            &gt;
+              &lt;div
+                class=&quot;flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5&quot;
+              &gt;
+                &lt;div&gt;
+                  &lt;div
+                    class=&quot;flex flex-wrap items-center gap-2.5&quot;
+                  &gt;
+                    &lt;h2
+                      class=&quot;text-2xl font-bold tracking-tight text-slate-900&quot;
+                    &gt;
+                      Upcoming Events
+                    &lt;/h2&gt;
+                  &lt;/div&gt;
+                  &lt;p
+                    class=&quot;mt-1 text-sm text-slate-600&quot;
+                  &gt;
+                    Browse upcoming live events, filter by location or price, and check seat availability.
+                  &lt;/p&gt;
+                &lt;/div&gt;
+                &lt;span
+                  class=&quot;inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700&quot;
+                &gt;
+                  0
+                   
+                  events
+                &lt;/span&gt;
+              &lt;/div&gt;
+              &lt;form
+                aria-label=...
+
+Expected: &quot;/admin&quot;
+Received: &quot;/events&quot;
+
+ ❯ tests/integration/adminRoleRedirect.test.jsx:72:40
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+            </failure>
+        </testcase>
+        <testcase classname="tests/integration/adminRoleRedirect.test.jsx" name="Phase 24.1 RED: role-based post-login redirection and authorization boundaries &gt; redirects regular users to /events, hides admin link, and blocks /admin access" time="0.1573154">
+        </testcase>
+    </testsuite>
+</testsuites>
