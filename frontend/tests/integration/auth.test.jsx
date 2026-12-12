@@ -57,7 +57,7 @@ async function establishSession({ id, email, role, token }) {
   fireEvent.click(screen.getByRole('button', { name: /sign in|log in/i }));
 
   await waitFor(() => {
-    expect(window.location.pathname).toBe('/events');
+    expect(window.location.pathname).toBe(role === 'admin' ? '/admin' : '/events');
   });
   loginView.unmount();
 }

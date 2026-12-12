@@ -19,9 +19,8 @@ test.describe('Phase 22 E2E: real-browser EventHub with live FastAPI + isolated 
     await page.getByLabel(/^password$/i).fill('E2EAdminPassword!2026');
     await page.getByRole('button', { name: /^sign in$/i }).click();
 
-    await expect(page).toHaveURL(/\/events/);
-    await page.getByRole('link', { name: /^admin$/i }).click();
     await expect(page).toHaveURL(/\/admin/);
+    await expect(page.getByRole('heading', { name: /admin console/i })).toBeVisible();
 
     await page.getByRole('button', { name: /create event/i }).click();
     await fillEventForm(page.getByRole('dialog'), {
@@ -102,7 +101,7 @@ test.describe('Phase 22 E2E: real-browser EventHub with live FastAPI + isolated 
     await page.getByLabel(/email address/i).fill('e2e-admin@example.com');
     await page.getByLabel(/^password$/i).fill('E2EAdminPassword!2026');
     await page.getByRole('button', { name: /^sign in$/i }).click();
-    await page.getByRole('link', { name: /^admin$/i }).click();
+    await expect(page).toHaveURL(/\/admin/);
 
     await page.getByRole('button', { name: /delete live e2e concert/i }).click();
     dialog = page.getByRole('dialog');

@@ -25,6 +25,10 @@ function isVerifiedUser(candidate) {
   );
 }
 
+function getLandingPath(role) {
+  return role === 'admin' ? '/admin' : '/events';
+}
+
 export default function App() {
   const [currentPath, setCurrentPath] = useState(() => normalizePath(window.location.pathname));
   const [user, setUser] = useState(null);
@@ -85,7 +89,7 @@ export default function App() {
       }
     } else if (authStatus === 'authenticated') {
       if (currentPath === '/' || AUTH_PATHS.has(currentPath)) {
-        navigate('/events', { replace: true });
+        navigate(getLandingPath(user?.role), { replace: true });
       }
     }
   }, [authStatus, currentPath, navigate]);
@@ -106,7 +110,7 @@ export default function App() {
     storeToken(session.access_token);
     setUser({ id: session.id, email: session.email, role: session.role });
     setAuthStatus('authenticated');
-    navigate('/events');
+    navigate(getLandingPath(session.role));
   };
 
   const handleLogout = useCallback(() => {
