@@ -1,0 +1,20 @@
+<testsuites id="" name="" tests="7" failures="0" skipped="0" errors="0" time="23.007072">
+<testsuite name="eventhub.e2e.spec.js" timestamp="2026-12-12T07:10:24.625Z" hostname="" tests="1" failures="0" skipped="0" time="6.382" errors="0">
+<testcase name="Phase 22 E2E: real-browser EventHub with live FastAPI + isolated SQLite › admin creates/adds seats/deletes and user registers, searches, books, cancels, and sees persistence across reload" classname="eventhub.e2e.spec.js" time="6.382">
+</testcase>
+</testsuite>
+<testsuite name="uiAccessibilityAndResponsive.spec.js" timestamp="2026-12-12T07:10:24.625Z" hostname="" tests="6" failures="0" skipped="0" time="8.581" errors="0">
+<testcase name="Phase 23 RED: UI/UX, Responsive Design, Accessibility &amp; Visual Audit › captures viewport screenshots across public, attendee, and admin flows" classname="uiAccessibilityAndResponsive.spec.js" time="2.853">
+</testcase>
+<testcase name="Phase 23 RED: UI/UX, Responsive Design, Accessibility &amp; Visual Audit › mobile filters preserve input and support searching and clearing at 320px" classname="uiAccessibilityAndResponsive.spec.js" time="0.755">
+</testcase>
+<testcase name="Phase 23 RED: UI/UX, Responsive Design, Accessibility &amp; Visual Audit › passes WCAG 2.1 AA axe-core audits across all pages and provides a skip link" classname="uiAccessibilityAndResponsive.spec.js" time="3.514">
+</testcase>
+<testcase name="Phase 23 RED: UI/UX, Responsive Design, Accessibility &amp; Visual Audit › traps Tab and Shift+Tab keyboard focus inside open modal dialogs" classname="uiAccessibilityAndResponsive.spec.js" time="0.571">
+</testcase>
+<testcase name="Phase 23 RED: UI/UX, Responsive Design, Accessibility &amp; Visual Audit › avoids horizontal overflow and provides &gt;=44px mobile touch targets across viewports" classname="uiAccessibilityAndResponsive.spec.js" time="0.578">
+</testcase>
+<testcase name="Phase 23 RED: UI/UX, Responsive Design, Accessibility &amp; Visual Audit › honors prefers-reduced-motion media query with near-zero transition duration" classname="uiAccessibilityAndResponsive.spec.js" time="0.31">
+</testcase>
+</testsuite>
+</testsuites>

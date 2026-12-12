@@ -1,6 +1,10 @@
 # EventHub Final Consolidated Test Report
 
-## Current results — Phase 25
+## Current results after the redesign
+
+All 506 tests passed on 12 December 2026. See the [verification report and machine-readable evidence](redesign-review.md).
+
+## Earlier Phase 25 baseline
 
 Run on 12 December 2026 against application commit `a64d86e`. All **493 executed tests passed**, with zero failures and zero skips.
 
@@ -11,7 +15,7 @@ Run on 12 December 2026 against application commit `a64d86e`. All **493 executed
 | Browser Playwright, responsive and axe-core | 6 | 28.8 s | Passed live workflows and automated accessibility assertions |
 | Production build | — | 2.79 s | Passed |
 
-Current evidence: [backend JUnit](phase-25-backend-junit.xml), [backend coverage](phase-25-backend-coverage.xml), [frontend JUnit](phase-25-frontend-junit.xml), [frontend coverage](phase-25-frontend-coverage-summary.json), and [Playwright JUnit](phase-25-e2e-junit.xml). See the [final audit](phase-25-final-audit.md) for readiness and the [verification log](phase-25-verification.md) for limitations.
+Baseline evidence: [backend JUnit](phase-25-backend-junit.xml), [backend coverage](phase-25-backend-coverage.xml), [frontend JUnit](phase-25-frontend-junit.xml), [frontend coverage](phase-25-frontend-coverage-summary.json), and [Playwright JUnit](phase-25-e2e-junit.xml). See the [final audit](phase-25-final-audit.md) for readiness and the [verification log](phase-25-verification.md) for limitations.
 
 ## Historical Phase 24 baseline
 
