@@ -16,6 +16,14 @@ class EventUnavailableError(Exception):
     """The event has started or has too few seats."""
 
 
+class BookingNotFoundError(Exception):
+    """The booking does not exist for this account."""
+
+
+class BookingCancellationConflict(Exception):
+    """The booking cannot be cancelled in its current state."""
+
+
 def _total_price_text(unit_price: Decimal, tickets: int) -> str:
     """Represent the historical total exactly, including the largest seat count."""
     with localcontext() as context:
@@ -51,6 +59,38 @@ def book_tickets(database: Database, user_id: int, event_id: int, request: Booki
         )
         session.add(booking)
         session.flush()
+        return BookingResponse.model_validate(booking)
+
+
+def cancel_booking(database: Database, user_id: int, booking_id: int) -> BookingResponse:
+    """Cancel a confirmed booking and restore its seats in the same transaction."""
+    owned_booking = (Booking.id == booking_id, Booking.user_id == user_id)
+    mark_cancelled = (
+        update(Booking)
+        .where(*owned_booking, Booking.status == "confirmed")
+        .values(status="cancelled")
+        .returning(Booking)
+    )
+
+    with database.session() as session:
+        booking = session.scalars(mark_cancelled).one_or_none()
+        if booking is None:
+            if session.scalar(select(Booking.id).where(*owned_booking)) is None:
+                raise BookingNotFoundError
+            raise BookingCancellationConflict("Booking is already cancelled")
+
+        # Check the cutoff after the first write has acquired the SQLite writer lock.
+        now = datetime.now(timezone.utc).replace(tzinfo=None)
+        restore_seats = (
+            update(Event)
+            .where(Event.id == booking.event_id, Event.date_time > now,
+                   Event.available_seats <= (2**63 - 1) - booking.tickets)
+            .values(available_seats=Event.available_seats + booking.tickets)
+            .returning(Event.id)
+        )
+        if session.scalar(restore_seats) is None:
+            raise BookingCancellationConflict("Event has started or seats cannot be restored")
+
         return BookingResponse.model_validate(booking)
 
 
