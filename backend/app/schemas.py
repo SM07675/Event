@@ -112,6 +112,12 @@ class BookingResponse(BaseModel):
         return value.replace(tzinfo=timezone.utc)
 
 
+class BookingHistoryItem(BookingResponse):
+    """A saved booking with the current details of its event."""
+
+    event: EventResponse
+
+
 class EventSearchFilters(BaseModel):
     """Optional filters for upcoming events, with inclusive range bounds."""
 
