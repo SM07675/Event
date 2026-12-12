@@ -32,6 +32,10 @@ router = APIRouter(prefix="/api/events", tags=["Events"])
 EventId = Annotated[int, Path(ge=1, le=2**63 - 1)]
 
 
+def _event_not_found() -> HTTPException:
+    return HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Event not found")
+
+
 @router.post("/{event_id}/book", status_code=status.HTTP_201_CREATED, response_model=BookingResponse)
 def book(
     event_id: EventId,
@@ -42,7 +46,7 @@ def book(
     try:
         return book_tickets(database, user.id, event_id, payload)
     except EventNotFoundError:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Event not found") from None
+        raise _event_not_found() from None
     except EventUnavailableError:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Event started or insufficient seats") from None
 
@@ -56,7 +60,7 @@ def add_seats(
     try:
         return add_event_seats(database, event_id, payload)
     except EventNotFoundError:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Event not found") from None
+        raise _event_not_found() from None
 
 
 @router.post(
@@ -80,7 +84,7 @@ def remove(
     try:
         delete_event(database, event_id)
     except EventNotFoundError:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Event not found") from None
+        raise _event_not_found() from None
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
@@ -104,6 +108,6 @@ def replace(
     try:
         return update_event(database, event_id, payload)
     except EventNotFoundError:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Event not found") from None
+        raise _event_not_found() from None
     except DuplicateEventCodeError:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Event code is already in use") from None
