@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="26" failures="0" errors="0" time="3.4091286">
+    <testsuite name="tests/integration/auth.test.jsx" timestamp="2026-12-12T04:31:32.712Z" hostname="Sarvesh" tests="19" failures="0" errors="0" skipped="0" time="2.3307655">
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; renders the login form with accessible email, password, submit, and register navigation" time="0.3288172">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; renders the registration form with accessible email, password, submit, and login navigation" time="0.0749056">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; validates required email and password fields on login and registration without calling the API" time="0.0945905">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; rejects invalid email addresses on registration and login without calling the API" time="0.1059896">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; enforces backend password length bounds (12-128 on registration, 1-128 on login)" time="0.1802802">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; registers a user through POST /api/auth/register and never exposes the password" time="0.0729613">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; displays duplicate email conflicts returned by POST /api/auth/register" time="0.0941821">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; logs in through POST /api/auth/login, stores JWT session safely, and redirects to events" time="0.0644443">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; handles 401 invalid credentials without storing a session or exposing the password" time="0.0627806">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; restores a valid JWT session via GET /api/auth/me and clears expired tokens" time="0.078204">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; redirects already-authenticated users away from /login and /register" time="0.0979622">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; distinguishes regular user and administrator roles from the verified backend response" time="0.1692516">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; enforces protected route access for unauthenticated, regular user, and admin visitors" time="0.2305583">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; clears the JWT session and redirects to /login on logout" time="0.1437088">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; shows loading state and disables submission while an auth request is in flight" time="0.0919117">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; prevents duplicate API requests when a form is submitted repeatedly while pending" time="0.0561188">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; handles network failures, 500 server errors, and backend 422 validation responses safely" time="0.2720768">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; associates accessible labels, aria-invalid, and error descriptions on invalid inputs" time="0.0384535">
+        </testcase>
+        <testcase classname="tests/integration/auth.test.jsx" name="Phase 17 RED: frontend authentication and session management &gt; toggles password visibility without clearing the entered password" time="0.0707187">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/App.test.jsx" timestamp="2026-12-12T04:31:32.755Z" hostname="Sarvesh" tests="2" failures="0" errors="0" skipped="0" time="0.2986689">
+        <testcase classname="tests/unit/App.test.jsx" name="existing application shell &gt; renders the EventHub heading with its accessible role" time="0.2852842">
+        </testcase>
+        <testcase classname="tests/unit/App.test.jsx" name="existing application shell &gt; starts with a clean DOM and renders the application shell subtitle" time="0.0104533">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/authComponents.test.jsx" timestamp="2026-12-12T04:31:32.756Z" hostname="Sarvesh" tests="5" failures="0" errors="0" skipped="0" time="0.7796942">
+        <testcase classname="tests/unit/authComponents.test.jsx" name="Phase 17 REFACTOR: navigation, accessibility, and session regressions &gt; switches between /login and /register via form links and clears field errors on input" time="0.4130007">
+        </testcase>
+        <testcase classname="tests/unit/authComponents.test.jsx" name="Phase 17 REFACTOR: navigation, accessibility, and session regressions &gt; navigates between authenticated routes via Navbar links, aria-current, and browser popstate" time="0.1824686">
+        </testcase>
+        <testcase classname="tests/unit/authComponents.test.jsx" name="Phase 17 REFACTOR: navigation, accessibility, and session regressions &gt; returns regular users from unauthorized /admin view back to /events via the action link" time="0.0735487">
+        </testcase>
+        <testcase classname="tests/unit/authComponents.test.jsx" name="Phase 17 REFACTOR: navigation, accessibility, and session regressions &gt; fails closed when /api/auth/me returns an unrecognized role or storage throws" time="0.0348162">
+        </testcase>
+        <testcase classname="tests/unit/authComponents.test.jsx" name="Phase 17 REFACTOR: navigation, accessibility, and session regressions &gt; handles non-JSON or detail-less API error responses safely" time="0.0728223">
+        </testcase>
+    </testsuite>
+</testsuites>

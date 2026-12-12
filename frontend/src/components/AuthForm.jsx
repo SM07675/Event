@@ -1,8 +1,40 @@
 import { useId, useRef, useState } from 'react';
 import { validateAuthForm } from '../utils/authValidation.js';
+import Alert from './ui/Alert.jsx';
+import AppLink from './ui/AppLink.jsx';
+import FormField, { inputClassName } from './ui/FormField.jsx';
+
+const MODE_COPY = {
+  login: {
+    badge: 'Welcome Back',
+    heading: 'Sign in to EventHub',
+    subtitle: 'Sign in with your EventHub credentials to browse events and manage tickets.',
+    submitLabel: 'Sign in',
+    loadingLabel: 'Signing in...',
+    autoComplete: 'current-password',
+    passwordPlaceholder: 'Enter your password',
+    switchPrompt: 'New to EventHub?',
+    switchLabel: 'Create account',
+    switchPath: '/register',
+  },
+  register: {
+    badge: 'New Attendee Account',
+    heading: 'Create account',
+    subtitle: 'Register to discover upcoming events, reserve seats, and manage your bookings.',
+    submitLabel: 'Create account',
+    loadingLabel: 'Creating account...',
+    autoComplete: 'new-password',
+    passwordPlaceholder: 'At least 12 characters',
+    passwordHint: 'Use 12 to 128 characters for your account password.',
+    switchPrompt: 'Already have an account?',
+    switchLabel: 'Sign in',
+    switchPath: '/login',
+  },
+};
 
 export default function AuthForm({ mode, onSubmit, onNavigate }) {
   const isRegister = mode === 'register';
+  const copy = MODE_COPY[mode] || MODE_COPY.login;
   const emailId = useId();
   const passwordId = useId();
   const emailErrorId = useId();
@@ -16,6 +48,12 @@ export default function AuthForm({ mode, onSubmit, onNavigate }) {
   const [successMessage, setSuccessMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const submittingRef = useRef(false);
+
+  const clearFieldError = (field) => {
+    if (fieldErrors[field]) {
+      setFieldErrors((prev) => ({ ...prev, [field]: '' }));
+    }
+  };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -51,51 +89,31 @@ export default function AuthForm({ mode, onSubmit, onNavigate }) {
     }
   };
 
-  const handleSwitchMode = (event) => {
-    event.preventDefault();
-    onNavigate(isRegister ? '/login' : '/register');
-  };
-
   return (
     <section className="mx-auto w-full max-w-md">
-      <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xl shadow-slate-200/50 sm:p-8">
+      <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xl shadow-slate-200/50 transition-shadow sm:p-8">
         <div className="mb-6">
           <span className="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
-            {isRegister ? 'New Attendee Account' : 'Welcome Back'}
+            {copy.badge}
           </span>
-          <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900">
-            {isRegister ? 'Create account' : 'Sign in to EventHub'}
-          </h2>
-          <p className="mt-1.5 text-sm text-slate-600">
-            {isRegister
-              ? 'Register to discover upcoming events, reserve seats, and manage your bookings.'
-              : 'Sign in with your EventHub credentials to browse events and manage tickets.'}
-          </p>
+          <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900">{copy.heading}</h2>
+          <p className="mt-1.5 text-sm text-slate-600">{copy.subtitle}</p>
         </div>
 
         {apiError && (
-          <div
-            role="alert"
-            className="mb-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800"
-          >
+          <Alert variant="error" className="mb-5">
             {apiError}
-          </div>
+          </Alert>
         )}
 
         {successMessage && (
-          <div
-            role="status"
-            className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800"
-          >
+          <Alert variant="success" className="mb-5">
             {successMessage}
-          </div>
+          </Alert>
         )}
 
         <form onSubmit={handleSubmit} noValidate className="space-y-5">
-          <div>
-            <label htmlFor={emailId} className="block text-sm font-medium text-slate-700">
-              Email address
-            </label>
+          <FormField label="Email address" htmlFor={emailId} error={fieldErrors.email} errorId={emailErrorId}>
             <input
               id={emailId}
               name="email"
@@ -104,51 +122,37 @@ export default function AuthForm({ mode, onSubmit, onNavigate }) {
               value={email}
               onChange={(e) => {
                 setEmail(e.target.value);
-                if (fieldErrors.email) {
-                  setFieldErrors((prev) => ({ ...prev, email: '' }));
-                }
+                clearFieldError('email');
               }}
               aria-invalid={fieldErrors.email ? 'true' : undefined}
               aria-describedby={fieldErrors.email ? emailErrorId : undefined}
               placeholder="you@example.com"
-              className={`mt-1.5 block w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:outline-none focus:ring-2 ${
-                fieldErrors.email
-                  ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-200'
-                  : 'border-slate-300 focus:border-indigo-500 focus:ring-indigo-200'
-              }`}
+              className={inputClassName(Boolean(fieldErrors.email))}
             />
-            {fieldErrors.email && (
-              <p id={emailErrorId} className="mt-1.5 text-sm text-rose-600">
-                {fieldErrors.email}
-              </p>
-            )}
-          </div>
+          </FormField>
 
-          <div>
-            <label htmlFor={passwordId} className="block text-sm font-medium text-slate-700">
-              Password
-            </label>
-            <div className="relative mt-1.5">
+          <FormField
+            label="Password"
+            htmlFor={passwordId}
+            error={fieldErrors.password}
+            errorId={passwordErrorId}
+            hint={copy.passwordHint}
+          >
+            <div className="relative">
               <input
                 id={passwordId}
                 name="password"
                 type={showPassword ? 'text' : 'password'}
-                autoComplete={isRegister ? 'new-password' : 'current-password'}
+                autoComplete={copy.autoComplete}
                 value={password}
                 onChange={(e) => {
                   setPassword(e.target.value);
-                  if (fieldErrors.password) {
-                    setFieldErrors((prev) => ({ ...prev, password: '' }));
-                  }
+                  clearFieldError('password');
                 }}
                 aria-invalid={fieldErrors.password ? 'true' : undefined}
                 aria-describedby={fieldErrors.password ? passwordErrorId : undefined}
-                placeholder={isRegister ? 'At least 12 characters' : 'Enter your password'}
-                className={`block w-full rounded-xl border bg-white py-2.5 pl-3.5 pr-20 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:outline-none focus:ring-2 ${
-                  fieldErrors.password
-                    ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-200'
-                    : 'border-slate-300 focus:border-indigo-500 focus:ring-indigo-200'
-                }`}
+                placeholder={copy.passwordPlaceholder}
+                className={inputClassName(Boolean(fieldErrors.password), 'pr-20')}
               />
               <button
                 type="button"
@@ -160,15 +164,7 @@ export default function AuthForm({ mode, onSubmit, onNavigate }) {
                 {showPassword ? 'Hide' : 'Show'}
               </button>
             </div>
-            {isRegister && (
-              <p className="mt-1.5 text-xs text-slate-500">Use 12 to 128 characters for your account password.</p>
-            )}
-            {fieldErrors.password && (
-              <p id={passwordErrorId} className="mt-1.5 text-sm text-rose-600">
-                {fieldErrors.password}
-              </p>
-            )}
-          </div>
+          </FormField>
 
           <button
             type="submit"
@@ -176,40 +172,19 @@ export default function AuthForm({ mode, onSubmit, onNavigate }) {
             aria-busy={isSubmitting}
             className="flex w-full items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {isSubmitting
-              ? isRegister
-                ? 'Creating account...'
-                : 'Signing in...'
-              : isRegister
-                ? 'Create account'
-                : 'Sign in'}
+            {isSubmitting ? copy.loadingLabel : copy.submitLabel}
           </button>
         </form>
 
         <div className="mt-6 border-t border-slate-100 pt-5 text-center text-sm text-slate-600">
-          {isRegister ? (
-            <>
-              Already have an account?{' '}
-              <a
-                href="/login"
-                onClick={handleSwitchMode}
-                className="font-semibold text-indigo-600 transition hover:text-indigo-700"
-              >
-                Sign in
-              </a>
-            </>
-          ) : (
-            <>
-              New to EventHub?{' '}
-              <a
-                href="/register"
-                onClick={handleSwitchMode}
-                className="font-semibold text-indigo-600 transition hover:text-indigo-700"
-              >
-                Create account
-              </a>
-            </>
-          )}
+          {copy.switchPrompt}{' '}
+          <AppLink
+            href={copy.switchPath}
+            onNavigate={onNavigate}
+            className="rounded font-semibold text-indigo-600 transition hover:text-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          >
+            {copy.switchLabel}
+          </AppLink>
         </div>
       </div>
     </section>
