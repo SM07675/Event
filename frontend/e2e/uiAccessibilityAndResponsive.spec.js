@@ -1,31 +1,12 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { maybeScreenshot } from './screenshots.js';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-
-const THIS_DIR = path.dirname(fileURLToPath(import.meta.url));
-const REPO_ROOT = path.resolve(THIS_DIR, '..', '..');
-const SCREENSHOT_DIR = path.join(
-  REPO_ROOT,
-  'reports',
-  'screenshots',
-  process.env.SCREENSHOT_PHASE || 'before',
-);
 
 const VIEWPORTS = [
   { name: 'desktop', width: 1440, height: 900 },
   { name: 'tablet', width: 768, height: 1024 },
   { name: 'mobile', width: 390, height: 844 },
 ];
-
-async function maybeScreenshot(page, fileName) {
-  if (process.env.CAPTURE_SCREENSHOTS !== '1') {
-    return;
-  }
-  fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
-  await page.screenshot({ path: path.join(SCREENSHOT_DIR, fileName), fullPage: true });
-}
 
 async function loginAs(page, email, password, expectedUrl = /\/events/) {
   await page.goto('/login');
@@ -118,6 +99,7 @@ test.describe('Phase 23 RED: UI/UX, Responsive Design, Accessibility & Visual Au
 
     await page.getByRole('link', { name: /my bookings/i }).click();
     await expect(page.getByRole('heading', { name: /my bookings/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /cancel booking/i }).first()).toBeVisible();
     await maybeScreenshot(page, 'bookings-desktop.png');
 
     await page.getByRole('button', { name: /cancel booking/i }).first().click();
@@ -139,9 +121,34 @@ test.describe('Phase 23 RED: UI/UX, Responsive Design, Accessibility & Visual Au
     await maybeScreenshot(page, 'admin-event-dialog-desktop.png');
     await page.keyboard.press('Escape');
 
+    await page.getByRole('button', { name: /edit symphony glass gala/i }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await maybeScreenshot(page, 'admin-edit-desktop.png');
+    await page.keyboard.press('Escape');
+
     await page.getByRole('button', { name: /add seats to symphony glass gala/i }).click();
     await expect(page.getByRole('dialog')).toBeVisible();
     await maybeScreenshot(page, 'admin-seats-dialog-desktop.png');
+  });
+
+  test('mobile filters preserve input and support searching and clearing at 320px', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 740 });
+    await loginAs(page, 'ui-audit-user@example.com', 'UiAuditPass!2026');
+    const toggle = page.getByRole('button', { name: /event filters/i });
+    const venue = page.getByLabel('Venue', { exact: true });
+    await expect(venue).toBeHidden();
+    await toggle.click();
+    await venue.fill('Harbor');
+    await toggle.click();
+    await expect(venue).toBeHidden();
+    await toggle.click();
+    await expect(venue).toHaveValue('Harbor');
+    await page.getByRole('button', { name: 'Apply filters' }).click();
+    await expect(page.locator('article')).toHaveCount(1);
+    await expect(page.locator('article')).toContainText('Symphony Glass Gala');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    await page.getByRole('button', { name: 'Clear filters' }).click();
+    await expect(venue).toHaveValue('');
   });
 
   test('passes WCAG 2.1 AA axe-core audits across all pages and provides a skip link', async ({ page }) => {

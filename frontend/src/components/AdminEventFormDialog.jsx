@@ -66,6 +66,10 @@ export default function AdminEventFormDialog({ event, onClose, onSaved, onUnauth
     }
 
     setFieldErrors({});
+    // Keep sub-millisecond precision from the API for unrelated edits.
+    if (isEditMode && values.date_time === toDateTimeLocalInput(event.date_time)) {
+      validation.payload.date_time = event.date_time;
+    }
     await runAction(async () => {
       const token = getStoredToken();
       const saved = isEditMode
@@ -190,6 +194,7 @@ export default function AdminEventFormDialog({ event, onClose, onSaved, onUnauth
               id={fieldId('date_time')}
               name="date_time"
               type="datetime-local"
+              step={values.date_time.includes('.') ? '0.001' : '1'}
               value={values.date_time}
               onChange={handleFieldChange('date_time')}
               aria-invalid={Boolean(fieldErrors.date_time)}

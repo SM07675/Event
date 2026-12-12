@@ -18,10 +18,11 @@ export function validatePassword(password, { minLength }) {
   if (typeof password !== 'string' || password.length === 0) {
     return 'Password is required.';
   }
-  if (password.length < minLength) {
+  const length = Array.from(password).length;
+  if (length < minLength) {
     return `Password must be at least ${minLength} characters long.`;
   }
-  if (password.length > PASSWORD_MAX_LENGTH) {
+  if (length > PASSWORD_MAX_LENGTH) {
     return `Password must be at most ${PASSWORD_MAX_LENGTH} characters long.`;
   }
   return '';

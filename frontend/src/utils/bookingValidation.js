@@ -9,6 +9,9 @@ export function validateTicketQuantity(rawValue, availableSeats) {
   }
 
   const quantity = Number.parseInt(trimmed, 10);
+  if (!Number.isSafeInteger(quantity)) {
+    return { error: 'Ticket quantity is too large.', quantity: null };
+  }
   if (quantity < 1) {
     return { error: 'Ticket quantity must be at least 1.', quantity: null };
   }
@@ -21,22 +24,28 @@ export function validateTicketQuantity(rawValue, availableSeats) {
   return { error: '', quantity };
 }
 
+// The API returns non-negative decimal strings. Never round a stored total through Number.
+function centsOf(price) {
+  const match = /^(\d+)(?:\.(\d{1,2}))?$/.exec(String(price));
+  if (!match) return null;
+  return BigInt(match[1]) * 100n + BigInt((match[2] ?? '').padEnd(2, '0'));
+}
+
+function decimalAmount(cents) {
+  return `${cents / 100n}.${String(cents % 100n).padStart(2, '0')}`;
+}
+
 export function formatTicketPrice(price, { includeSymbol = true } = {}) {
-  const numeric = Number(price);
-  if (Number.isNaN(numeric)) {
-    return includeSymbol ? `$${price}` : String(price);
-  }
-  const formatted = numeric.toFixed(2);
+  const cents = centsOf(price);
+  const formatted = cents === null ? String(price) : decimalAmount(cents);
   return includeSymbol ? `$${formatted}` : formatted;
 }
 
 export function formatEstimatedTotal(unitPrice, rawValue) {
   const trimmed = String(rawValue ?? '').trim();
-  const unitCents = Math.round(Number(unitPrice) * 100);
-  if (!/^\d+$/.test(trimmed) || Number.isNaN(unitCents)) {
+  const unitCents = centsOf(unitPrice);
+  if (!/^\d+$/.test(trimmed) || !Number.isSafeInteger(Number(trimmed)) || unitCents === null) {
     return '$0.00';
   }
-  const qty = Number.parseInt(trimmed, 10);
-  const totalCents = unitCents * qty;
-  return `$${(totalCents / 100).toFixed(2)}`;
+  return `$${decimalAmount(unitCents * BigInt(trimmed))}`;
 }

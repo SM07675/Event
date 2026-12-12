@@ -76,7 +76,10 @@ class EventFields(BaseModel):
         # Interpret offset-free date/times as UTC; store all instants consistently.
         if value.tzinfo is None:
             value = value.replace(tzinfo=timezone.utc)
-        return value.astimezone(timezone.utc)
+        try:
+            return value.astimezone(timezone.utc)
+        except OverflowError:
+            raise ValueError("Event time is outside the supported UTC range") from None
 
 
 class EventCreateRequest(EventFields):

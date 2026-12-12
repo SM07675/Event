@@ -9,12 +9,8 @@ export function toDateTimeLocalInput(isoString) {
   if (Number.isNaN(date.getTime())) {
     return '';
   }
-  const year = date.getUTCFullYear();
-  const month = String(date.getUTCMonth() + 1).padStart(2, '0');
-  const day = String(date.getUTCDate()).padStart(2, '0');
-  const hours = String(date.getUTCHours()).padStart(2, '0');
-  const minutes = String(date.getUTCMinutes()).padStart(2, '0');
-  return `${year}-${month}-${day}T${hours}:${minutes}`;
+  // The browser control displays UTC wall time without a zone suffix.
+  return date.toISOString().slice(0, -1).replace(/\.000$/, '').replace(/(T\d{2}:\d{2}):00$/, '$1');
 }
 
 export function toUtcIsoDateTime(rawValue) {
@@ -26,7 +22,7 @@ export function toUtcIsoDateTime(rawValue) {
   let candidate = trimmed;
   if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(trimmed)) {
     candidate = `${trimmed}:00Z`;
-  } else if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(trimmed)) {
+  } else if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?$/.test(trimmed)) {
     candidate = `${trimmed}Z`;
   }
 

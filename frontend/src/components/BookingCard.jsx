@@ -10,7 +10,8 @@ const BookingCard = memo(function BookingCard({ booking, onCancelRequest }) {
   const ticketUnit = booking.tickets === 1 ? 'ticket' : 'tickets';
 
   return (
-    <article className="eh-glass-card flex flex-col justify-between rounded-2xl border border-white/80 p-5 shadow-sm ring-1 ring-slate-200/75 transition duration-200 hover:-translate-y-0.5 hover:border-indigo-200/80 hover:shadow-lg hover:shadow-indigo-500/10">
+    <article className="surface group flex min-w-0 flex-col justify-between overflow-hidden p-5">
+      <div aria-hidden="true" className={`poster poster-${(booking.event.id ?? booking.id) % 3}`} />
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="rounded-md bg-slate-100 px-2.5 py-0.5 font-mono text-xs font-semibold text-slate-700">
@@ -55,7 +56,7 @@ const BookingCard = memo(function BookingCard({ booking, onCancelRequest }) {
         </dl>
       </div>
 
-      <div className="mt-5 space-y-4 border-t border-slate-100 pt-4">
+      <div className="mt-5 space-y-4 border-t border-dashed border-slate-300 pt-4">
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">Original Total</p>

@@ -9,7 +9,7 @@ import Alert from './ui/Alert.jsx';
 import CardSkeletonGrid from './ui/CardSkeletonGrid.jsx';
 import PageHeaderCard from './ui/PageHeaderCard.jsx';
 
-export default function AdminDashboard({ user, onUnauthorized }) {
+export default function AdminDashboard({ onUnauthorized }) {
   const [events, setEvents] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
@@ -153,7 +153,7 @@ export default function AdminDashboard({ user, onUnauthorized }) {
             Administrator
           </span>
         }
-        subtitle={`Manage events, pricing, schedules, and seat capacity for ${user.email}.`}
+        subtitle="Manage schedules, ticket prices and seat availability."
         action={
           <button
             type="button"
@@ -164,7 +164,7 @@ export default function AdminDashboard({ user, onUnauthorized }) {
           </button>
         }
       >
-        <dl className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <dl className="metrics mt-5 grid grid-cols-3 gap-2 sm:gap-4">
           <div className="rounded-2xl border border-slate-200/80 bg-white/75 px-4 py-3.5 shadow-2xs">
             <dt className="text-xs font-semibold uppercase tracking-wide text-slate-600">Upcoming Events</dt>
             <dd className="mt-1 text-2xl font-bold text-slate-900">{events.length}</dd>
@@ -223,7 +223,7 @@ export default function AdminDashboard({ user, onUnauthorized }) {
           </section>
         )
       ) : (
-        <section className="eh-glass-card overflow-hidden rounded-3xl border border-white/80 shadow-sm ring-1 ring-slate-200/75">
+        <section className="surface overflow-hidden">
           <div className="w-full md:overflow-x-auto">
             <table className="w-full divide-y divide-slate-200 text-left text-sm">
               <thead className="hidden bg-slate-50/90 text-xs font-semibold uppercase tracking-wide text-slate-600 md:table-header-group">

@@ -20,6 +20,7 @@ from app.services.events import (
     DuplicateEventCodeError,
     EventHasBookingsError,
     EventNotFoundError,
+    SeatLimitError,
     add_event_seats,
     create_event,
     delete_event,
@@ -60,6 +61,8 @@ def add_seats(
 ) -> EventResponse:
     try:
         return add_event_seats(database, event_id, payload)
+    except SeatLimitError:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Seat limit exceeded") from None
     except EventNotFoundError:
         raise _event_not_found() from None
 

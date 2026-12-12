@@ -79,7 +79,7 @@ export default function MyBookingsPage({ onNavigate, onUnauthorized }) {
     <div className="space-y-6">
       <PageHeaderCard
         title="My Bookings"
-        subtitle="Review your confirmed and cancelled reservations or cancel eligible upcoming tickets."
+        subtitle="You can cancel a booking until the event starts."
         action={
           <span className="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
             {bookings.length} {bookings.length === 1 ? 'booking' : 'bookings'}

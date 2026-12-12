@@ -156,7 +156,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(ellipse_at_top_left,_rgba(99,102,241,0.12),_transparent_45%),radial-gradient(ellipse_at_bottom_right,_rgba(14,165,233,0.10),_transparent_50%),linear-gradient(to_bottom,#f8fafc,#ffffff)] text-slate-900">
+    <div className="min-h-screen text-slate-900">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-indigo-600 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-400"
@@ -164,7 +164,7 @@ export default function App() {
         Skip to main content
       </a>
       <Navbar user={user} currentPath={currentPath} onNavigate={navigate} onLogout={handleLogout} />
-      <main id="main-content" tabIndex={-1} className="mx-auto max-w-6xl px-4 py-8 focus:outline-none sm:px-6 lg:py-12">
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-7xl px-4 py-6 focus:outline-none sm:px-8 lg:py-10">
         {renderContent()}
       </main>
     </div>

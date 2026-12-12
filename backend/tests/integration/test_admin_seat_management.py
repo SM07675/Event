@@ -339,3 +339,23 @@ def test_concurrent_seat_additions_and_ticket_bookings_maintain_consistency(api_
         assert saved.tickets == qty
         assert saved.status == "confirmed"
         assert saved.total_price == Decimal("12.50") * qty
+
+
+def test_capacity_limit_is_inclusive_and_overflow_leaves_seats_unchanged(api_client, database, account):
+    limit = 2**63 - 1
+    target = create_event(database, event_details(available_seats=limit - 1))
+    _, headers = account("limit@example.com", admin=True)
+
+    assert add_seats(api_client, target.id, {"seats": 1}, headers).status_code == 200
+    assert add_seats(api_client, target.id, {"seats": 1}, headers).status_code == 409
+    assert seat_counts(database) == {target.id: limit}
+
+
+@pytest.mark.parametrize("instant", ["0001-01-01T00:00:00+01:00", "9999-12-31T23:59:59-01:00"])
+def test_unrepresentable_event_time_is_rejected_without_writes(api_client, database, account, instant):
+    _, headers = account("dates@example.com", admin=True)
+    payload = event_details().model_dump(mode="json")
+    payload["date_time"] = instant
+
+    assert api_client.post(EVENTS_URL, json=payload, headers=headers).status_code == 422
+    assert event_snapshots(database) == {}
