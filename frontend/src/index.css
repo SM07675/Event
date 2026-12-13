@@ -1,15 +1,29 @@
 @import "tailwindcss";
 
+@property --x {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+
+@property --y {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 0px;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: light;
   }
 
   body {
-    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: #0f172a;
-    background-color: #f5f7fb;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Geist", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+    color: #082038;
+    background-color: #dff2fe;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -24,101 +38,712 @@
   }
 }
 
-@theme {
-  --color-indigo-50: #eaf0ff;
-  --color-indigo-100: #dce6ff;
-  --color-indigo-200: #b5ccff;
-  --color-indigo-500: #3868ed;
-  --color-indigo-600: #194cdb;
-  --color-indigo-700: #123fb9;
-  --color-indigo-800: #173785;
-  --radius-xl: 0.625rem;
+button:enabled {
+  cursor: pointer;
 }
 
-button:enabled { cursor: pointer; }
-button:focus-visible, a:focus-visible, input:focus-visible {
-  outline: 2px solid #194cdb;
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #0274b3;
   outline-offset: 3px;
 }
 
-main, [role="dialog"] { overflow-wrap: anywhere; }
-input { min-width: 0; }
-nav a { min-height: 44px; display: flex; align-items: center; }
-.surface, .filters, .metrics > div {
-  background: white;
-  border: 1px solid #dce3ee;
-  border-radius: 16px;
-  box-shadow: 0 3px 8px #102a5606;
+main,
+[role="dialog"] {
+  overflow-wrap: anywhere;
 }
-.filters { padding: 1.25rem; }
-.metrics > div { border-left: 4px solid #194cdb; }
-.metrics > div:nth-child(2) { border-left-color: #088571; }
-.metrics > div:last-child { border-left-color: #ed8851; }
-.metrics dd, article dd, td { font-variant-numeric: tabular-nums; }
-thead th { background: #edf2fa; }
-tbody tr:hover { background: #f5f8ff; }
-article.surface { transition: box-shadow .18s, border-color .18s; }
-article.surface:hover { box-shadow: 0 8px 24px #0e315014; border-color: #b9caf0; }
 
-.auth-layout {
-  display: grid;
-  grid-template-columns: 1.12fr 1fr;
-  align-items: center;
-  gap: clamp(2rem, 6vw, 6rem);
-  margin: clamp(0px, 5vh - 32px, 48px) auto;
-  padding: 12px clamp(2rem, 6vw, 6rem) 12px 12px;
-  max-width: 1120px;
-  background: white;
-  border: 1px solid #dce3ee;
-  border-radius: 28px;
-  box-shadow: 0 16px 48px #2339680b;
+input {
+  min-width: 0;
 }
-.festival {
-  border-radius: 19px;
-  background: #101e55 url('./festival.svg') center bottom / 100% auto no-repeat;
-  min-height: clamp(540px, 43vw, 620px);
-  padding: 10% 8%;
-  color: white;
-  font-size: clamp(2.1rem, 3.7vw, 3.4rem);
-  line-height: 1.04;
-  font-weight: 700;
-  letter-spacing: -.055em;
+
+/* ==========================================================================
+   Apple Light Sky Blue Liquid Glass Design System
+   ========================================================================== */
+body:not(#home) {
+  color-scheme: light;
+  background:
+    radial-gradient(ellipse 85% 60% at 10% -8%, rgba(125, 211, 252, 0.72), transparent 58%),
+    radial-gradient(ellipse 75% 55% at 92% 6%, rgba(165, 243, 252, 0.75), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 50% 102%, rgba(147, 197, 253, 0.65), transparent 60%),
+    linear-gradient(165deg, #eef8ff 0%, #d8efff 48%, #cceafe 100%);
 }
-.festival span { color: #a7eaff; }
-.poster {
-  height: 76px;
-  margin: -1.25rem -1.25rem 1.2rem;
-  background: #152871 url('./festival.svg') center 82% / cover;
+
+/* Ambient luminous sky-blue aurora orbs behind crystal glass */
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
 }
-.poster-1 {
-  background: repeating-radial-gradient(circle at 74% 185%, transparent 0 9px, #ffb892 10px 12px, transparent 13px 19px),
-              linear-gradient(125deg, #461668, #bb4266 65%, #f78152);
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(95px);
+  opacity: 0.68;
+  will-change: transform;
 }
-.poster-2 {
-  background: repeating-linear-gradient(115deg, transparent 0 16px, #77fbea55 16px 19px, transparent 20px 30px),
-              radial-gradient(ellipse at 30% 130%, #20d6bd, #006878 52%, #082657);
+
+.ambient-orb--one {
+  width: 42rem;
+  height: 42rem;
+  top: -14rem;
+  left: -10rem;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.58), rgba(125, 211, 252, 0.2) 70%, transparent);
 }
-@media (max-width: 52rem) {
-  .auth-layout { display: block; padding: 10px 10px 2rem; max-width: 480px; margin: 0 auto; }
-  .auth-layout > div:last-child { padding: 0 .75rem; }
-  .festival { display: none; }
-  .auth-layout::before {
-    content: '';
-    display: block;
-    border-radius: 18px;
-    height: 110px;
-    margin-bottom: 1.5rem;
-    background: #101e55 url('./festival.svg') center 84% / cover;
+
+.ambient-orb--two {
+  width: 38rem;
+  height: 38rem;
+  top: 8%;
+  right: -10rem;
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.45), rgba(186, 230, 253, 0.22) 70%, transparent);
+}
+
+.ambient-orb--three {
+  width: 34rem;
+  height: 34rem;
+  bottom: -10rem;
+  left: 28%;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.42), rgba(186, 230, 253, 0.18) 70%, transparent);
+}
+
+/* Core Apple Light Liquid Glass surface */
+.liquid,
+.liquid-panel,
+.auth-layout,
+[role="dialog"] {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(240, 249, 255, 0.48) 52%,
+    rgba(224, 242, 254, 0.62) 100%
+  );
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(125, 211, 252, 0.42),
+    0 20px 50px rgba(14, 116, 144, 0.14);
+  backdrop-filter: var(--lens, blur(28px)) saturate(190%);
+  -webkit-backdrop-filter: var(--lens, blur(28px)) saturate(190%);
+}
+
+.liquid.refract {
+  backdrop-filter: var(--lens) blur(10px) saturate(200%);
+  -webkit-backdrop-filter: var(--lens) blur(10px) saturate(200%);
+}
+
+/* Overhead crystal glass reflection arc */
+.glass-reflection {
+  overflow: hidden;
+}
+
+.glass-reflection::after {
+  content: "";
+  position: absolute;
+  inset: 1px 4% auto;
+  height: 46%;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(255, 255, 255, 0.14) 65%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glass-reflection > * {
+  position: relative;
+  z-index: 1;
+}
+
+.liquid::before,
+.liquid-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    260px circle at var(--x, 50%) var(--y, 0px),
+    rgba(255, 255, 255, 0.55),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  z-index: -1;
+}
+
+@media (hover: hover) {
+  .liquid:hover::before,
+  .liquid-panel:hover::before {
+    opacity: 1;
   }
 }
+
+.glass-rim {
+  position: relative;
+}
+
+.glass-rim::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.35) 38%,
+    rgba(125, 211, 252, 0.32) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Inputs & date controls */
+body:not(#home) input,
+body:not(#home) select {
+  background-color: rgba(255, 255, 255, 0.72);
+  border-color: rgba(14, 116, 144, 0.22);
+  color: #082038;
+  box-shadow:
+    inset 0 1px 2px rgba(14, 116, 144, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+body:not(#home) input::placeholder {
+  color: #476c8a;
+}
+
+body:not(#home) input:focus,
+body:not(#home) select:focus {
+  border-color: #0284c7;
+  background-color: rgba(255, 255, 255, 0.92);
+}
+
+body:not(#home) input[type="date"]::-webkit-calendar-picker-indicator,
+body:not(#home) input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.2s;
+}
+
+body:not(#home) input[type="date"]::-webkit-calendar-picker-indicator:hover,
+body:not(#home) input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* Luminous Sky-Azure Liquid Glass Primary Buttons (>5:1 contrast with white text) */
+body:not(#home) .bg-indigo-600:not(:disabled) {
+  position: relative;
+  overflow: hidden;
+  color: #ffffff;
+  font-weight: 700;
+  background: linear-gradient(
+    175deg,
+    #0280c4 0%,
+    #0268a4 52%,
+    #03588c 100%
+  );
+  border: 1px solid rgba(186, 230, 253, 0.72);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.52),
+    inset 0 -2px 6px rgba(3, 55, 92, 0.35),
+    0 10px 26px rgba(2, 132, 199, 0.32);
+}
+
+body:not(#home) .bg-indigo-600:enabled:hover {
+  background: linear-gradient(
+    175deg,
+    #038cd6 0%,
+    #0274b5 52%,
+    #02629b 100%
+  );
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -2px 6px rgba(3, 55, 92, 0.3),
+    0 14px 32px rgba(14, 165, 233, 0.42);
+}
+
+body:not(#home) .bg-rose-600 {
+  color: #ffffff;
+  background: linear-gradient(175deg, #e11d48 0%, #be123c 100%);
+  border: 1px solid rgba(254, 205, 211, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 8px 22px rgba(225, 29, 72, 0.25);
+}
+
+body:not(#home) .bg-emerald-700 {
+  color: #ffffff;
+  background: linear-gradient(175deg, #059669 0%, #047857 100%);
+  border: 1px solid rgba(167, 243, 208, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 8px 22px rgba(5, 150, 105, 0.25);
+}
+
+body:not(#home) button {
+  transition: transform 0.2s ease, background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+body:not(#home) button:enabled:active {
+  transform: scale(0.975);
+}
+
+/* Modal Glass */
+body:not(#home) [role="dialog"] {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(232, 246, 255, 0.88) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 26px;
+  overflow-x: hidden;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    0 28px 65px rgba(7, 48, 86, 0.26);
+}
+
+/* Navigation Bar */
+.app-nav {
+  padding: 14px 4vw 0;
+}
+
+.app-nav-shell {
+  border-radius: 9999px;
+  max-width: 1180px;
+  transition: --x .17s ease-out, --y .17s ease-out, box-shadow .25s;
+  box-shadow: inset 0 1.5px 1px white, inset 0 -1px 2px #75cfff80, 0 8px 26px #0645751c;
+}
+
+.app-nav-shell.glass-reflection::after {
+  inset: 0;
+  height: auto;
+  border-radius: inherit;
+  background: radial-gradient(200px 32px at var(--x) 0, #ffffffd9, transparent),
+              linear-gradient(180deg, #ffffff61, transparent 46%, #8bd5ff0d 80%, #fff3);
+}
+.app-nav-shell nav a {
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+@media (min-width: 640px) and (max-width: 767px) {
+  .app-nav-shell nav a { padding-inline: .55rem; font-size: 13px }
+  .app-nav-shell nav svg { display: none }
+}
+@media (max-width: 639px) {
+  .app-nav-shell nav a { flex: 1 0 auto; font-size: 13px; padding-inline: .25rem }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-nav-shell { transition: none }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .app-nav-shell.glass-reflection::after { display: none }
+}
+
+.app-nav-shell--scrolled {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(224, 242, 254, 0.78) 100%
+  );
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(125, 211, 252, 0.5),
+    0 20px 48px rgba(14, 116, 144, 0.18);
+}
+
+.app-nav nav a {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+}
+
+.app-nav a[aria-current="page"] {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(224, 242, 254, 0.88) 100%
+  );
+  color: #03588c;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 6px 18px rgba(14, 165, 233, 0.22);
+}
+
+/* Glass Surfaces & Admin Table */
+.surface,
+.metrics > div {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.76) 0%,
+    rgba(232, 246, 255, 0.56) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 24px;
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    0 18px 42px rgba(14, 116, 144, 0.12);
+}
+
+.metrics dd,
+article dd,
+td {
+  font-variant-numeric: tabular-nums;
+}
+
+thead th {
+  background: rgba(186, 230, 253, 0.35);
+}
+
+tbody tr:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* Filter Bar */
+.filters {
+  border-radius: 26px;
+  padding: 1.35rem;
+}
+
+.filters input[name="name"] {
+  padding-left: 2.55rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%230274b3' fill='none' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15 15 6 6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 18px;
+  background-position: 13px center;
+}
+
+/* ==========================================================================
+   Physical Light Sky Blue Liquid Glass Ticket Cards
+   ========================================================================== */
+.ticket-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(240, 249, 255, 0.68) 52%,
+    rgba(224, 242, 254, 0.78) 100%
+  );
+  backdrop-filter: blur(28px) saturate(195%);
+  -webkit-backdrop-filter: blur(28px) saturate(195%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(125, 211, 252, 0.45),
+    0 22px 48px rgba(14, 116, 144, 0.14);
+  transition: transform 0.35s cubic-bezier(0.2, 0.85, 0.25, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+.ticket-card:hover {
+  transform: translateY(-3px);
+  border-color: #ffffff;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    0 28px 56px rgba(2, 132, 199, 0.2),
+    0 0 32px rgba(125, 211, 252, 0.35);
+}
+
+.ticket-poster {
+  position: relative;
+  aspect-ratio: 2.1;
+  overflow: hidden;
+}
+
+.ticket-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% 52%;
+  transition: transform 0.55s cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+
+.ticket-card:hover .ticket-poster img {
+  transform: scale(1.05);
+}
+
+.ticket-poster-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 32, 56, 0.18) 0%,
+    rgba(8, 32, 56, 0.05) 55%,
+    rgba(8, 32, 56, 0.48) 100%
+  );
+}
+
+/* Perforated divider with sky-ice notches */
+.ticket-perforation {
+  position: relative;
+  border-top: 2px dashed rgba(14, 116, 144, 0.24);
+}
+
+.ticket-perforation::before,
+.ticket-perforation::after {
+  content: "";
+  position: absolute;
+  top: -13px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #d2edfe;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 2px 5px rgba(14, 116, 144, 0.18);
+  z-index: 2;
+}
+
+.ticket-perforation::before {
+  left: -13px;
+}
+
+.ticket-perforation::after {
+  right: -13px;
+}
+
+.ticket-stub-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(224, 242, 254, 0.35) 0%,
+    rgba(186, 230, 253, 0.48) 100%
+  );
+}
+
+.ticket-barcode {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  height: 24px;
+  opacity: 0.48;
+}
+
+.ticket-barcode span {
+  display: block;
+  background: currentColor;
+  border-radius: 1px;
+}
+
+/* Smooth pill curve for Liquid Glass action buttons */
+body:not(#home) :is(.ticket-action, .ticket-form button[type="submit"]):not(:disabled) {
+  border-radius: 9999px;
+}
+
+.ticket-action:focus-visible,
+.ticket-form button[type="submit"]:focus-visible {
+  outline: 2px solid #0274b3;
+  outline-offset: 2px;
+}
+
+.ticket-action svg {
+  display: inline-block;
+  margin-right: 8px;
+  vertical-align: middle;
+  transform: rotate(-12deg);
+}
+
+.ticket-form .ticket-total {
+  border: 1px solid rgba(14, 116, 144, 0.18);
+  background: linear-gradient(135deg, rgba(224, 242, 254, 0.8), rgba(186, 230, 253, 0.55));
+  border-radius: 18px;
+}
+
+.ticket-total strong {
+  color: #03588c;
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticket-form input[type="number"] {
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+}
+
+.ticket-form input::-webkit-inner-spin-button {
+  appearance: none;
+}
+
+.ticket-form button[type="submit"] {
+  flex: 1;
+}
+
+.ticket-head {
+  border-bottom: 2px dashed rgba(14, 116, 144, 0.22);
+  position: relative;
+}
+
+.ticket-head h3 {
+  font-size: 1.45rem;
+}
+
+.ticket-head::before,
+.ticket-head::after {
+  content: "";
+  position: absolute;
+  bottom: -11px;
+  left: -1.85rem;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(14, 116, 144, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.ticket-head::after {
+  left: auto;
+  right: -1.85rem;
+}
+
+@media (min-width: 640px) {
+  .ticket-head::before {
+    left: -2.35rem;
+  }
+  .ticket-head::after {
+    right: -2.35rem;
+  }
+}
+
+/* Auth Layout */
+.auth-layout {
+  display: grid;
+  grid-template-columns: 1.16fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5.5rem);
+  margin: 2.5vh auto;
+  max-width: 1120px;
+  border-radius: 32px;
+  padding: 14px clamp(1.75rem, 5vw, 5rem) 14px 14px;
+}
+
+.festival {
+  min-height: clamp(500px, 42vw, 600px);
+  padding: 10% 8%;
+  border-radius: 24px;
+  background:
+    linear-gradient(180deg, rgba(6, 24, 48, 0.85) 0%, rgba(6, 24, 48, 0.22) 68%, rgba(56, 189, 248, 0.28) 100%),
+    url('/arena.jpg') 82% center / cover;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+  font-size: clamp(2.1rem, 3.6vw, 3.35rem);
+  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+}
+
+.festival span {
+  color: #7dd3fc;
+}
+
+@media (max-width: 52rem) {
+  .auth-layout {
+    display: block;
+    padding: 14px 14px 2rem;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .auth-layout > div:last-child {
+    padding: 0 0.75rem;
+  }
+  .festival {
+    display: none;
+  }
+  .auth-layout::before {
+    content: "";
+    display: block;
+    border-radius: 20px;
+    height: 120px;
+    margin-bottom: 1.5rem;
+    background:
+      linear-gradient(180deg, rgba(6, 24, 48, 0.25), rgba(6, 24, 48, 0.65)),
+      url('/arena.jpg') 85% 55% / cover;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+}
+
 @media (max-width: 40rem) {
-  .filters { padding: .4rem 1rem; }
-  .filters > div:not(.hidden) { padding-bottom: .6rem; }
-  .metrics > div { padding: .65rem .45rem; border-radius: 10px; }
-  .metrics dt { font-size: .68rem; line-height: 1.35; letter-spacing: 0; }
-  .metrics dd { font-size: 1.25rem; }
-  nav a { flex: 1; justify-content: center; padding-inline: .25rem; }
-  input:not([type=checkbox]) { font-size: 1rem; }
-  button { min-height: 44px; }
-  button[aria-pressed] { min-height: 0; }
+  .app-nav {
+    padding-top: 10px;
+  }
+  .app-nav-shell {
+    border-radius: 26px;
+  }
+  .app-nav nav a {
+    flex: 1 0 auto;
+    justify-content: center;
+    padding-inline: 0.25rem;
+    min-height: 44px;
+  }
+  .filters {
+    padding: 0.75rem 1rem;
+  }
+  .filters > div:not(.hidden) {
+    padding-bottom: 0.5rem;
+  }
+  .metrics > div {
+    padding: 0.7rem 0.5rem;
+    border-radius: 14px;
+  }
+  .metrics dt {
+    font-size: 0.68rem;
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+  .metrics dd {
+    font-size: 1.25rem;
+  }
+  input:not([type="checkbox"]) {
+    font-size: 1rem;
+  }
+  button {
+    min-height: 44px;
+  }
+  button[aria-pressed] {
+    min-height: 0;
+  }
+}
+
+@media (min-width: 641px) {
+  .app-nav nav a {
+    min-height: 38px;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid,
+  .liquid-panel,
+  .auth-layout,
+  .surface,
+  .ticket-card,
+  [role="dialog"] {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: #eef8ff;
+  }
+  .liquid::before,
+  .liquid-panel::before {
+    display: none;
+  }
 }

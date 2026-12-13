@@ -39,7 +39,7 @@ export default function App() {
     if (normalizePath(window.location.pathname) !== normalized) {
       window.history[replace ? 'replaceState' : 'pushState']({}, '', normalized);
     }
-    setCurrentPath(normalized);
+    setCurrentPath(normalizePath(window.location.pathname));
   }, []);
 
   useEffect(() => {
@@ -85,14 +85,14 @@ export default function App() {
   useEffect(() => {
     if (authStatus === 'unauthenticated') {
       if (currentPath === '/' || PROTECTED_PATHS.has(currentPath) || !AUTH_PATHS.has(currentPath)) {
-        navigate('/login', { replace: true });
+        navigate(currentPath === '/bookings' ? '/login?next=bookings' : '/login', { replace: true });
       }
     } else if (authStatus === 'authenticated') {
       if (currentPath === '/' || AUTH_PATHS.has(currentPath)) {
         navigate(getLandingPath(user?.role), { replace: true });
       }
     }
-  }, [authStatus, currentPath, navigate]);
+  }, [authStatus, currentPath, navigate, user?.role]);
 
   const handleRegister = async ({ email, password }) => {
     const account = await registerUser({ email, password });
@@ -110,7 +110,8 @@ export default function App() {
     storeToken(session.access_token);
     setUser({ id: session.id, email: session.email, role: session.role });
     setAuthStatus('authenticated');
-    navigate(getLandingPath(session.role));
+    const returnToBookings = new URLSearchParams(window.location.search).get('next') === 'bookings';
+    navigate(returnToBookings ? '/bookings' : getLandingPath(session.role));
   };
 
   const handleLogout = useCallback(() => {
@@ -125,9 +126,9 @@ export default function App() {
       return (
         <div
           role="status"
-          className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm"
+          className="liquid-panel mx-auto max-w-md rounded-3xl p-8 text-center"
         >
-          <p className="text-sm font-medium text-slate-600">Verifying your session...</p>
+          <p className="text-sm font-medium text-slate-700">Verifying your session...</p>
         </div>
       );
     }
@@ -156,15 +157,20 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen text-slate-900">
+    <div className="relative min-h-screen text-slate-900">
+      <div className="ambient-canvas" aria-hidden="true">
+        <div className="ambient-orb ambient-orb--one" />
+        <div className="ambient-orb ambient-orb--two" />
+        <div className="ambient-orb ambient-orb--three" />
+      </div>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-indigo-600 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-400"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-indigo-600 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-sky-300"
       >
         Skip to main content
       </a>
       <Navbar user={user} currentPath={currentPath} onNavigate={navigate} onLogout={handleLogout} />
-      <main id="main-content" tabIndex={-1} className="mx-auto max-w-7xl px-4 py-6 focus:outline-none sm:px-8 lg:py-10">
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-7xl px-4 py-6 focus:outline-none sm:px-8 lg:py-8">
         {renderContent()}
       </main>
     </div>

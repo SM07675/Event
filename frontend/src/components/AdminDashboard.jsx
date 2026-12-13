@@ -149,7 +149,7 @@ export default function AdminDashboard({ onUnauthorized }) {
       <PageHeaderCard
         title="Admin Console"
         badge={
-          <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">
+          <span className="rounded-full border border-amber-300 bg-amber-100/90 px-3 py-1 text-xs font-bold text-amber-900">
             Administrator
           </span>
         }
@@ -158,24 +158,24 @@ export default function AdminDashboard({ onUnauthorized }) {
           <button
             type="button"
             onClick={handleOpenCreate}
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2"
           >
             Create event
           </button>
         }
       >
         <dl className="metrics mt-5 grid grid-cols-3 gap-2 sm:gap-4">
-          <div className="rounded-2xl border border-slate-200/80 bg-white/75 px-4 py-3.5 shadow-2xs">
-            <dt className="text-xs font-semibold uppercase tracking-wide text-slate-600">Upcoming Events</dt>
-            <dd className="mt-1 text-2xl font-bold text-slate-900">{events.length}</dd>
+          <div className="glass-rim px-4 py-3.5">
+            <dt className="text-xs font-bold uppercase tracking-wide text-slate-600">Upcoming Events</dt>
+            <dd className="mt-1 text-2xl font-extrabold text-slate-900">{events.length}</dd>
           </div>
-          <div className="rounded-2xl border border-slate-200/80 bg-white/75 px-4 py-3.5 shadow-2xs">
-            <dt className="text-xs font-semibold uppercase tracking-wide text-slate-600">Total Available Seats</dt>
-            <dd className="mt-1 text-2xl font-bold text-slate-900">{totalSeats}</dd>
+          <div className="glass-rim px-4 py-3.5">
+            <dt className="text-xs font-bold uppercase tracking-wide text-slate-600">Total Available Seats</dt>
+            <dd className="mt-1 text-2xl font-extrabold text-sky-800">{totalSeats}</dd>
           </div>
-          <div className="rounded-2xl border border-slate-200/80 bg-white/75 px-4 py-3.5 shadow-2xs">
-            <dt className="text-xs font-semibold uppercase tracking-wide text-slate-600">Sold-Out Events</dt>
-            <dd className="mt-1 text-2xl font-bold text-slate-900">{soldOutCount}</dd>
+          <div className="glass-rim px-4 py-3.5">
+            <dt className="text-xs font-bold uppercase tracking-wide text-slate-600">Sold-Out Events</dt>
+            <dd className="mt-1 text-2xl font-extrabold text-rose-700">{soldOutCount}</dd>
           </div>
         </dl>
       </PageHeaderCard>
@@ -187,7 +187,7 @@ export default function AdminDashboard({ onUnauthorized }) {
           <button
             type="button"
             onClick={() => loadEvents()}
-            className="rounded-lg border border-rose-300 bg-white px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
+            className="rounded-full border border-rose-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-rose-800 transition hover:bg-rose-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
           >
             Retry
           </button>
@@ -198,7 +198,7 @@ export default function AdminDashboard({ onUnauthorized }) {
         <div className="space-y-4">
           <div
             role="status"
-            className="rounded-xl border border-indigo-100 bg-indigo-50/70 px-4 py-3 text-sm font-medium text-indigo-800"
+            className="liquid-panel rounded-2xl px-4 py-3 text-sm font-semibold text-sky-900"
           >
             Loading events...
           </div>
@@ -206,16 +206,16 @@ export default function AdminDashboard({ onUnauthorized }) {
         </div>
       ) : events.length === 0 ? (
         !errorMessage && (
-          <section className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center shadow-sm">
-            <h3 className="text-lg font-semibold text-slate-900">No events scheduled yet.</h3>
-            <p className="mt-1.5 text-sm text-slate-600">
+          <section className="liquid-panel rounded-3xl p-10 text-center">
+            <h3 className="text-lg font-bold text-slate-900">No events scheduled yet.</h3>
+            <p className="mt-1.5 text-sm text-slate-700">
               Create your first event to start managing tickets and seat capacity.
             </p>
             <div className="mt-5">
               <button
                 type="button"
                 onClick={handleOpenCreate}
-                className="inline-flex rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                className="inline-flex rounded-full bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
               >
                 Create your first event
               </button>
@@ -223,10 +223,10 @@ export default function AdminDashboard({ onUnauthorized }) {
           </section>
         )
       ) : (
-        <section className="surface overflow-hidden">
+        <section className="surface glass-rim overflow-hidden">
           <div className="w-full md:overflow-x-auto">
-            <table className="w-full divide-y divide-slate-200 text-left text-sm">
-              <thead className="hidden bg-slate-50/90 text-xs font-semibold uppercase tracking-wide text-slate-600 md:table-header-group">
+            <table className="w-full divide-y divide-sky-900/10 text-left text-sm">
+              <thead className="hidden text-xs font-bold uppercase tracking-wide text-slate-700 md:table-header-group">
                 <tr>
                   <th scope="col" className="px-5 py-3.5">
                     Event

@@ -81,7 +81,8 @@ export default function MyBookingsPage({ onNavigate, onUnauthorized }) {
         title="My Bookings"
         subtitle="You can cancel a booking until the event starts."
         action={
-          <span className="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/85 bg-white/70 px-3.5 py-1.5 text-xs font-bold text-sky-900 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_12px_rgba(14,116,144,0.1)]">
+            <span className="h-2 w-2 rounded-full bg-sky-600" aria-hidden="true" />
             {bookings.length} {bookings.length === 1 ? 'booking' : 'bookings'}
           </span>
         }
@@ -94,30 +95,30 @@ export default function MyBookingsPage({ onNavigate, onUnauthorized }) {
         <div className="space-y-4">
           <div
             role="status"
-            className="rounded-xl border border-indigo-100 bg-indigo-50/70 px-4 py-3 text-sm font-medium text-indigo-800"
+            className="liquid-panel rounded-2xl px-4 py-3 text-sm font-semibold text-sky-900"
           >
             Loading bookings...
           </div>
           <CardSkeletonGrid />
         </div>
       ) : bookings.length === 0 ? (
-        <section className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center shadow-sm">
-          <h3 className="text-lg font-semibold text-slate-900">You have no bookings yet.</h3>
-          <p className="mt-1.5 text-sm text-slate-600">
+        <section className="liquid-panel rounded-3xl p-10 text-center">
+          <h3 className="text-lg font-bold text-slate-900">You have no bookings yet.</h3>
+          <p className="mt-1.5 text-sm text-slate-700">
             Browse upcoming events to reserve your first tickets.
           </p>
           <div className="mt-5">
             <AppLink
               href="/events"
               onNavigate={onNavigate}
-              className="inline-flex rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+              className="inline-flex rounded-full bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
             >
               Browse upcoming events
             </AppLink>
           </div>
         </section>
       ) : (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {bookings.map((booking) => (
             <BookingCard key={booking.id} booking={booking} onCancelRequest={handleCancelRequest} />
           ))}

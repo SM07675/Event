@@ -122,7 +122,7 @@ describe('Phase 19 RED: ticket booking dialog and reservation flows', () => {
 
     const quantityInput = within(dialog).getByLabelText(/tickets|quantity/i);
     expect(quantityInput).toHaveValue(1);
-    expect(within(dialog).getByText(/\$125\.50/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/₹125\.50/)).toBeInTheDocument();
   });
 
   it('increases and decreases ticket quantity and updates the calculated total price', async () => {
@@ -140,16 +140,16 @@ describe('Phase 19 RED: ticket booking dialog and reservation flows', () => {
 
     fireEvent.click(increaseButton);
     expect(quantityInput).toHaveValue(2);
-    expect(within(dialog).getByText(/\$251\.00/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/₹251\.00/)).toBeInTheDocument();
     expect(decreaseButton).toBeEnabled();
 
     fireEvent.click(increaseButton);
     expect(quantityInput).toHaveValue(3);
-    expect(within(dialog).getByText(/\$376\.50/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/₹376\.50/)).toBeInTheDocument();
 
     fireEvent.click(decreaseButton);
     expect(quantityInput).toHaveValue(2);
-    expect(within(dialog).getByText(/\$251\.00/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/₹251\.00/)).toBeInTheDocument();
   });
 
   it('prevents zero, negative, fractional, and above-available-seat quantities without calling the API', async () => {
@@ -220,7 +220,7 @@ describe('Phase 19 RED: ticket booking dialog and reservation flows', () => {
       });
     });
 
-    expect(await screen.findByRole('status')).toHaveTextContent(/confirmed|booking.*99|\$251\.00/i);
+    expect(await screen.findByRole('status')).toHaveTextContent(/confirmed|booking.*99|₹251\.00/i);
     expect(within(card).getByText(/8 seats available/i)).toBeInTheDocument();
   });
 

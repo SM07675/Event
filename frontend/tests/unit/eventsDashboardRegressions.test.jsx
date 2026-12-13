@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import EventCard from '../../src/components/EventCard.jsx';
 import { buildSearchQuery, searchEvents } from '../../src/services/eventsApi.js';
+import { getTicketDateParts } from '../../src/utils/dateFormatting.js';
 import { INITIAL_EVENT_FILTERS } from '../../src/utils/eventFilters.js';
 import { renderApp } from '../helpers/renderApp.jsx';
 
@@ -149,7 +150,7 @@ describe('Phase 18 REFACTOR: dashboard edge cases and race-condition regressions
       />,
     );
     expect(screen.getByText('TBD')).toBeInTheDocument();
-    expect(screen.getByText('$N/A')).toBeInTheDocument();
+    expect(screen.getByText('₹N/A')).toBeInTheDocument();
   });
 
   it('builds /api/events/search without a trailing question mark when filters are empty', async () => {
@@ -164,5 +165,38 @@ describe('Phase 18 REFACTOR: dashboard edge cases and race-condition regressions
         headers: { Authorization: 'Bearer token-123' },
       }),
     );
+  });
+
+  it('clears validation errors on filter change, supports quick category pills, and extracts UTC ticket date parts safely', async () => {
+    expect(getTicketDateParts('2027-07-04T18:00:00Z')).toEqual(
+      expect.objectContaining({ isValid: true, month: 'JUL', day: '04', year: '2027' }),
+    );
+    expect(getTicketDateParts('TBD')).toEqual(
+      expect.objectContaining({ isValid: false, month: 'TBD', day: '--', dateLabel: 'TBD' }),
+    );
+
+    const searchQueries = [];
+    renderEventsPage(
+      () => jsonResponse([BASE_EVENT]),
+      (url) => {
+        searchQueries.push(url.searchParams.get('category'));
+        return jsonResponse([BASE_EVENT]);
+      },
+    );
+
+    await screen.findByText('Acoustic Evening');
+
+    fireEvent.change(screen.getByLabelText(/start date/i), { target: { value: '2027-08-10' } });
+    fireEvent.change(screen.getByLabelText(/end date/i), { target: { value: '2027-08-01' } });
+    fireEvent.click(screen.getByRole('button', { name: /apply filters/i }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(/start date/i);
+
+    fireEvent.change(screen.getByLabelText(/end date/i), { target: { value: '2027-08-20' } });
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Music' }));
+    await waitFor(() => {
+      expect(searchQueries).toEqual(['Music']);
+    });
   });
 });

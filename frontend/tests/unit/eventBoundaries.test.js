@@ -24,10 +24,10 @@ it('counts Unicode code points like the API when validating registration', () =>
 });
 
 it('shows the exact cents of a large booking returned as a decimal string', () => {
-  expect(formatTicketPrice('9999999999989999.99')).toBe('$9999999999989999.99');
+  expect(formatTicketPrice('9999999999989999.99')).toBe('₹9999999999989999.99');
 });
 
 it('estimates large totals without rounding cents or displaying infinity', () => {
-  expect(formatEstimatedTotal('9999999999.99', '1000001')).toBe('$10000009999989999.99');
-  expect(formatEstimatedTotal('10.00', '9'.repeat(400))).toBe('$0.00');
+  expect(formatEstimatedTotal('9999999999.99', '1000001')).toBe('₹10000009999989999.99');
+  expect(formatEstimatedTotal('10.00', '9'.repeat(400))).toBe('₹0.00');
 });

@@ -159,7 +159,7 @@ describe('Phase 20 RED: My Bookings history and cancellation interface', () => {
     expect(first.getByText(/19:30/)).toBeInTheDocument();
     expect(first.getByText(/#101/)).toBeInTheDocument();
     expect(first.getByText(/2 tickets/i)).toBeInTheDocument();
-    expect(first.getByText(/\$251\.00/)).toBeInTheDocument();
+    expect(first.getByText(/₹251\.00/)).toBeInTheDocument();
     expect(first.getByText(/10:15/)).toBeInTheDocument();
     expect(first.getByText(/Confirmed/i)).toBeInTheDocument();
 
@@ -167,7 +167,7 @@ describe('Phase 20 RED: My Bookings history and cancellation interface', () => {
     expect(second.getByRole('heading', { name: /Spring Opera Night/i })).toBeInTheDocument();
     expect(second.getByText(/#102/)).toBeInTheDocument();
     expect(second.getByText(/1 ticket/i)).toBeInTheDocument();
-    expect(second.getByText(/\$180\.00/)).toBeInTheDocument();
+    expect(second.getByText(/₹180\.00/)).toBeInTheDocument();
     expect(second.getByText(/Cancelled/i)).toBeInTheDocument();
   });
 
@@ -265,7 +265,7 @@ describe('Phase 20 RED: My Bookings history and cancellation interface', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(await screen.findByRole('status')).toHaveTextContent(/cancelled|restored/i);
     expect(within(card).getByText(/Cancelled/i)).toBeInTheDocument();
-    expect(within(card).getByText(/\$251\.00/)).toBeInTheDocument();
+    expect(within(card).getByText(/₹251\.00/)).toBeInTheDocument();
     expect(within(card).getByText(/2 tickets/i)).toBeInTheDocument();
   });
 

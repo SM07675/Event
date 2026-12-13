@@ -78,14 +78,14 @@ export default function ModalDialog({
   return (
     <div
       onClick={handleBackdropClick}
-      className="fixed inset-0 z-40 flex items-center justify-center bg-slate-950/45 p-4 backdrop-blur-sm transition-opacity"
+      className="fixed inset-0 z-40 flex items-center justify-center bg-sky-950/35 p-4 backdrop-blur-md transition-opacity"
     >
       <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className={`w-full ${maxWidthClass} max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl sm:p-7`}
+        className={`glass-rim w-full ${maxWidthClass} max-h-[90vh] overflow-x-hidden overflow-y-auto rounded-3xl p-5 shadow-2xl sm:p-7`}
       >
         {children}
       </div>

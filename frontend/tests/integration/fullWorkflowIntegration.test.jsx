@@ -242,7 +242,7 @@ describe('Phase 22 RED: full frontend SPA workflows, XSS safety, and session res
 
     // Go to My Bookings and cancel
     fireEvent.click(screen.getByRole('link', { name: /my bookings/i }));
-    expect(await screen.findByText(/\$150\.00/)).toBeInTheDocument();
+    expect(await screen.findByText(/₹150\.00/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /cancel booking/i }));
     fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: /confirm cancellation/i }));
     expect(await screen.findByRole('status')).toHaveTextContent(/cancelled/i);

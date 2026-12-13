@@ -11,6 +11,7 @@ htmlcov/
 
 # Node and generated frontend assets
 node_modules/
+.vercel/
 .npm-cache/
 dist/
 coverage/

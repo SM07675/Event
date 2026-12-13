@@ -15,7 +15,7 @@ export function BookingsWorkspace({ onNavigate, onUnauthorized }) {
 export function AdminWorkspace({ user, onNavigate, onUnauthorized }) {
   if (user.role !== 'admin') {
     return (
-      <section className="mx-auto max-w-xl rounded-2xl border border-rose-200 bg-white p-6 shadow-sm sm:p-8">
+      <section className="liquid-panel mx-auto max-w-xl rounded-3xl p-6 sm:p-8">
         <Alert variant="error">
           Insufficient permissions. You are not authorized to access administrator controls.
         </Alert>
@@ -23,7 +23,7 @@ export function AdminWorkspace({ user, onNavigate, onUnauthorized }) {
           <AppLink
             href="/events"
             onNavigate={onNavigate}
-            className="inline-flex rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            className="inline-flex rounded-full bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
           >
             Return to events
           </AppLink>

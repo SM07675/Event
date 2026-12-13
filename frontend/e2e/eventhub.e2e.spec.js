@@ -84,15 +84,15 @@ test.describe('Phase 22 E2E: real-browser EventHub with live FastAPI + isolated 
     await page.getByRole('button', { name: /book ticket/i }).click();
     dialog = page.getByRole('dialog');
     await dialog.getByLabel(/ticket quantity/i).fill('3');
-    await expect(dialog).toContainText('$135.00');
+    await expect(dialog).toContainText('₹135.00');
     await dialog.getByRole('button', { name: /confirm booking/i }).click();
     await expect(page.getByText(/12 seats available/i)).toBeVisible();
     await maybeScreenshot(page, 'confirmed-desktop.png');
 
     await page.getByRole('link', { name: /my bookings/i }).click();
-    await expect(page.getByText('$135.00')).toBeVisible();
+    await expect(page.getByText('₹135.00')).toBeVisible();
     await page.reload();
-    await expect(page.getByText('$135.00')).toBeVisible();
+    await expect(page.getByText('₹135.00')).toBeVisible();
 
     await page.getByRole('button', { name: /cancel booking/i }).click();
     await page.getByRole('dialog').getByRole('button', { name: /confirm cancellation/i }).click();

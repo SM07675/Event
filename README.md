@@ -140,10 +140,10 @@ Press **Ctrl+C** in each server window to stop it. The API and admin CLI create 
 
 ### Try a complete booking
 
-1. **Create an event.** Sign in as the administrator. In **Admin → Create event**, enter a unique code, name, venue, category and a future time in UTC. Set the price to `$45.00` and the available seats to `15`.
+1. **Create an event.** Sign in as the administrator. In **Admin → Create event**, enter a unique code, name, venue, category and a future time in UTC. Set the price to `₹45.00` and the available seats to `15`.
 2. **Find the event.** Log out, register a separate attendee and sign in. Open **Events**, enter the venue and select **Apply filters**. On mobile, expand **Event filters** first.
-3. **Reserve three seats.** Select **Book ticket**, enter `3` and check the `$135.00` estimate. Confirm the booking. The remaining count should be `12`.
-4. **Check the receipt.** Open **My Bookings** and reload the page. The confirmed booking retains its `$135.00` total even if the administrator changes the ticket price later.
+3. **Reserve three seats.** Select **Book ticket**, enter `3` and check the `₹135.00` estimate. Confirm the booking. The remaining count should be `12`.
+4. **Check the receipt.** Open **My Bookings** and reload the page. The confirmed booking retains its `₹135.00` total even if the administrator changes the ticket price later.
 5. **Cancel before the event starts.** Confirm cancellation and return to **Events**. With no other changes, the count returns to `15`. The cancelled record remains in history.
 
 | Choose tickets | Confirmed reservation |
@@ -320,6 +320,14 @@ npm.cmd run preview -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
 Vite writes the build to `frontend/dist/`. Stop the Vite development server before previewing on port `5173`. Keep FastAPI running on `8000`. The preview uses a permitted local origin. A deployed SPA also needs a history fallback to `index.html` for deep links, an appropriate API base URL at build time and an explicit backend origin allowlist.
+
+### Deploy the frontend on Vercel
+
+Set the Vercel project root to `frontend`, select the Vite preset, and set `VITE_API_BASE_URL` to the public HTTPS URL of your FastAPI service before building. The Vercel rewrite keeps routes such as `/login` and `/bookings` working after a refresh.
+
+For an all-Vercel deployment, create a second project with the FastAPI preset and the `backend` root. Connect a PostgreSQL database through Vercel Marketplace and use the integration's `DATABASE_URL` in the backend project. Set a new `JWT_SECRET_KEY` there and add the frontend's HTTPS origin to `CORS_ORIGINS`. Deploy the API before setting `VITE_API_BASE_URL` on the frontend project. Redeploy the frontend to apply the new build-time value.
+
+Development uses file-backed SQLite. The cloud database starts empty. To create an administrator, run `python -m app.create_admin` from `backend/` with the hosted `DATABASE_URL` available to that process. Enter the account details interactively.
 
 ## Architecture
 

@@ -90,14 +90,14 @@ export default function AdminEventFormDialog({ event, onClose, onSaved, onUnauth
       onClose={onClose}
       maxWidthClass="max-w-xl"
     >
-      <div className="border-b border-slate-100 pb-4">
-        <span className="inline-flex items-center rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700">
+      <div className="border-b border-sky-900/15 pb-4">
+        <span className="inline-flex items-center rounded-full border border-sky-300 bg-sky-100/90 px-2.5 py-0.5 text-xs font-bold text-sky-900">
           {isEditMode ? 'Edit Event' : 'New Event'}
         </span>
         <h3 id={titleId} className="mt-2 text-xl font-bold tracking-tight text-slate-900">
           {isEditMode ? `Update ${event.name}` : 'Create a New Event'}
         </h3>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-slate-700">
           All timestamps are stored and displayed in UTC. Seat counts and prices are verified on the server.
         </p>
       </div>
@@ -206,7 +206,7 @@ export default function AdminEventFormDialog({ event, onClose, onSaved, onUnauth
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <FormField
-            label="Ticket price ($)"
+            label="Ticket price (₹)"
             htmlFor={fieldId('ticket_price')}
             error={fieldErrors.ticket_price}
             errorId={errorId('ticket_price')}
@@ -248,12 +248,12 @@ export default function AdminEventFormDialog({ event, onClose, onSaved, onUnauth
           </FormField>
         </div>
 
-        <div className="flex flex-wrap items-center justify-end gap-3 border-t border-slate-100 pt-4">
+        <div className="flex flex-wrap items-center justify-end gap-3 border-t border-sky-900/15 pt-4">
           <button
             type="button"
             onClick={onClose}
             disabled={isSubmitting}
-            className="min-h-11 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:opacity-50"
+            className="min-h-11 rounded-full border border-white/85 bg-white/75 px-4 py-2.5 text-sm font-semibold text-slate-800 shadow-2xs transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 disabled:opacity-50"
           >
             Cancel
           </button>
@@ -261,7 +261,7 @@ export default function AdminEventFormDialog({ event, onClose, onSaved, onUnauth
             type="submit"
             disabled={isSubmitting}
             aria-busy={isSubmitting}
-            className="min-h-11 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+            className="min-h-11 rounded-full bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isEditMode
               ? isSubmitting

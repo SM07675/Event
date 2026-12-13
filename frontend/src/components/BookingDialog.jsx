@@ -1,3 +1,4 @@
+import { formatUtcDateTime } from '../utils/dateFormatting.js';
 import { useCallback, useId, useRef, useState } from 'react';
 import { useDialogAction } from '../hooks/useDialogAction.js';
 import { bookEventTickets } from '../services/bookingsApi.js';
@@ -8,6 +9,7 @@ import ModalDialog from './ui/ModalDialog.jsx';
 import QuantitySelector from './ui/QuantitySelector.jsx';
 
 export default function BookingDialog({ event, onClose, onBooked, onConflict, onUnauthorized }) {
+  const { dateLabel, timeLabel } = formatUtcDateTime(event.date_time);
   const titleId = useId();
   const quantityId = useId();
   const quantityErrorId = useId();
@@ -64,15 +66,16 @@ export default function BookingDialog({ event, onClose, onBooked, onConflict, on
 
   return (
     <ModalDialog titleId={titleId} isBusy={isSubmitting} initialFocusRef={quantityInputRef} onClose={onClose}>
-      <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+      <div className="ticket-head flex items-start justify-between gap-4 pb-4">
         <div>
-          <span className="inline-flex items-center rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700">
+          <span className="inline-flex items-center rounded-full border border-sky-300 bg-sky-100/90 px-2.5 py-0.5 font-mono text-xs font-bold text-sky-900">
             {event.event_code}
           </span>
           <h3 id={titleId} className="mt-2 text-xl font-bold tracking-tight text-slate-900">
             {event.name}
           </h3>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-slate-700">
+            {dateLabel} {timeLabel} <br />
             {event.venue} · {event.available_seats} {event.available_seats === 1 ? 'seat' : 'seats'} available
           </p>
         </div>
@@ -81,7 +84,7 @@ export default function BookingDialog({ event, onClose, onBooked, onConflict, on
           onClick={onClose}
           disabled={isSubmitting}
           aria-label="Dismiss"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:opacity-50"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/85 bg-white/75 text-slate-700 shadow-2xs transition hover:bg-white hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 disabled:opacity-50"
         >
           ✕
         </button>
@@ -93,7 +96,7 @@ export default function BookingDialog({ event, onClose, onBooked, onConflict, on
         </Alert>
       )}
 
-      <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-5">
+      <form onSubmit={handleSubmit} noValidate className="ticket-form mt-5 space-y-5">
         <QuantitySelector
           id={quantityId}
           label="Ticket quantity"
@@ -108,17 +111,17 @@ export default function BookingDialog({ event, onClose, onBooked, onConflict, on
           onAdjust={adjustQuantity}
         />
 
-        <div className="rounded-xl border border-slate-200/90 bg-slate-50 p-4">
-          <div className="flex items-center justify-between text-sm text-slate-600">
-            <span>Unit price</span>
-            <span className="font-medium text-slate-900">{unitPriceFormatted}</span>
+        <div className="ticket-total p-4">
+          <div className="flex items-center justify-between text-sm text-slate-700">
+            <span>Unit price (₹)</span>
+            <span className="font-bold text-slate-900">{unitPriceFormatted}</span>
           </div>
-          <div className="mt-2 flex items-center justify-between border-t border-slate-200 pt-2 text-base font-bold text-slate-900">
+          <div className="mt-2 flex items-center justify-between border-t border-sky-900/15 pt-2 text-base font-bold text-slate-900">
             <span>Estimated total</span>
-            <span className="text-indigo-700">{estimatedTotal}</span>
+            <strong aria-live="polite">{estimatedTotal}</strong>
           </div>
-          <p className="mt-1.5 text-xs text-slate-500">
-            Authoritative total price and seat allocation are confirmed by the server.
+          <p className="mt-1.5 text-xs text-slate-600">
+            We’ll check the price and available seats when you confirm.
           </p>
         </div>
 
@@ -127,7 +130,7 @@ export default function BookingDialog({ event, onClose, onBooked, onConflict, on
             type="button"
             onClick={onClose}
             disabled={isSubmitting}
-            className="min-h-11 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:opacity-50"
+            className="min-h-11 rounded-full border border-white/85 bg-white/75 px-4 py-2.5 text-sm font-semibold text-slate-800 shadow-2xs transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 disabled:opacity-50"
           >
             Cancel
           </button>
@@ -135,7 +138,7 @@ export default function BookingDialog({ event, onClose, onBooked, onConflict, on
             type="submit"
             disabled={isSubmitting}
             aria-busy={isSubmitting}
-            className="min-h-11 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+            className="min-h-11 rounded-full bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting ? 'Booking...' : 'Confirm booking'}
           </button>

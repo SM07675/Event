@@ -130,7 +130,7 @@ describe('Phase 19 REFACTOR: booking focus management, conflict sync, and edge c
       ),
     );
 
-    expect(await screen.findByRole('status')).toHaveTextContent(/1 ticket, total \$75\.00/i);
+    expect(await screen.findByRole('status')).toHaveTextContent(/1 ticket, total ₹75\.00/i);
     expect(within(card).getByText(/sold out/i)).toBeInTheDocument();
     expect(within(card).getByRole('button', { name: /book ticket/i })).toBeDisabled();
   });
