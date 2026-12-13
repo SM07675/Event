@@ -1,9 +1,10 @@
 # Application Screenshots
 
-All screenshots below were captured against the live EventHub React/Vite frontend (`127.0.0.1:5174`) connected to the real FastAPI backend (`127.0.0.1:8010`) and an isolated temporary SQLite database using demonstration accounts and sample events.
+All screenshots below reflect the **Light Sky Blue Apple Liquid Glass** interface and were captured against the live EventHub React/Vite frontend connected to the FastAPI backend and an isolated database.
 
 | Screenshot | Flow / Screen | Viewport | File |
 | --- | --- | --- | --- |
+| Discovery hero | Public Liquid Glass showcase, category pills & event cards | Desktop (`1440x900`) | [00-home-discovery-desktop.png](00-home-discovery-desktop.png) |
 | Login page | Attendee / admin sign-in | Desktop (`1440x900`) | [01-login-desktop.png](01-login-desktop.png) |
 | Registration page | New attendee account sign-up | Desktop (`1440x900`) | [02-register-desktop.png](02-register-desktop.png) |
 | Event dashboard | Upcoming events grid with seat availability | Desktop (`1440x900`) | [03-events-dashboard-desktop.png](03-events-dashboard-desktop.png) |

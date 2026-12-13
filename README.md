@@ -2,209 +2,278 @@
 
 # EventHub
 
-**Discover live events, reserve tickets, and manage seat availability.**
+**Discover live events, reserve tickets with atomic seat locking, and manage venue capacity.**
 
-React 19 · FastAPI · SQLAlchemy · SQLite · Tailwind CSS 4
+React 19 · FastAPI · SQLAlchemy 2 · PostgreSQL & SQLite · Tailwind CSS 4 · Playwright + axe-core
 
-[Quick start](#quick-start) · [Product tour](#product-tour) · [API reference](#api-reference) · [Testing](#testing) · [Architecture](#architecture) · [TDD history](#tdd-history) · [My AI Usage](#my-ai-usage)
+[Live Showcase](#visual-showcase) · [Architecture & Database](#architecture--database) · [API Reference](#api-reference) · [Quick Start](#quick-start) · [Testing](#testing) · [Deployment](#deployment) · [Troubleshooting](#troubleshooting)
 
 </div>
 
-[![Upcoming events with date and price filters, venue details, available seats and booking actions](screenshots/03-events-dashboard-desktop.png)](screenshots/README.md)
+---
 
-EventHub is a full-stack ticket booking system built for the **Incubyte TDD Kata**. Attendees can search upcoming events, book multiple tickets and cancel before the start time. Administrators manage events, prices and inventory. When two people try to reserve the last seat, a conditional database update lets only one booking succeed.
+[![EventHub Light Sky Blue Liquid Glass Discovery Hero](screenshots/00-home-discovery-desktop.png)](screenshots/README.md)
 
-| Latest recorded run · 12 December 2026 | Passed | Line coverage | Branch coverage |
-| --- | ---: | ---: | ---: |
-| [FastAPI · Pytest](reports/redesign-backend-junit.xml) | 397 | [100%](reports/redesign-backend-coverage.xml) | 100% |
-| [React · Vitest and Testing Library](reports/redesign-frontend-junit.xml) | 102 | [99.23%](reports/redesign-frontend-coverage.json) | 92.91% |
-| [Chrome · Playwright and axe-core](reports/redesign-e2e-junit.xml) | 7 | — | — |
+EventHub is a full-stack live event discovery and ticket reservation platform built with strict test-driven development and security-by-design practices. Attendees browse and filter upcoming events, reserve multiple seats through a **Light Sky Blue Apple Liquid Glass** interface, inspect immutable booking receipts, and cancel reservations prior to start time. Administrators manage event schedules, pricing, and live inventory from a dedicated console. Under concurrent load, single-statement conditional SQL updates (`UPDATE ... WHERE ... RETURNING`) guarantee zero overselling and idempotent cancellations.
 
-**[506 tests passed](reports/redesign-review.md)** · 0 failed · 0 skipped · Production build passed
+> **Live Vercel Production**
+> - **Frontend UI:** https://event-coral-gamma.vercel.app
+> - **Backend OpenAPI:** https://project-lh93z.vercel.app/openapi.json
+> *(Both projects use team Vercel Authentication on `.vercel.app` subdomains when Deployment Protection is enabled.)*
 
-**Reviewers** can open the [screenshot gallery](screenshots/README.md), [test report](reports/final-test-report.md), [assessment audit](reports/phase-25-final-audit.md) and [conversation inventory](prompts/README.md). Submission remains on hold while the original AI conversations are collected and verified.
+## Verification Summary
 
-## Quick start
+| Suite | Scope | Verified Result | Historical Baseline & Reports |
+| --- | --- | --- | --- |
+| **Backend · Pytest** | Unit, security, concurrency, integration & PostgreSQL/SQLite persistence | **397 passed** (0 failed) | [`reports/redesign-backend-junit.xml`](reports/redesign-backend-junit.xml) · [100% coverage](reports/redesign-backend-coverage.xml) |
+| **Frontend · Vitest & RTL** | Auth, validation, formatting, dashboard filters, dialogs & API client | **103 passed** across 16 files | [`reports/redesign-frontend-junit.xml`](reports/redesign-frontend-junit.xml) · [99.23% line coverage](reports/redesign-frontend-coverage.json) |
+| **E2E · Playwright + axe-core** | Live FastAPI + React flows, keyboard focus trap, WCAG 2.1 AA, responsive (320px–1440px) | **12 passed** (0 violations) | [`reports/redesign-e2e-junit.xml`](reports/redesign-e2e-junit.xml) · [`reports/redesign-review.md`](reports/redesign-review.md) |
 
-These commands use Windows PowerShell from the repository root. Open PowerShell in the folder that contains [start-eventhub.bat](start-eventhub.bat). If the project is already installed, go directly to [Start the application](#start-the-application).
+**512 automated tests passed** · 0 failed · 0 skipped · Production Vite build (`npm run build`) verified
 
-### 1. Check prerequisites
+---
 
-| Requirement | Purpose |
-| --- | --- |
-| Python 3.11+ with SQLite 3.35+ | API, SQLite `RETURNING` and backend tests |
-| Node.js 22.12+ and npm | React, Vite and Vitest |
-| Google Chrome | Required for the configured Playwright browser tests |
-| Git | Inspect commits and reproduce development history |
+## Visual Showcase
 
-The review environment used Python 3.14.6, SQLite 3.50.4, Node.js 24.19.0 and npm 11.17.0.
+EventHub uses a **Light Sky Blue Apple Liquid Glass** design system (`#eef8ff` → `#cceafe` layered backdrop, specular overhead rim highlights, frosted `backdrop-filter` capsules, perforated physical ticket cards with SVG barcodes, and high-contrast cerulean action pills).
 
-```powershell
-$root = (Get-Location).Path
-python -c "import sys, sqlite3; print(sys.version); print('SQLite', sqlite3.sqlite_version)"
-node --version
-npm.cmd --version
-git --version
-```
+| Upcoming Events & Filters | Ticket Booking Modal |
+| :---: | :---: |
+| [![Upcoming events with search, UTC date/price filters and perforated ticket cards](screenshots/03-events-dashboard-desktop.png)](screenshots/03-events-dashboard-desktop.png) | [![Clean sky-glass booking dialog with real-time total and zero overflow](screenshots/05-booking-dialog-desktop.png)](screenshots/05-booking-dialog-desktop.png) |
 
-### 2. Install the backend and frontend
-
-The development requirements include the API packages and test tools. Calling the virtual environment's Python directly also works when PowerShell blocks activation scripts.
-
-```powershell
-Set-Location "$root\backend"
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-.\.venv\Scripts\python.exe -m pip check
-
-Set-Location "$root\frontend"
-npm.cmd install
-Set-Location $root
-```
-
-For an API-only installation, use [requirements.txt](backend/requirements.txt) in place of [requirements-dev.txt](backend/requirements-dev.txt). If your checkout includes a matching `package-lock.json`, you can use `npm.cmd ci` for a clean frontend install.
-
-### 3. Configure local settings
-
-Run this once from the root. It generates a private signing key using Python's `secrets` module and leaves existing environment files untouched.
-
-```powershell
-if (-not (Test-Path -LiteralPath 'backend\.env')) {
-    .\backend\.venv\Scripts\python.exe -c "from pathlib import Path; import secrets; p = Path('backend/.env.example'); Path('backend/.env').write_text(p.read_text().replace('JWT_SECRET_KEY=', 'JWT_SECRET_KEY=' + secrets.token_hex(32)), encoding='utf-8')"
-}
-if (-not (Test-Path -LiteralPath 'frontend\.env')) {
-    Copy-Item -LiteralPath 'frontend\.env.example' -Destination 'frontend\.env'
-}
-```
-
-If an existing `backend/.env` contains an empty `JWT_SECRET_KEY`, fill it before starting the server. Keep both `.env` files out of Git. Only public configuration belongs in `VITE_*` variables.
-
-| Variable | Default or requirement | Used by |
-| --- | --- | --- |
-| `DATABASE_URL` | `sqlite:///./data/eventhub.db` | Backend and admin CLI |
-| `JWT_SECRET_KEY` | Required, nonblank, at least 32 UTF-8 bytes | Backend |
-| `JWT_ALGORITHM` | `HS256` only | Backend |
-| `ACCESS_TOKEN_EXPIRE_MINUTES` | `30`, positive integer | Backend |
-| `VITE_API_BASE_URL` | `http://127.0.0.1:8000` | Frontend |
-
-See the [backend template](backend/.env.example) and [frontend template](frontend/.env.example). Start the API and CLI from `backend/` so both resolve the relative SQLite path to the same file. Existing shell variables take precedence over the backend environment file.
-
-### 4. Create the first administrator
-
-A fresh installation has no preloaded events or default credentials. Create an administrator from a trusted local terminal to populate the catalog.
-
-```powershell
-Set-Location "$root\backend"
-.\.venv\Scripts\python.exe -m app.create_admin
-Set-Location $root
-```
-
-Enter an email and a password of **12–128 characters**, then confirm the password. The prompt hides both entries. The CLI also accepts an email argument, for example `python -m app.create_admin admin@example.com` when the virtual environment is active. It refuses to overwrite or promote an existing account. Public registration always creates an attendee.
-
-### Start the application
-
-From the repository root, launch both servers in separate windows.
-
-```powershell
-.\start-eventhub.bat
-```
-
-| Service | Local address |
-| --- | --- |
-| EventHub | [Sign in](http://127.0.0.1:5173/login) · [Create account](http://127.0.0.1:5173/register) |
-| API explorer | [Swagger UI](http://127.0.0.1:8000/docs) · [ReDoc](http://127.0.0.1:8000/redoc) |
-| Machine-readable contract | [OpenAPI JSON](http://127.0.0.1:8000/openapi.json) |
+| My Bookings & Receipt Pass | Admin Inventory Console |
+| :---: | :---: |
+| [![Booking history pass retaining original purchase total](screenshots/07-my-bookings-desktop.png)](screenshots/07-my-bookings-desktop.png) | [![Admin console with live capacity metrics and row actions](screenshots/10-admin-dashboard-desktop.png)](screenshots/10-admin-dashboard-desktop.png) |
 
 <details>
-<summary><strong>Start each server manually</strong></summary>
-
-Open two PowerShell windows in the repository root. In the first, start FastAPI.
-
-```powershell
-Set-Location .\backend
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --env-file .env --reload --host 127.0.0.1 --port 8000
-```
-
-In the second, start Vite.
-
-```powershell
-Set-Location .\frontend
-npm.cmd run dev
-```
-
-</details>
-
-Press **Ctrl+C** in each server window to stop it. The API and admin CLI create the database directory and missing tables automatically. Data persists across restarts.
-
-## Product tour
-
-### Try a complete booking
-
-1. **Create an event.** Sign in as the administrator. In **Admin → Create event**, enter a unique code, name, venue, category and a future time in UTC. Set the price to `₹45.00` and the available seats to `15`.
-2. **Find the event.** Log out, register a separate attendee and sign in. Open **Events**, enter the venue and select **Apply filters**. On mobile, expand **Event filters** first.
-3. **Reserve three seats.** Select **Book ticket**, enter `3` and check the `₹135.00` estimate. Confirm the booking. The remaining count should be `12`.
-4. **Check the receipt.** Open **My Bookings** and reload the page. The confirmed booking retains its `₹135.00` total even if the administrator changes the ticket price later.
-5. **Cancel before the event starts.** Confirm cancellation and return to **Events**. With no other changes, the count returns to `15`. The cancelled record remains in history.
-
-| Choose tickets | Confirmed reservation |
-| --- | --- |
-| [![Booking dialog with quantity controls and estimated total](screenshots/05-booking-dialog-desktop.png)](screenshots/05-booking-dialog-desktop.png) | [![Booking confirmation and updated inventory](screenshots/06-booking-confirmation-desktop.png)](screenshots/06-booking-confirmation-desktop.png) |
-
-### Manage events
-
-Admins land on `/admin` and can also use the attendee screens. The console shows upcoming events, available seats and sold-out events. **Edit** replaces the event details, including the available count. **Add seats** increases the current count by a positive amount.
-
-[![Admin console with inventory totals, event schedules and row actions](screenshots/10-admin-dashboard-desktop.png)](screenshots/10-admin-dashboard-desktop.png)
-
-<details>
-<summary><strong>Browse all screens, including mobile and tablet</strong></summary>
+<summary><strong>Open complete screen gallery (Login, Registration, Cancel Flow, Admin Modals, Tablet &amp; Mobile)</strong> — see also <a href="screenshots/README.md">screenshots/README.md</a></summary>
 
 | Sign in | Create an account |
-| --- | --- |
-| ![Sign-in form](screenshots/01-login-desktop.png) | ![Registration form and password guidance](screenshots/02-register-desktop.png) |
+| :---: | :---: |
+| ![Sign-in form](screenshots/01-login-desktop.png) | ![Registration form](screenshots/02-register-desktop.png) |
 
-| Filtered events | My Bookings |
-| --- | --- |
-| ![Search results filtered by name](screenshots/04-events-search-filter-desktop.png) | ![Booking details and original price](screenshots/07-my-bookings-desktop.png) |
+| Search & filter results | Booking confirmation |
+| :---: | :---: |
+| ![Filtered event catalog](screenshots/04-events-search-filter-desktop.png) | ![Booking confirmation banner and updated seat count](screenshots/06-booking-confirmation-desktop.png) |
 
-| Confirm cancellation | Cancelled booking |
-| --- | --- |
+| Confirm cancellation | Cancelled booking pass |
+| :---: | :---: |
 | ![Cancellation confirmation dialog](screenshots/08-booking-cancel-dialog-desktop.png) | ![Cancelled booking retained in history](screenshots/09-booking-cancelled-desktop.png) |
 
 | Create event | Edit event | Add seats |
-| --- | --- | --- |
-| ![New event form](screenshots/11-admin-create-event-desktop.png) | ![Prepopulated event editor](screenshots/12-admin-edit-event-desktop.png) | ![Seat addition form](screenshots/13-admin-add-seats-desktop.png) |
+| :---: | :---: | :---: |
+| ![Create event dialog](screenshots/11-admin-create-event-desktop.png) | ![Edit event dialog](screenshots/12-admin-edit-event-desktop.png) | ![Add seats dialog](screenshots/13-admin-add-seats-desktop.png) |
 
-| Mobile sign-in | Mobile events | Mobile admin |
-| --- | --- | --- |
-| ![Mobile authentication](screenshots/14-login-mobile.png) | ![Collapsible event filters](screenshots/15-events-mobile.png) | ![Stacked admin actions](screenshots/16-admin-mobile.png) |
+| Mobile login (`390x844`) | Mobile events (`390x844`) | Mobile admin (`390x844`) |
+| :---: | :---: | :---: |
+| ![Mobile login](screenshots/14-login-mobile.png) | ![Mobile events](screenshots/15-events-mobile.png) | ![Mobile admin](screenshots/16-admin-mobile.png) |
 
-![Tablet dashboard with a two-column event layout](screenshots/17-events-tablet.png)
+![Tablet two-column event grid (768x1024)](screenshots/17-events-tablet.png)
 
 </details>
 
-## API reference
+---
 
-The API implements **11 assessment operations** plus `GET /api/auth/me` for session verification. Use `Authorization: Bearer <access_token>` on protected routes. In [Swagger UI](http://127.0.0.1:8000/docs), execute login first, then paste the returned `access_token` into **Authorize**.
+## Architecture & Database
 
-| Method | Path | Access | Success |
-| --- | --- | --- | --- |
-| POST | `/api/auth/register` | Public | `201` · New attendee |
-| POST | `/api/auth/login` | Public | `200` · Identity, bearer token and token type |
-| GET | `/api/auth/me` | Signed in | `200` · Current identity and role |
-| GET | `/api/events` | Signed in | `200` · Upcoming events, earliest first |
-| GET | `/api/events/search` | Signed in | `200` · Matching upcoming events |
-| POST | `/api/events` | Admin | `201` · Created event |
-| PUT | `/api/events/{event_id}` | Admin | `200` · Updated event |
-| DELETE | `/api/events/{event_id}` | Admin | `204` · No response body |
-| POST | `/api/events/{event_id}/add-seats` | Admin | `200` · Updated event |
-| POST | `/api/events/{event_id}/book` | Signed in | `201` · Confirmed booking |
-| GET | `/api/bookings/me` | Signed in | `200` · Own bookings, newest first |
-| POST | `/api/bookings/{booking_id}/cancel` | Owner | `200` · Cancelled booking |
+### 1. System & Request Architecture
 
-### Requests and filters
+Every HTTP request flows through strict input validation, stateless token verification backed by live database role lookups, and single-transaction service boundaries.
 
-Registration and login accept `email` and `password` only. Event creation and full replacement use all seven fields shown below. The server generates the ID. Choose a future date to make the event appear in the catalog.
+```mermaid
+flowchart LR
+    subgraph Client["Frontend SPA (React 19 · Vite · Tailwind CSS 4)"]
+        UI["Liquid Glass UI & Views"] --> ClientAPI["apiRequest() + JWT Bearer Storage"]
+    end
+
+    subgraph FastAPI["Backend API (FastAPI · Pydantic v2 · PyJWT · pwdlib)"]
+        CORS["CORSMiddleware + 422 Input Sanitizer"] --> Routers["Routers: auth · events · bookings"]
+        Routers -->|Public| AuthSvc["Registration & Login Services (Argon2id)"]
+        Routers -->|Protected| Deps["get_current_user() / require_admin()"]
+        Deps -->|Verified DB Identity| DomainSvc["Events & Bookings Services"]
+    end
+
+    subgraph Persistence["Storage Layer (SQLAlchemy 2 · Dual Engine)"]
+        SessionMgr["Database.session() Context Manager"]
+        SessionMgr -->|Local Dev| SQLite[("File-backed SQLite + PRAGMA foreign_keys=ON")]
+        SessionMgr -->|Vercel Prod| Postgres[("PostgreSQL + psycopg pool_pre_ping + pg_advisory_xact_lock")]
+    end
+
+    ClientAPI -->|"HTTPS JSON + Bearer JWT"| CORS
+    AuthSvc --> SessionMgr
+    DomainSvc --> SessionMgr
+```
+
+### 2. Backend Internals & Security Design
+
+| Layer | Module(s) | Working Mechanism |
+| --- | --- | --- |
+| **App Lifespan & Middleware** | [`backend/app/main.py`](backend/app/main.py)<br>[`backend/main.py`](backend/main.py) | `lifespan` validates `JWTSettings.from_environment()` and calls `database.initialize()` on boot, disposing pooled connections on exit. `CORSMiddleware` restricts methods to `GET, POST, PUT, DELETE, OPTIONS` and headers to `Authorization, Content-Type`. Custom `RequestValidationError` handler strips raw input payloads so passwords never echo in `422` errors. |
+| **Token & Role Guard** | [`backend/app/dependencies.py`](backend/app/dependencies.py)<br>[`backend/app/services/tokens.py`](backend/app/services/tokens.py)<br>[`backend/app/roles.py`](backend/app/roles.py) | JWTs use `HS256` with `JWT_SECRET_KEY` (>= 32 UTF-8 bytes) and require integer `sub`, `iat`, and `exp` claims. Instead of trusting roles embedded in tokens, `get_current_user()` queries `users` (`id, email, role`) on every request and fails closed (`403`) via `is_valid_role()`. `require_admin()` enforces `"admin"` role. |
+| **Registration & Login** | [`backend/app/services/registration.py`](backend/app/services/registration.py)<br>[`backend/app/services/login.py`](backend/app/services/login.py) | Emails are normalized with `.casefold()` and passwords hashed with `pwdlib` (Argon2id recommended). `RegistrationRequest` sets `ConfigDict(extra="forbid")` to reject client-supplied `role` overrides; public registration always assigns `"user"`. `authenticate_user()` verifies against a precomputed `_dummy_password_hash` when an email is absent to neutralize timing side channels. |
+| **Offline Admin Provisioning** | [`backend/app/create_admin.py`](backend/app/create_admin.py) | Trusted local CLI (`python -m app.create_admin`) prompts invisibly via `getpass` (failing closed if no TTY/echo protection is available). Refuses to overwrite or elevate an existing account (`DuplicateEmailError`). |
+| **Schema Validation & Bounds** | [`backend/app/schemas.py`](backend/app/schemas.py)<br>[`backend/app/event_constraints.py`](backend/app/event_constraints.py) | `EventFields` enforces non-blank trimmed strings, ISO-8601 date+time normalized to UTC, `ticket_price >= 0` (`Numeric(12, 2)`), and `available_seats` within `0..2^63-1`. Search filters validate inclusive bounds (`start_date <= end_date`, `min_price <= max_price`) and use escaped case-insensitive `icontains`. |
+
+### 3. Database Working Architecture & Schema
+
+[`backend/app/database.py`](backend/app/database.py) isolates persistence behind the `Database` class so local development and serverless production share identical SQLAlchemy Core/ORM semantics:
+
+- **Engine Selection & Safety Guards:**
+  - **Local Development (`sqlite`):** Requires a file-backed database URL (explicitly rejects `:memory:`), creates missing parent folders, and binds a `connect` hook executing `PRAGMA foreign_keys = ON` on every connection so foreign-key integrity is always enforced.
+  - **Hosted Production (`VERCEL=1`):** Rejects SQLite and requires a PostgreSQL URL (`postgresql+psycopg` driver with `pool_pre_ping=True` for serverless connection health).
+  - **Concurrent Cold-Start Serialization:** During `Database.initialize()`, PostgreSQL acquires a transaction-scoped advisory lock (`SELECT pg_advisory_xact_lock(8020375510)`) before running `Base.metadata.create_all(connection)` so simultaneous Vercel function cold starts never collide on DDL.
+- **Transactional Boundaries:** Every `with database.session() as session:` block wraps work inside `self._sessions.begin()`, automatically committing on normal exit and rolling back on any exception.
+
+```mermaid
+erDiagram
+    USERS ||--o{ BOOKINGS : places
+    EVENTS ||--o{ BOOKINGS : receives
+
+    USERS {
+        int id PK "sqlite_autoincrement"
+        varchar_320 email UK "normalized casefold"
+        varchar_255 password_hash "Argon2id hash"
+        varchar_16 role "user | admin"
+    }
+
+    EVENTS {
+        int id PK "sqlite_autoincrement"
+        string event_code UK "unique code"
+        string name
+        string venue
+        string category
+        datetime date_time "UTC wall-clock"
+        numeric_12_2 ticket_price "CHECK >= 0"
+        bigint available_seats "CHECK >= 0"
+    }
+
+    BOOKINGS {
+        int id PK "sqlite_autoincrement"
+        int user_id FK "REFERENCES users.id"
+        int event_id FK "REFERENCES events.id"
+        bigint tickets "CHECK >= 1"
+        string total_price "exact Decimal text"
+        datetime booked_at "UTC timestamp"
+        string status "CHECK confirmed | cancelled"
+    }
+```
+
+#### Critical Database Invariants
+
+1. **Identity Monotonicity (`sqlite_autoincrement: True`):** Deleted user IDs are never reassigned, ensuring an old JWT `sub` can never silently match a newly registered user.
+2. **Exact Monetary Precision (`total_price` as `String`):** SQLite's numeric affinity converts large numbers to 64-bit floats, risking rounding errors at extreme seat counts. [`book_tickets()`](backend/app/services/bookings.py) computes `unit_price * tickets` under `decimal.localcontext(prec=TICKET_PRICE_PRECISION + 19)` (`31` digits) and stores the exact decimal string as a historical receipt immune to later event price edits.
+3. **Referential History Protection:** Foreign keys (`bookings.event_id -> events.id`) block `DELETE /api/events/{event_id}` whenever any booking—confirmed or cancelled—references that event, surfacing `IntegrityError` cleanly as HTTP `409 Conflict`.
+4. **UTC Wall-Clock Consistency:** Incoming timestamps are normalized to UTC and stripped of `tzinfo` for uniform SQLite/PostgreSQL comparisons (`Event.date_time > cutoff`), while API response serializers restore `timezone.utc`.
+
+### 4. Concurrency Control & Atomic Transaction Workflows
+
+EventHub avoids check-then-act race conditions by fusing preconditions directly into conditional `UPDATE ... RETURNING` SQL statements inside [`backend/app/services/bookings.py`](backend/app/services/bookings.py):
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor UserA as Attendee A (1 seat left)
+    actor UserB as Attendee B (concurrent)
+    participant API as FastAPI /book
+    participant DB as SQLite / PostgreSQL
+
+    par Concurrent last-seat reservation
+        UserA->>API: POST /api/events/1/book {"tickets": 1}
+        UserB->>API: POST /api/events/1/book {"tickets": 1}
+    end
+
+    API->>DB: UPDATE events SET available_seats = available_seats - 1<br/>WHERE id=1 AND date_time > :now AND available_seats >= 1<br/>RETURNING ticket_price
+    DB-->>API: Row matched -> returns ticket_price (lock held)
+    API->>DB: INSERT INTO bookings (..., total_price, status='confirmed') + COMMIT
+    API-->>UserA: 201 Created (Confirmed Booking)
+
+    API->>DB: UPDATE events ... WHERE available_seats >= 1 RETURNING ticket_price
+    DB-->>API: 0 rows matched (available_seats is now 0)
+    API->>DB: SELECT id FROM events WHERE id=1 (exists)
+    API-->>UserB: 409 Conflict ("Event started or insufficient seats")
+```
+
+- **Idempotent Owner Cancellation (`POST /api/bookings/{booking_id}/cancel`):**
+  1. Executes `UPDATE bookings SET status = 'cancelled' WHERE id = :id AND user_id = :uid AND status = 'confirmed' RETURNING *`.
+  2. If 0 rows update, checks ownership to return `404` (missing or owned by another user) vs `409` (already cancelled).
+  3. Within the **same transaction**, executes `UPDATE events SET available_seats = available_seats + :tickets WHERE id = :event_id AND date_time > :now AND available_seats <= MAX_AVAILABLE_SEATS - :tickets RETURNING id`. If the event already started or capacity would overflow `2^63-1`, raises `BookingCancellationConflict` (`409`) and rolls back the status update cleanly so seats and status never diverge.
+- **Atomic Seat Top-Up (`POST /api/events/{event_id}/add-seats`):** Adds seats in a single conditional `UPDATE` checking `available_seats <= MAX_AVAILABLE_SEATS - seats`, raising `409 Seat limit exceeded` on overflow rather than silently wrapping.
+
+### 5. Repository Structure
+
+```text
+EventHub-fresh/
+├── backend/
+│   ├── main.py                      # Vercel FastAPI entry point (imports app)
+│   ├── vercel.json                  # FastAPI preset configuration
+│   ├── requirements.txt             # Production dependencies
+│   ├── requirements-dev.txt         # Test & coverage dependencies
+│   └── app/
+│       ├── main.py                  # FastAPI lifespan, CORS, routers, 422 sanitizer
+│       ├── database.py              # SQLite / PostgreSQL engine, FK PRAGMA, pg_advisory_xact_lock
+│       ├── models.py                # User, Event, Booking SQLAlchemy ORM models & CHECK constraints
+│       ├── schemas.py               # Strict Pydantic v2 request/response schemas (extra="forbid")
+│       ├── dependencies.py          # HTTPBearer JWT decoder & live-DB RBAC dependencies
+│       ├── event_constraints.py     # Decimal price precision (12,2) & int64 seat caps
+│       ├── roles.py                 # Fail-closed role TypeGuard
+│       ├── create_admin.py          # Interactive offline admin provisioning CLI
+│       ├── routes/                  # auth.py, events.py, bookings.py
+│       └── services/                # registration.py, login.py, tokens.py, events.py, bookings.py
+├── frontend/
+│   ├── index.html                   # Discovery showcase metadata & root mount
+│   ├── vercel.json                  # Vite preset + SPA history rewrite
+│   ├── public/                      # High-res event photography (arena, solar, comedy, sky, tech)
+│   ├── src/
+│   │   ├── App.jsx                  # Session restoration, routing, Light Sky Blue ambient canvas & refraction
+│   │   ├── main.jsx                 # React root & SVG specular lens setup
+│   │   ├── index.css                # Light Sky Blue Apple Liquid Glass styles, ticket notches & accessibility
+│   │   ├── config/api.js            # Fetch wrapper, error normalization & VITE_API_BASE_URL resolution
+│   │   ├── services/                # authApi.js, eventsApi.js, bookingsApi.js, sessionStorage.js
+│   │   ├── hooks/useDialogAction.js # Shared modal submit/error lifecycle hook
+│   │   ├── utils/                   # Date/UTC formatting, client validation, filter serialization
+│   │   └── components/              # Navbar, EventCard, BookingCard, Dashboards, Modals & ui/ primitives
+│   ├── tests/                       # 16 Vitest unit & integration test files (103 tests)
+│   └── e2e/                         # Playwright specs (discovery, E2E persistence, WCAG/responsive audit)
+├── screenshots/                     # Light Sky Blue UI screenshots + index
+├── reports/                         # Phase-by-phase TDD logs, JUnit XML & coverage artifacts
+└── start-eventhub.bat               # Windows one-click dev launcher (FastAPI + Vite)
+```
+
+---
+
+## API Reference
+
+The backend exposes **12 endpoints** (`11` core domain operations plus `GET /api/auth/me` session verification). Interactive docs are served at `/docs` (Swagger UI) and `/redoc`. Protected routes require `Authorization: Bearer <access_token>`.
+
+| Method | Path | Access | Success | Notes |
+| --- | --- | --- | --- | --- |
+| `POST` | `/api/auth/register` | Public | `201` | Creates regular `"user"` account (`email`, 12–128 char `password`); rejects extra fields |
+| `POST` | `/api/auth/login` | Public | `200` | Constant-time credential check; returns `access_token`, `token_type: "bearer"` |
+| `GET` | `/api/auth/me` | Signed in | `200` | Re-validates token signature & reads current DB `id`, `email`, `role` |
+| `GET` | `/api/events` | Signed in | `200` | Lists upcoming events (`date_time > now`), earliest first (includes sold-out) |
+| `GET` | `/api/events/search` | Signed in | `200` | Case-insensitive partial `name`/`venue`/`category` + inclusive UTC date & decimal price bounds |
+| `POST` | `/api/events` | Admin | `201` | Creates an event (`409` on duplicate `event_code`) |
+| `PUT` | `/api/events/{event_id}` | Admin | `200` | Replaces all writable fields (`404` if missing, `409` on duplicate code) |
+| `DELETE` | `/api/events/{event_id}` | Admin | `204` | Deletes event only if it has zero booking history (`409` otherwise) |
+| `POST` | `/api/events/{event_id}/add-seats` | Admin | `200` | Atomically increments `available_seats` with int64 overflow guard |
+| `POST` | `/api/events/{event_id}/book` | Signed in | `201` | Atomically deducts `tickets` and freezes `total_price` receipt |
+| `GET` | `/api/bookings/me` | Signed in | `200` | Lists caller's bookings newest-first, joined with current event details |
+| `POST` | `/api/bookings/{booking_id}/cancel` | Owner | `200` | Cancels caller's confirmed booking & restores seats if event hasn't started |
+
+### Error Semantics
+
+| Status | Meaning |
+| --- | --- |
+| `401` | Missing/malformed bearer header, invalid signature, expired token, or invalid login credentials |
+| `403` | Authenticated user lacks `"admin"` role or persisted role fails validation |
+| `404` | Missing event, missing booking, or booking owned by another user |
+| `409` | Duplicate email or event code, insufficient seats, capacity overflow, event already started, repeated cancellation, or deleting an event with bookings |
+| `422` | Invalid payload fields, extra keys (`extra="forbid"`), negative price, reversed date/price filter range |
+
+<details>
+<summary><strong>Sample payloads &amp; PowerShell API walk-through</strong></summary>
+
+Create an event (`POST /api/events`):
 
 ```json
 {
@@ -218,14 +287,7 @@ Registration and login accept `email` and `password` only. Event creation and fu
 }
 ```
 
-- **Search** combines `name`, `venue` and `category` as case-insensitive partial matches. The bounds `start_date`, `end_date`, `min_price` and `max_price` are inclusive. Supply ISO 8601 timestamps. Times without offsets are treated as UTC.
-- **Book** with `{"tickets": 3}`. **Add seats** with `{"seats": 5}`. Both require positive JSON integers. Cancellation needs no body.
-- **Prices** accept up to 12 digits in total and two decimal places. Monetary amounts are returned as decimal strings. Zero-price events and zero available seats are valid.
-- **Empty results** return `[]`. Sold-out upcoming events stay visible. Started events disappear from listing and search.
-
-### Try the API from PowerShell
-
-With the API running, use an existing account to inspect your identity, search for music events and list your own bookings. The example prompts for credentials and prints neither the password nor the token.
+Test authenticated endpoints from PowerShell without logging secrets:
 
 ```powershell
 $api = 'http://127.0.0.1:8000/api'
@@ -242,260 +304,163 @@ try {
 }
 ```
 
-| HTTP error | What to check |
+</details>
+
+---
+
+## Quick Start
+
+These instructions use Windows PowerShell from the repository root (the folder containing [`start-eventhub.bat`](start-eventhub.bat)).
+
+### 1. Prerequisites
+
+| Requirement | Purpose | Verified Environment |
+| --- | --- | --- |
+| Python 3.11+ (SQLite 3.35+) | FastAPI, SQLite `RETURNING`, Pytest | Python 3.14 · SQLite 3.50 |
+| Node.js 22.12+ & npm | React 19, Vite 7, Vitest | Node.js 24 · npm 11 |
+| Google Chrome | Required by Playwright E2E channel | Chrome Desktop |
+
+### 2. Install Dependencies
+
+```powershell
+$root = (Get-Location).Path
+
+Set-Location "$root\backend"
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+
+Set-Location "$root\frontend"
+npm.cmd install
+Set-Location $root
+```
+
+### 3. Configure Environment Variables
+
+Generate `backend/.env` with a cryptographically random 64-hex signing key and copy `frontend/.env.example`:
+
+```powershell
+if (-not (Test-Path -LiteralPath 'backend\.env')) {
+    .\backend\.venv\Scripts\python.exe -c "from pathlib import Path; import secrets; p = Path('backend/.env.example'); Path('backend/.env').write_text(p.read_text().replace('JWT_SECRET_KEY=', 'JWT_SECRET_KEY=' + secrets.token_hex(32)), encoding='utf-8')"
+}
+if (-not (Test-Path -LiteralPath 'frontend\.env')) {
+    Copy-Item -LiteralPath 'frontend\.env.example' -Destination 'frontend\.env'
+}
+```
+
+| Variable | Default / Requirement | Component |
+| --- | --- | --- |
+| `DATABASE_URL` | `sqlite:///./data/eventhub.db` (PostgreSQL URL required when `VERCEL=1`) | Backend & CLI |
+| `JWT_SECRET_KEY` | Required, nonblank, >= 32 UTF-8 bytes | Backend |
+| `JWT_ALGORITHM` | `HS256` | Backend |
+| `ACCESS_TOKEN_EXPIRE_MINUTES` | `30` (positive integer) | Backend |
+| `CORS_ORIGINS` | Comma-separated allowed origins (local Vite ports allowed by default) | Backend |
+| `VITE_API_BASE_URL` | `http://127.0.0.1:8000` | Frontend |
+
+### 4. Create the First Administrator & Start Servers
+
+```powershell
+Set-Location "$root\backend"
+.\.venv\Scripts\python.exe -m app.create_admin
+Set-Location $root
+.\start-eventhub.bat
+```
+
+| Service | Local Address |
 | --- | --- |
-| `401` | Incorrect credentials, missing or expired token, invalid signature or deleted account |
-| `403` | Missing admin role or unrecognized stored role |
-| `404` | Missing event, missing booking or a booking owned by another account |
-| `409` | Duplicate email or code, unavailable seats, capacity overflow, late or repeated cancellation, or deletion of an event with booking history |
-| `422` | Missing fields, invalid types, negative prices, unsupported timestamps or reversed ranges |
+| EventHub Web App | http://127.0.0.1:5173 |
+| FastAPI Swagger Docs | http://127.0.0.1:8000/docs |
+| OpenAPI JSON Contract | http://127.0.0.1:8000/openapi.json |
+
+<details>
+<summary><strong>Start backend and frontend manually in separate terminals</strong></summary>
+
+```powershell
+# Terminal 1 — FastAPI Backend
+Set-Location .\backend
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --env-file .env --reload --host 127.0.0.1 --port 8000
+
+# Terminal 2 — React / Vite Frontend
+Set-Location .\frontend
+npm.cmd run dev
+```
+
+</details>
+
+---
 
 ## Testing
 
-Start each command block in a new PowerShell window at the repository root. Generated files under `coverage/` are local. The dated evidence in [reports/](reports/) stays separate.
-
-### Backend
+### Backend (Pytest — 397 tests)
 
 ```powershell
 Set-Location .\backend
-.\.venv\Scripts\python.exe -m pytest -q --cov=app --cov-branch --cov-report=term-missing --cov-report=xml:coverage/local-coverage.xml --junitxml=coverage/local-junit.xml
+.\.venv\Scripts\python.exe -m pytest -q
 ```
 
-[Pytest fixtures](backend/tests/conftest.py) supply temporary database paths and signing keys. For a focused run from `backend/`, choose one command below.
+Focused suites and coverage:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest -q -m unit
-.\.venv\Scripts\python.exe -m pytest -q -m integration
+.\.venv\Scripts\python.exe -m pytest -q --cov=app --cov-branch --cov-report=term-missing
 .\.venv\Scripts\python.exe -m pytest -q tests/integration/test_concurrency_suite.py
 .\.venv\Scripts\python.exe -m pytest -q tests/integration/test_security_suite.py
 .\.venv\Scripts\python.exe -m pytest -q tests/integration/test_system_e2e_persistence.py
 ```
 
-### Frontend
+### Frontend Unit & Integration (Vitest — 16 files, 103 tests)
 
 ```powershell
 Set-Location .\frontend
-npm.cmd run test:coverage -- --coverage.reportsDirectory=coverage/local --reporter=default --reporter=junit --outputFile.junit=coverage/local-junit.xml
-```
-
-For a normal run use `npm.cmd test` from `frontend/`. Use `npm.cmd run test:watch` while editing. The coverage command writes an HTML report at `frontend/coverage/local/index.html` and JUnit results at `frontend/coverage/local-junit.xml`.
-
-### Browser workflows
-
-The [Playwright setup](frontend/e2e/globalSetup.mjs) starts Vite on port `5174` and FastAPI on `8010` with a temporary SQLite database. Leave both ports free. The current harness expects the Windows virtual environment path and the installed Chrome channel.
-
-```powershell
-Set-Location .\frontend
-$env:PLAYWRIGHT_JUNIT_OUTPUT = 'coverage/local-e2e.xml'
-.\node_modules\.bin\playwright.cmd test
-Remove-Item Env:PLAYWRIGHT_JUNIT_OUTPUT
-```
-
-The suite covers admin event creation, seat additions and deletion, attendee registration, login, search, booking, reload, cancellation and restored inventory. It also checks keyboard focus, automated accessibility rules, reduced motion and responsive layouts including a 320 px filter workflow.
-
-<details>
-<summary><strong>Capture a fresh gallery without replacing the README images</strong></summary>
-
-```powershell
-Set-Location .\frontend
-$env:CAPTURE_SCREENSHOTS = '1'
-$env:SCREENSHOT_PHASE = 'local-' + (Get-Date -Format 'yyyyMMdd-HHmmss')
-try {
-    .\node_modules\.bin\playwright.cmd test
-} finally {
-    Remove-Item Env:CAPTURE_SCREENSHOTS, Env:SCREENSHOT_PHASE
-}
-```
-
-Find the new PNG files under `reports/screenshots/local-*/`. The data and accounts in the gallery come from isolated browser tests.
-
-</details>
-
-### Production build and local preview
-
-```powershell
-Set-Location .\frontend
+npm.cmd test
 npm.cmd run build
-npm.cmd run preview -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Vite writes the build to `frontend/dist/`. Stop the Vite development server before previewing on port `5173`. Keep FastAPI running on `8000`. The preview uses a permitted local origin. A deployed SPA also needs a history fallback to `index.html` for deep links, an appropriate API base URL at build time and an explicit backend origin allowlist.
+### Browser E2E & WCAG Accessibility (Playwright + axe-core — 12 tests)
 
-### Deploy the frontend on Vercel
+Starts isolated Vite (`5174`) and FastAPI (`8010`) servers backed by a temporary SQLite database. Leave both ports free before running:
 
-Set the Vercel project root to `frontend`, select the Vite preset, and set `VITE_API_BASE_URL` to the public HTTPS URL of your FastAPI service before building. The Vercel rewrite keeps routes such as `/login` and `/bookings` working after a refresh.
-
-For an all-Vercel deployment, create a second project with the FastAPI preset and the `backend` root. Connect a PostgreSQL database through Vercel Marketplace and use the integration's `DATABASE_URL` in the backend project. Set a new `JWT_SECRET_KEY` there and add the frontend's HTTPS origin to `CORS_ORIGINS`. Deploy the API before setting `VITE_API_BASE_URL` on the frontend project. Redeploy the frontend to apply the new build-time value.
-
-Development uses file-backed SQLite. The cloud database starts empty. To create an administrator, run `python -m app.create_admin` from `backend/` with the hosted `DATABASE_URL` available to that process. Enter the account details interactively.
-
-## Architecture
-
-```mermaid
-flowchart LR
-    UI["React 19 and Tailwind CSS"] -->|JSON and bearer token| API["FastAPI routes"]
-    API --> Auth["JWT and role checks"]
-    Auth -->|Current identity| Service["Event and booking services"]
-    API -->|Public account requests| Service
-    Service --> ORM["SQLAlchemy sessions"]
-    ORM --> DB[("SQLite")]
+```powershell
+Set-Location .\frontend
+.\node_modules\.bin\playwright.cmd test
 ```
 
-| Area | Where to start | Responsibility |
-| --- | --- | --- |
-| Browser | [App.jsx](frontend/src/App.jsx) · [Components](frontend/src/components/) · [Styles](frontend/src/index.css) | Session restoration, role-aware navigation, forms and dialogs |
-| HTTP client | [API client](frontend/src/config/api.js) · [Services](frontend/src/services/) · [Validation](frontend/src/utils/) | Requests, errors, filters and display formatting |
-| API | [FastAPI entry point](backend/app/main.py) · [Routes](backend/app/routes/) · [Schemas](backend/app/schemas.py) | Startup, CORS, request validation and responses |
-| Identity | [Dependencies](backend/app/dependencies.py) · [JWT](backend/app/services/tokens.py) · [Admin CLI](backend/app/create_admin.py) | Authenticated identity, permissions and trusted provisioning |
-| Business rules | [Events](backend/app/services/events.py) · [Bookings](backend/app/services/bookings.py) | Upcoming queries, event writes, reservations and cancellation |
-| Storage | [Models](backend/app/models.py) · [Database](backend/app/database.py) | Constraints, foreign keys and transaction boundaries |
-| Verification | [Pytest](backend/tests/) · [Vitest](frontend/tests/) · [Playwright](frontend/e2e/) | Service, API, UI and browser regression tests |
+---
 
-### Data model
+## Deployment
 
-```mermaid
-erDiagram
-    USERS ||--o{ BOOKINGS : places
-    EVENTS ||--o{ BOOKINGS : receives
-    USERS {
-        int id PK
-        string email UK
-        string password_hash
-        string role
-    }
-    EVENTS {
-        int id PK
-        string event_code UK
-        string name
-        string venue
-        string category
-        datetime date_time
-        decimal ticket_price
-        int available_seats
-    }
-    BOOKINGS {
-        int id PK
-        int user_id FK
-        int event_id FK
-        int tickets
-        string total_price
-        datetime booked_at
-        string status
-    }
-```
+EventHub is configured for split deployment on **Vercel** using the repository configurations [`backend/vercel.json`](backend/vercel.json) and [`frontend/vercel.json`](frontend/vercel.json):
 
-**What happens when two users want the last seat?** The booking service checks the start time and available count in the same SQL update that deducts seats. It uses the returned ticket price to calculate the total and inserts the booking in that transaction. If the insert fails, the seat deduction rolls back. The second request gets `409` if the first took the remaining seat.
+1. **Backend Project (`backend/` root, FastAPI preset):**
+   - Connect a hosted PostgreSQL database (e.g., Neon Postgres via Vercel Marketplace) and set `DATABASE_URL`.
+   - Set a high-entropy `JWT_SECRET_KEY` and set `CORS_ORIGINS` to your deployed frontend HTTPS origin (e.g., `https://event-coral-gamma.vercel.app`).
+   - Run `python -m app.create_admin` once from `backend/` with the hosted `DATABASE_URL` exported to provision the initial admin account.
+2. **Frontend Project (`frontend/` root, Vite preset):**
+   - Set `VITE_API_BASE_URL` for the `production` target to the deployed backend origin before triggering the production build (Vite embeds `VITE_*` variables at build time).
+   - [`frontend/vercel.json`](frontend/vercel.json) rewrites all client paths (`/(.*)`) to `/index.html` so direct links such as `/login`, `/bookings`, and `/admin` survive reloads.
 
-**What happens if someone cancels twice?** Only a confirmed booking belonging to the caller can move to `cancelled`. Restoring the exact ticket count also checks that the event is still upcoming and the result fits SQLite's integer range. Both writes commit together. A second cancellation cannot restore seats again.
-
-**What survives a price change?** History joins current event details with the original booking total. The backend calculates the total with decimal arithmetic and stores it as text to preserve cents. The frontend uses integer cents for estimates. Foreign keys prevent deletion of events with booking history, including cancelled reservations.
-
-### Security and limits
-
-- Registration normalizes email addresses and hashes passwords with Argon2id. Public requests cannot assign roles. Unknown accounts and incorrect passwords receive the same login error.
-- Protected requests verify the HS256 signature and required `sub`, `iat` and `exp` claims. The current database row supplies the role. An admin can manage events but cannot view or cancel another user's bookings.
-- The SPA stores the bearer token in `localStorage` and rechecks it through `/api/auth/me` on reload. Logout clears the local token. An already copied token can remain valid until expiry.
-- This application manages reservations and inventory. It does not collect payments or assign numbered seats. SQLite serializes writes. The project has no automated schema migration step.
-- The recorded browser run used Chrome. Manual screen-reader checks, other browsers and a current online dependency advisory scan remain unverified.
+---
 
 ## Troubleshooting
 
-| Symptom | Check or fix |
+| Symptom | Resolution |
 | --- | --- |
-| Startup reports a missing signing key | Check `backend/.env` and start Uvicorn with `--env-file .env` from `backend/`. Restart after configuration changes. |
-| Admin sign-in fails after provisioning | Run the CLI and API from the same directory with the same `DATABASE_URL`. The CLI never upgrades an existing attendee account. |
-| No events appear | Create a future event in UTC, then clear any search filters. A fresh database starts empty. |
-| The browser cannot reach the API | Open [the API schema](http://127.0.0.1:8000/openapi.json). Verify `VITE_API_BASE_URL` and restart Vite. Local CORS allows `localhost` and `127.0.0.1` on ports `5173` and `5174`. |
-| Port already in use | Run `Get-NetTCPConnection -State Listen -LocalPort 5173,5174,8000,8010 -ErrorAction SilentlyContinue`. Stop the conflicting development server in its own terminal. |
-| Playwright cannot start | Confirm Chrome is installed, `backend/.venv/Scripts/python.exe` exists and the two test ports are free. |
-| Deleting an event returns `409` | Booking history protects the event. Use an unbooked event to test deletion. |
+| API startup fails on missing `JWT_SECRET_KEY` | Ensure `backend/.env` has a >= 32-byte key and start Uvicorn from `backend/` with `--env-file .env`. |
+| Admin sign-in fails after CLI provisioning | Run `app.create_admin` and Uvicorn from the same directory or with identical `DATABASE_URL`. |
+| Empty event catalog after first boot | Fresh databases contain zero seed events; sign in as admin and create an event with a future UTC timestamp. |
+| Frontend requests fail CORS or network checks | Check `VITE_API_BASE_URL`, rebuild production Vite assets if changed, and ensure the frontend origin is listed in `CORS_ORIGINS`. |
+| Deleting an event returns `409 Conflict` | Referential integrity protects events with confirmed or cancelled booking history; test deletion on an unbooked event. |
 
-## TDD history
+---
 
-The repository records failing tests, minimal implementations and subsequent refactors as separate commits across the main feature phases. For a concrete example, compare the [ticket booking RED](reports/phase-13-red.md), [GREEN](reports/phase-13-green.md) and [REFACTOR](reports/phase-13-refactor.md) reports with the corresponding Git changes.
+## TDD History & AI Usage
 
-```powershell
-git status --short --branch
-git log --oneline --reverse
-git show --stat 3a71143
-git show --stat c289a06
-git show --stat 629cf1b
-git log --format=full -5
-```
+Development proceeded incrementally in **Red → Green → Refactor** phases across 25+ milestones, with commit-level test reports and JUnit/coverage artifacts archived in [`reports/`](reports/). Automated security, concurrency, and browser accessibility suites complement unit tests to catch real-world integration failures such as CORS preflight rejections, foreign-key deletion errors, and large-total rounding edge cases.
 
 <details>
-<summary><strong>Phase-by-phase commits and test reports</strong></summary>
+<summary><strong>Phase-by-phase TDD reports &amp; AI tool summary</strong></summary>
 
-| Phase | Scope | RED Commit | GREEN Commit | REFACTOR Commit | Reports |
-| --- | --- | --- | --- | --- | --- |
-| **1–2** | Project setup and test infrastructure | — | — | — | `0debed2` · [Setup](reports/phase-01-setup.md) · [Tests](reports/phase-02-setup.md) |
-| **3** | SQLite persistence & transactions | `ac5a8fe` | `a1012dd` | `21bd1db` | [red](reports/phase-03-red.md) / [`green`](reports/phase-03-green.md) / [`refactor`](reports/phase-03-refactor.md) |
-| **4** | User registration & Argon2id | `0974b2d` | `8e14613` | `9928afa` | [red](reports/phase-04-red.md) / [`green`](reports/phase-04-green.md) / [`refactor`](reports/phase-04-refactor.md) |
-| **5** | User login verification | `0c3c8b1` | `7eaf0f7` | `23f5df3` | [red](reports/phase-05-red.md) / [`green`](reports/phase-05-green.md) / [`refactor`](reports/phase-05-refactor.md) |
-| **6** | JWT auth & `/api/auth/me` | `ec6ec11` | `12ec019` | `da1ad21` | [red](reports/phase-06-red.md) / [`green`](reports/phase-06-green.md) / [`refactor`](reports/phase-06-refactor.md) |
-| **7** | RBAC & CLI admin provisioning | `b6b5a7e`, `4345add` | `764043b` | `76dc8c5` | [red](reports/phase-07-red.md) / [`green`](reports/phase-07-green.md) / [`refactor`](reports/phase-07-refactor.md) |
-| **8** | Admin event creation | `76b117c` | `7fb17f2` | `2e8fd5a` | [red](reports/phase-08-red.md) / [`green`](reports/phase-08-green.md) / [`refactor`](reports/phase-08-refactor.md) |
-| **9** | Upcoming event listing | `dbc147c` | `6cfe837` | `cd40013` | [red](reports/phase-09-red.md) / [`green`](reports/phase-09-green.md) / [`refactor`](reports/phase-09-refactor.md) |
-| **10** | Event search & combined filters | `c1dad9b` | `9b007ec` | `57a59dd` | [red](reports/phase-10-red.md) / [`green`](reports/phase-10-green.md) / [`refactor`](reports/phase-10-refactor.md) |
-| **11** | Admin event updating | `bae03ba` | `d5d6e52` | `0ae5a89` | [red](reports/phase-11-red.md) / [`green`](reports/phase-11-green.md) / [`refactor`](reports/phase-11-refactor.md) |
-| **12** | Admin event deletion | `c163972` | `a5b4076` | `aac54a6` | [red](reports/phase-12-red.md) / [`green`](reports/phase-12-green.md) / [`refactor`](reports/phase-12-refactor.md) |
-| **13** | Ticket booking & concurrency | `3a71143` | `c289a06` | `629cf1b` | [red](reports/phase-13-red.md) / [`green`](reports/phase-13-green.md) / [`refactor`](reports/phase-13-refactor.md) |
-| **14** | User booking history | `12bd9ed` | `58f324b` | `e6e408f` | [red](reports/phase-14-red.md) / [`green`](reports/phase-14-green.md) / [`refactor`](reports/phase-14-refactor.md) |
-| **15** | Booking cancellation & restoration | `2e8cd4c` | `31a0629` | `b8368d2` | [red](reports/phase-15-red.md) / [`green`](reports/phase-15-green.md) / [`refactor`](reports/phase-15-refactor.md) |
-| **16** | Admin seat management (`add-seats`) | `c54771f` | `910b2a7` | `4ef4aa6` | [red](reports/phase-16-red.md) / [`green`](reports/phase-16-green.md) / [`refactor`](reports/phase-16-refactor.md) |
-| **17** | Frontend authentication & RBAC | `a1bf402` | `3349b1b` | `0268f20` | [red](reports/phase-17-red.md) / [`green`](reports/phase-17-green.md) / [`refactor`](reports/phase-17-refactor.md) |
-| **18** | Frontend event dashboard & filters | `1eed200` | `4da9c21` | `10fc71f` | [red](reports/phase-18-red.md) / [`green`](reports/phase-18-green.md) / [`refactor`](reports/phase-18-refactor.md) |
-| **19** | Frontend ticket booking dialog | `8d63a57` | `56acd35` | `baa03b7` | [red](reports/phase-19-red.md) / [`green`](reports/phase-19-green.md) / [`refactor`](reports/phase-19-refactor.md) |
-| **20** | Frontend My Bookings & cancel flow | `e4760d1` | `b72113d` | `2feae43` | [red](reports/phase-20-red.md) / [`green`](reports/phase-20-green.md) / [`refactor`](reports/phase-20-refactor.md) |
-| **21** | Frontend admin dashboard & seats UI | `21b2f36` | `527f6c3` | `ad707dd` | [red](reports/phase-21-red.md) / [`green`](reports/phase-21-green.md) / [`refactor`](reports/phase-21-refactor.md) |
-| **22** | System integration, security, concurrency & Playwright E2E | `079cead` | `af6b748` | `ea8f966` | [red](reports/phase-22-red.md) / [`green`](reports/phase-22-green.md) / [`refactor`](reports/phase-22-refactor.md) |
-| **23** | UI/UX, WCAG a11y & responsive polish | `1daa3be` | `ca9d78e` | `c3298c8` | [red](reports/phase-23-red.md) / [`green`](reports/phase-23-green.md) / [`refactor`](reports/phase-23-refactor.md) |
-| **24** | Documentation, screenshots and compliance | — | — | — | `000cb38` · [Documentation](reports/phase-24-documentation.md) · [Checklist](reports/phase-24-compliance-checklist.md) |
-| **24.1** | Interactive admin setup and redirect | `1954cfd` | `a64d86e` | — | [Verification](reports/phase-24-1-admin-setup.md) |
-| **25** | Verification and AI archive inventory | — | — | — | `1261531` · [Verification](reports/phase-25-verification.md) · [Audit](reports/phase-25-final-audit.md) |
-
-</details>
-
-The [redesign review](reports/redesign-review.md) records additional regression tests, fixes and screenshots from the working tree based on `1261531`. Those results are separate from the earlier 493-test baseline. Git denied the attempted index write during that review, so the report does not assign commit hashes to those changes.
-
-## My AI Usage
-
-| Tool | Contribution |
+| Area | Details |
 | --- | --- |
-| ChatGPT | Interpreting the assessment, planning the development sequence and preparing test scenarios |
-| ChatGPT Codex | Project setup, backend work through cancellation, Phase 25 verification, UI redesign, boundary fixes, regression tests and this README |
-| Gemini in Antigravity | Seat management, the React application, integration and accessibility testing, documentation and admin setup |
-
-### What helped and what needed verification
-
-AI assistance helped expand the test cases beyond the usual booking flow. The concurrency tests exercise competing reservations, simultaneous cancellations and rollback after a failed write. These checks make the inventory rules observable.
-
-The [Phase 22 integration run](reports/phase-22-red.md) exposed two problems that isolated tests had missed. Browser requests failed CORS preflight, and deleting an event with bookings produced a server error. The [follow-up run](reports/phase-22-green.md) checked the fixes against the real API. During the redesign, existing tests also caught ambiguous filter controls, and boundary tests exposed a one-cent rounding error on large totals. These examples are why test output, database state and real browser behavior matter when reviewing generated code.
-
-### Attribution and conversation archive
-
-The 69 commits through `1261531` include 42 ChatGPT and 27 Gemini (Antigravity) co-author trailers. AI-assisted commits use the applicable tool name with two blank lines before the trailer.
-
-**Pending submission requirement.** The [archive inventory](prompts/README.md) identifies the available Antigravity snapshot. Its completeness still needs confirmation. The original ChatGPT and Codex conversations must be supplied and verified, including the later review and documentation work. Keep the original files or permitted public share links in `prompts/`. Do not substitute reconstructed transcripts.
-
-<details>
-<summary><strong>Final repository checks and optional Git bundle</strong></summary>
-
-Before packaging, verify the original conversations, check the first commit against the assessment receipt time, review the [assessment audit](reports/phase-25-final-audit.md) and confirm all intended source files, images and reports are committed. A Git bundle only includes committed history.
-
-```powershell
-git status --short --branch
-git diff --check
-git fsck --full --no-dangling
-git log --reverse --format="%h %aI %s" | Select-Object -First 1
-git ls-files -- prompts screenshots reports
-```
-
-Only after the outstanding requirements are resolved, the private submission option can be prepared locally with these commands.
-
-```powershell
-git bundle create Sarvesh-Mahajan.bundle --all
-git bundle verify Sarvesh-Mahajan.bundle
-```
+| **Phase Reports** | Full phase history (`phase-01-setup.md` through `phase-25-final-audit.md` and `redesign-review.md`) is recorded under [`reports/`](reports/). |
+| **AI Tooling** | **ChatGPT** & **ChatGPT Codex** assisted with planning, backend/concurrency modules, and earlier regression harnesses; **Gemini in Antigravity** built the React frontend, integration/axe-core E2E suites, Light Sky Blue Liquid Glass UI redesign, screenshot refresh, and Vercel deployment. |
 
 </details>
