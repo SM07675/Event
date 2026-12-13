@@ -24,6 +24,8 @@ export function validateTicketQuantity(rawValue, availableSeats) {
   return { error: '', quantity };
 }
 
+const RUPEE_SYMBOL = '₹';
+
 // The API returns non-negative decimal strings. Never round a stored total through Number.
 function centsOf(price) {
   const match = /^(\d+)(?:\.(\d{1,2}))?$/.exec(String(price));
@@ -38,14 +40,14 @@ function decimalAmount(cents) {
 export function formatTicketPrice(price, { includeSymbol = true } = {}) {
   const cents = centsOf(price);
   const formatted = cents === null ? String(price) : decimalAmount(cents);
-  return includeSymbol ? `$${formatted}` : formatted;
+  return includeSymbol ? `${RUPEE_SYMBOL}${formatted}` : formatted;
 }
 
 export function formatEstimatedTotal(unitPrice, rawValue) {
   const trimmed = String(rawValue ?? '').trim();
   const unitCents = centsOf(unitPrice);
   if (!/^\d+$/.test(trimmed) || !Number.isSafeInteger(Number(trimmed)) || unitCents === null) {
-    return '$0.00';
+    return `${RUPEE_SYMBOL}0.00`;
   }
-  return `$${decimalAmount(unitCents * BigInt(trimmed))}`;
+  return `${RUPEE_SYMBOL}${decimalAmount(unitCents * BigInt(trimmed))}`;
 }
