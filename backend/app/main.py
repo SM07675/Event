@@ -1,5 +1,6 @@
 """FastAPI application entry point and database lifecycle."""
 
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
@@ -8,7 +9,6 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.database import Database
-from app.models import Base
 from app.routes.auth import router as auth_router
 from app.routes.bookings import router as bookings_router
 from app.routes.events import router as events_router
@@ -20,7 +20,7 @@ async def lifespan(application: FastAPI):
     application.state.jwt_settings = JWTSettings.from_environment()
     database = Database()
     try:
-        Base.metadata.create_all(database.engine)
+        database.initialize()
         application.state.database = database
         yield
     finally:
@@ -34,10 +34,15 @@ DEFAULT_CORS_ORIGINS = [
     "http://localhost:5174",
 ]
 
+configured_origins = os.environ.get("CORS_ORIGINS", "").split(",")
+cors_origins = DEFAULT_CORS_ORIGINS + [
+    origin.strip().rstrip("/") for origin in configured_origins if origin.strip()
+]
+
 app = FastAPI(title="EventHub API", version="0.1.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=DEFAULT_CORS_ORIGINS,
+    allow_origins=cors_origins,
     allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type"],
 )

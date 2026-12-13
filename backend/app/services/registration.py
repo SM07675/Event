@@ -1,11 +1,9 @@
 """Registration service with password hashing and atomic email uniqueness."""
 
-import sqlite3
-
 from pwdlib import PasswordHash
 from sqlalchemy.exc import IntegrityError
 
-from app.database import Database
+from app.database import Database, is_unique_violation
 from app.models import User
 from app.roles import UserRole
 from app.schemas import AuthenticatedUser, RegisteredUser, RegistrationRequest
@@ -33,8 +31,7 @@ def _create_user(
     except IntegrityError as exc:
         # Only a uniqueness violation is an email conflict; unexpected
         # integrity failures must remain visible as database errors.
-        constraint_code = getattr(exc.orig, "sqlite_errorcode", None)
-        if constraint_code == sqlite3.SQLITE_CONSTRAINT_UNIQUE:
+        if is_unique_violation(exc):
             raise DuplicateEmailError from exc
         raise
 

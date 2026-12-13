@@ -11,7 +11,6 @@ from pydantic import ValidationError
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.database import Database
-from app.models import Base
 from app.schemas import RegistrationRequest
 from app.services.registration import DuplicateEmailError, provision_admin
 
@@ -22,7 +21,7 @@ def _persist_admin(request: RegistrationRequest) -> None:
     """Own the local database lifecycle, including failed provisioning attempts."""
     database = Database()
     try:
-        Base.metadata.create_all(database.engine)
+        database.initialize()
         provision_admin(database, request)
     finally:
         database.dispose()

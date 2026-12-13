@@ -10,8 +10,8 @@ from app.database import Database
 @pytest.mark.unit
 @pytest.mark.parametrize(
     "url",
-    ["sqlite://", "sqlite:///", "sqlite:///:memory:", "postgresql://localhost/eventhub"],
-    ids=["missing-file", "empty-file", "in-memory", "non-sqlite"],
+    ["sqlite://", "sqlite:///", "sqlite:///:memory:", "mysql://localhost/eventhub"],
+    ids=["missing-file", "empty-file", "in-memory", "unsupported-driver"],
 )
 def test_database_rejects_nonpersistent_or_unsupported_urls(url):
     with pytest.raises(ValueError, match="file-backed SQLite"):

@@ -1,6 +1,5 @@
 """Event persistence and upcoming event queries."""
 
-import sqlite3
 from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -9,7 +8,7 @@ from sqlalchemy import Select, delete, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.database import Database
+from app.database import Database, is_foreign_key_violation, is_unique_violation
 from app.event_constraints import MAX_AVAILABLE_SEATS
 from app.models import Event
 from app.schemas import AddSeatsRequest, EventCreateRequest, EventResponse, EventSearchFilters
@@ -38,7 +37,7 @@ def _event_write_session(database: Database) -> Iterator[Session]:
         with database.session() as session:
             yield session
     except IntegrityError as exc:
-        if getattr(exc.orig, "sqlite_errorcode", None) == sqlite3.SQLITE_CONSTRAINT_UNIQUE:
+        if is_unique_violation(exc):
             raise DuplicateEventCodeError from exc
         raise
 
@@ -87,7 +86,7 @@ def delete_event(database: Database, event_id: int) -> None:
             if session.scalars(statement).one_or_none() is None:
                 raise EventNotFoundError
     except IntegrityError as exc:
-        if getattr(exc.orig, "sqlite_errorcode", None) == sqlite3.SQLITE_CONSTRAINT_FOREIGNKEY:
+        if is_foreign_key_violation(exc):
             raise EventHasBookingsError from exc
         raise
 
