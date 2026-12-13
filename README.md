@@ -6,18 +6,20 @@
 
 React 19 · FastAPI · SQLAlchemy 2 · PostgreSQL & SQLite · Tailwind CSS 4 · Playwright + axe-core
 
+[**Live App (`https://event-coral-gamma.vercel.app/`)**](https://event-coral-gamma.vercel.app/) · [API OpenAPI](https://project-lh93z.vercel.app/openapi.json)
+
 [Live Showcase](#visual-showcase) · [Architecture & Database](#architecture--database) · [API Reference](#api-reference) · [Quick Start](#quick-start) · [Testing](#testing) · [Deployment](#deployment) · [Troubleshooting](#troubleshooting)
 
 </div>
 
 ---
 
-[![EventHub Light Sky Blue Liquid Glass Discovery Hero](screenshots/00-home-discovery-desktop.png)](screenshots/README.md)
+[![EventHub Light Sky Blue Liquid Glass Discovery Hero](screenshots/00-home-discovery-desktop.png)](https://event-coral-gamma.vercel.app/)
 
 EventHub is a full-stack live event discovery and ticket reservation platform built with strict test-driven development and security-by-design practices. Attendees browse and filter upcoming events, reserve multiple seats through a **Light Sky Blue Apple Liquid Glass** interface, inspect immutable booking receipts, and cancel reservations prior to start time. Administrators manage event schedules, pricing, and live inventory from a dedicated console. Under concurrent load, single-statement conditional SQL updates (`UPDATE ... WHERE ... RETURNING`) guarantee zero overselling and idempotent cancellations.
 
 > **Live Vercel Production**
-> - **Frontend UI:** https://event-coral-gamma.vercel.app
+> - **Frontend UI:** https://event-coral-gamma.vercel.app/
 > - **Backend OpenAPI:** https://project-lh93z.vercel.app/openapi.json
 > *(Both projects use team Vercel Authentication on `.vercel.app` subdomains when Deployment Protection is enabled.)*
 
